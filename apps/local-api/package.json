@@ -1,0 +1,16 @@
+{
+  "name": "@barber/local-api",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node --env-file-if-exists=../../.env src/server.ts",
+    "db:reset": "node --env-file-if-exists=../../.env src/reset.ts",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@barber/shared": "workspace:*",
+    "@electric-sql/pglite": "^0.6.3",
+    "@electric-sql/pglite-pgtap": "^0.1.3"
+  }
+}

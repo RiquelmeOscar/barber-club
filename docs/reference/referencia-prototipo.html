@@ -1,0 +1,494 @@
+<title>Barber Club</title>
+<meta name="claude:search" content="Sistema de fidelización por puntos para barberías, para varias barberías a la vez. El cliente escanea un QR, escribe su teléfono y ve sus puntos y premios. El barbero suma cortes e invitados desde un panel, canjea premios y configura reglas. Genera una tarjeta con QR para imprimir y plastificar. Estética de señalética de barbería en azul, blanco y rojo.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap">
+<style>
+/* Layout: single column, thin barber-pole stripe as the only ornament; panel widens on desktop. */
+:root{
+  --bg:#eef1f6; --surface:#ffffff; --field:#f6f8fc; --ink:#0f1f38; --muted:#56678a; --line:#d5dde9;
+  --navy:#10213a; --accent:#c8312b; --accent-ink:#ffffff; --shop:#c8312b; --blue:#1f4f9c; --ok:#17744a; --warn:#9a5b00;
+  --shadow:0 1px 2px rgba(16,33,58,.08),0 8px 22px rgba(16,33,58,.06);
+  --display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:Barlow,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0a1424; --surface:#12223a; --field:#0d1b2f; --ink:#eaf0f9; --muted:#97aac7; --line:#25395b;
+  --navy:#0d1a2e; --accent:#ff6b61; --accent-ink:#2a0a08; --blue:#7aa6f5; --ok:#4cc58a; --warn:#f0b04a;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 22px rgba(0,0,0,.25); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0a1424; --surface:#12223a; --field:#0d1b2f; --ink:#eaf0f9; --muted:#97aac7; --line:#25395b;
+  --navy:#0d1a2e; --accent:#ff6b61; --accent-ink:#2a0a08; --blue:#7aa6f5; --ok:#4cc58a; --warn:#f0b04a;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 22px rgba(0,0,0,.25); color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.45 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 40px}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:.01em}
+h2{font-size:1.7rem} h3{font-size:1.25rem;margin:18px 0 8px}
+a{color:var(--blue)} p{margin:0 0 8px}
+.muted{color:var(--muted)} .small{font-size:.875rem}
+.wrap{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:16px;padding-top:16px}
+.wrap.wide{max-width:960px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;box-shadow:var(--shadow);min-width:0}
+.panel>h2:first-child{margin-bottom:12px}
+.pole{height:10px;background:repeating-linear-gradient(135deg,var(--shop) 0 12px,#fff 12px 24px,var(--blue) 24px 36px,#fff 36px 48px);border-bottom:1px solid var(--line)}
+.hero{background:var(--navy);color:#fff;margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px))) 0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:calc(env(safe-area-inset-top,0px) + 0px) 0 0}
+.hero-in{max-width:720px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-left,0px)) 22px}
+.hero .eyebrow{font:600 .78rem var(--body);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.72);margin-bottom:6px}
+.hero h1{font-size:clamp(2.2rem,9vw,3.4rem);color:#fff}
+.hero p{color:rgba(255,255,255,.82);margin:8px 0 0;max-width:46ch}
+.hero a{color:#fff}
+label{display:block;font-weight:600;font-size:.9rem;margin-bottom:4px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%;min-height:44px}
+input[type=color]{padding:3px;width:64px}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #3b82f6;outline-offset:2px}
+.row{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+.row>.grow{flex:1 1 220px;min-width:0}
+.btn{font:600 1rem var(--body);background:var(--accent);color:var(--accent-ink);border:0;border-radius:8px;padding:10px 16px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.big{width:100%;min-height:56px;font-size:1.1rem}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.armed{background:var(--ok);color:#fff;border-color:transparent}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.list li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.list li:first-child{border-top:0}
+.list li>div{min-width:0}
+.num{font-variant-numeric:tabular-nums}
+.bigpts{display:flex;align-items:baseline;gap:8px;font-family:var(--display);font-weight:700}
+.bigpts span{font-size:4.6rem;line-height:.9;font-variant-numeric:tabular-nums}
+.bigpts small{font-size:1.4rem;color:var(--muted)}
+.bar{height:12px;border-radius:99px;background:var(--field);border:1px solid var(--line);overflow:hidden;margin:10px 0 6px}
+.bar>i{display:block;height:100%;background:var(--shop);border-radius:99px;min-width:4px}
+.tag{display:inline-block;font-size:.78rem;font-weight:600;border-radius:99px;padding:2px 9px;border:1px solid var(--line);color:var(--muted)}
+.tag.ok{color:var(--ok);border-color:var(--ok)}
+.pos{color:var(--ok)} .neg{color:var(--accent)}
+.shopcard{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.shopcard .links{display:flex;gap:8px;flex-wrap:wrap}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{font:600 1rem var(--body);background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;color:var(--muted);cursor:pointer;min-height:44px;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.cust-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:14px}
+.cust-top .name{font:700 1.8rem/1.05 var(--display)}
+.cust-top .pts{font:700 1.5rem var(--display);color:var(--muted)} .cust-top .pts span{font-size:3rem;color:var(--ink);font-variant-numeric:tabular-nums}
+details{margin-top:16px} summary{cursor:pointer;font-weight:600}
+fieldset{border:1px solid var(--line);border-radius:10px;margin:0 0 16px;padding:14px;min-width:0}
+legend{font:700 1.2rem var(--display);padding:0 6px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.cfg-row{display:grid;grid-template-columns:2fr 1fr auto;gap:8px;margin-bottom:8px;align-items:center}
+.cfg-row.r3{grid-template-columns:1.4fr .8fr 1.4fr auto}
+@media (max-width:520px){.cfg-row,.cfg-row.r3{grid-template-columns:1fr 1fr}.cfg-row>:first-child{grid-column:1/-1}}
+.cardprev{display:block;width:100%;max-width:440px;margin:0 auto;border:1px solid var(--line);border-radius:6px;background:#fff;box-shadow:var(--shadow)}
+.empty{text-align:center;padding:28px 12px;color:var(--muted)}
+.empty b{display:block;color:var(--ink);font:700 1.4rem var(--display);margin-bottom:4px}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--navy);color:#fff;padding:10px 16px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:20;max-width:calc(100vw - 32px)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){#toast{transition:none}}
+.scroll{overflow-x:auto}
+</style>
+
+<div id="app"><div class="wrap"><p class="muted">Cargando…</p></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script>
+(()=>{
+'use strict';
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS',maximumFractionDigits:0}).format(+n||0);
+const normPhone=v=>String(v||'').replace(/\D/g,'').slice(-10);
+const fmtPhone=d=>String(d||'').replace(/^(\d{2,6})(\d{4})$/,'$1-$2');
+const firstName=n=>String(n||'').trim().split(/\s+/)[0]||'';
+const fmtDate=t=>new Date(t).toLocaleDateString('es-AR',{day:'numeric',month:'short'});
+const okColor=c=>/^#[0-9a-f]{6}$/i.test(c||'')?c:'#c8312b';
+const clone=o=>JSON.parse(JSON.stringify(o));
+const app=$('#app');
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3400)}
+
+let db=null,userApi=null,canWrite=null,isAdmin=false,shops=null,shopsErr=null,dbMissing=false;
+let view={name:'home'},ctx={};
+const unsubs=[];
+function clearSubs(){while(unsubs.length){try{unsubs.pop()()}catch(e){}}}
+const shopFor=slug=>(shops||[]).find(s=>s.slug===slug);
+const use=n=>{try{return window.claude&&window.claude.use?window.claude.use(n):Promise.resolve(null)}catch(e){return Promise.resolve(null)}};
+
+/* ---------- identity of a customer: hash of shop + phone, so the public doc never holds the number ---------- */
+async function hid(slug,phone){
+  const d=normPhone(phone);if(d.length<8)return null;
+  const s=slug+'|'+d;
+  try{
+    const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));
+    return [...new Uint8Array(b)].slice(0,10).map(x=>x.toString(16).padStart(2,'0')).join('');
+  }catch(e){
+    let h1=0xdeadbeef,h2=0x41c6ce57;
+    for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}
+    h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);
+    h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
+    return (h2>>>0).toString(16).padStart(8,'0')+(h1>>>0).toString(16).padStart(8,'0');
+  }
+}
+const slugify=n=>String(n||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40)||'barberia';
+
+/* ---------- routing ---------- */
+function parseRoute(){
+  const h=location.hash.slice(1);let m;
+  if((m=h.match(/^b-([a-z0-9-]+)$/)))return{name:'cliente',slug:m[1]};
+  if((m=h.match(/^panel-([a-z0-9-]+)$/)))return{name:'panel',slug:m[1]};
+  if((m=h.match(/^tarjeta-([a-z0-9-]+)$/)))return{name:'tarjeta',slug:m[1]};
+  return{name:'home'};
+}
+function mount(){
+  clearSubs();ctx={};view=parseRoute();window.scrollTo(0,0);
+  ({home:mountHome,cliente:mountCliente,panel:mountPanel,tarjeta:mountTarjeta})[view.name]();
+  refresh();
+}
+function refresh(){try{ctx.update&&ctx.update()}catch(e){console.error(e)}}
+window.addEventListener('hashchange',mount);
+
+function gateHtml(slug){
+  if(dbMissing)return msg('Sin conexión a los datos','Abrí esta página desde Claude con la sesión iniciada para ver y guardar puntos.');
+  if(shopsErr)return msg('No pudimos leer los datos','Probá recargar la página en un momento.');
+  if(shops===null)return msg('Cargando…','Buscando la barbería.');
+  if(slug&&!shopFor(slug))return msg('No encontramos esa barbería','Revisá el link o volvé al <a href="#">inicio</a>.');
+  return '';
+}
+function msg(t,b){return `<div class="wrap"><div class="panel empty"><b>${esc(t)}</b>${b}</div></div>`}
+function setGate(slug){
+  const g=gateHtml(slug);$('#gate').innerHTML=g;$('#main').hidden=!!g;return !g;
+}
+
+/* ================= HOME ================= */
+function mountHome(){
+  app.innerHTML=`<div id="gate"></div><div id="main" hidden>
+  <div class="hero"><div class="hero-in"><div class="eyebrow">Puntos de fidelidad</div><h1>Barber Club</h1>
+  <p>Cada corte suma puntos. Cada amigo que traés también. La barbería elige el premio.</p></div><div class="pole" style="--shop:#c8312b"></div></div>
+  <div class="wrap"><section class="panel"><h2>Barberías</h2><div id="shoplist"></div></section>
+  <section class="panel" id="newshop" hidden><h2>Sumar una barbería</h2>
+   <form id="nf" class="row"><div class="grow"><label for="nsn">Nombre de la barbería</label><input id="nsn" required maxlength="40" placeholder="Ej. Barbería El Negro"></div><button class="btn" type="submit">Crear</button></form>
+   <p class="muted small" style="margin-top:8px">Se crea con reglas y premios de ejemplo que después podés cambiar en Ajustes.</p></section></div></div>`;
+  $('#nf').addEventListener('submit',async e=>{
+    e.preventDefault();const name=$('#nsn').value.trim();if(!name||!db)return;
+    let slug=slugify(name),n=2;while(shopFor(slug))slug=slugify(name)+'-'+n++;
+    try{
+      await db.doc('shops/'+slug).set({slug,name,tagline:'Club de clientes',color:'#c8312b',appUrl:'',ptsCorte:10,ptsReferido:5,ptsBienvenida:0,
+        rewards:[{id:'r1',name:'10% de descuento',cost:50,desc:'En tu próximo corte'},{id:'r2',name:'Corte gratis',cost:100,desc:''}],
+        services:[{id:'s1',name:'Corte',price:12000},{id:'s2',name:'Corte + barba',price:16000},{id:'s3',name:'Barba',price:8000}],createdAt:Date.now()});
+      location.hash='panel-'+slug;
+    }catch(err){toast('No se pudo crear. Hace falta ser editor de la página.')}
+  });
+  ctx.update=()=>{
+    if(!setGate())return;
+    const l=$('#shoplist');
+    l.innerHTML=shops.length?`<ul class="list">`+[...shops].sort((a,b)=>a.name.localeCompare(b.name)).map(s=>`<li class="shopcard"><div><b>${esc(s.name)}</b><div class="muted small">${s.ptsCorte||0} pts por corte${(s.rewards||[]).length?' · '+s.rewards.length+' premios':''}</div></div>
+      <div class="links"><a class="btn ghost" href="#b-${esc(s.slug)}">Vista cliente</a><a class="btn ghost" href="#panel-${esc(s.slug)}">Panel</a><a class="btn ghost" href="#tarjeta-${esc(s.slug)}">Tarjeta QR</a></div></li>`).join('')+`</ul>`
+      :`<div class="empty"><b>Todavía no hay barberías</b>${isAdmin?'Creá la primera acá abajo.':'Pedile al dueño de la página que cree la primera.'}</div>`;
+    $('#newshop').hidden=!isAdmin;
+  };
+}
+
+/* ================= CLIENTE ================= */
+function mountCliente(){
+  const slug=view.slug;
+  app.innerHTML=`<div id="gate"></div><div id="main" hidden><div id="hdr"></div>
+  <div class="wrap"><section class="panel"><h2>Mis puntos</h2>
+   <form id="lk" class="row"><div class="grow"><label for="ph">Tu teléfono</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ej. 11 5555 1234" required></div><button class="btn" type="submit">Ver mis puntos</button></form>
+   <p id="lkmsg" class="small" style="margin:8px 0 0;color:var(--accent)" role="status"></p></section>
+  <section id="res"></section><section id="how"></section><section id="prices"></section></div></div>`;
+  ctx.pub=undefined;ctx.looked=false;
+  unsubs.push(()=>{ctx.unsub&&ctx.unsub()});
+  async function lookup(v){
+    const id=await hid(slug,v);
+    if(!id){$('#lkmsg').textContent='Revisá el número: tiene que tener al menos 8 dígitos.';return}
+    $('#lkmsg').textContent='';
+    try{localStorage.setItem('bc-ph-'+slug,normPhone(v))}catch(e){}
+    ctx.unsub&&ctx.unsub();ctx.looked=true;ctx.pub=undefined;paintRes();
+    ctx.unsub=db.doc('pub/'+slug+':'+id).onSnapshot(s=>{ctx.pub=s.exists?s.data():null;paintRes()},()=>{ctx.pub=null;paintRes()});
+  }
+  $('#lk').addEventListener('submit',e=>{e.preventDefault();lookup($('#ph').value)});
+  function paintRes(){
+    const shop=shopFor(slug);if(!shop)return;const r=$('#res');
+    if(!ctx.looked){r.innerHTML='';return}
+    if(ctx.pub===undefined){r.innerHTML='<div class="panel muted">Buscando tus puntos…</div>';return}
+    if(ctx.pub===null){r.innerHTML=`<div class="panel"><h3 style="margin-top:0">Todavía no estás en el club</h3><p>No encontramos ese número en ${esc(shop.name)}. Pedile a tu barbero que te anote: son diez segundos.</p></div>`;return}
+    const p=ctx.pub,pts=p.pts||0,rw=[...(shop.rewards||[])].sort((a,b)=>a.cost-b.cost),next=rw.find(x=>x.cost>pts);
+    const pct=next?Math.min(100,Math.round(pts/next.cost*100)):100;
+    r.innerHTML=`<div class="panel"><div class="muted">Hola, ${esc(p.first||'crack')}</div>
+      <div class="bigpts"><span>${pts}</span><small>puntos</small></div>
+      ${rw.length?`<div class="bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>
+      <div class="small muted">${next?`Te faltan <b class="num">${next.cost-pts}</b> puntos para <b>${esc(next.name)}</b>`:'Ya podés canjear cualquier premio'}</div>`:''}
+      ${rw.length?`<h3>Premios</h3><ul class="list">${rw.map(x=>`<li><div><b>${esc(x.name)}</b><div class="muted small">${x.cost} puntos${x.desc?' · '+esc(x.desc):''}</div></div>${pts>=x.cost?'<span class="tag ok">Disponible</span>':`<span class="tag num">Faltan ${x.cost-pts}</span>`}</li>`).join('')}</ul><p class="small muted" style="margin-top:10px">Para canjear, mostrá esta pantalla en caja.</p>`:''}
+      ${(p.recent||[]).length?`<h3>Últimos movimientos</h3><ul class="list">${p.recent.map(x=>`<li><div>${esc(x.label)}<div class="muted small">${fmtDate(x.t)}</div></div><b class="num ${x.pts>=0?'pos':'neg'}">${x.pts>0?'+':''}${x.pts}</b></li>`).join('')}</ul>`:''}</div>`;
+  }
+  ctx.update=()=>{
+    if(!setGate(slug))return;const s=shopFor(slug);
+    $('#main').style.setProperty('--shop',okColor(s.color));
+    $('#hdr').innerHTML=`<div class="hero"><div class="hero-in"><div class="eyebrow">${esc(s.tagline||'Club de clientes')}</div><h1>${esc(s.name)}</h1></div><div class="pole" style="--shop:${okColor(s.color)}"></div></div>`;
+    const how=[];
+    if(+s.ptsCorte>0)how.push(`<li><div><b>Cada corte</b></div><b class="num pos">+${+s.ptsCorte}</b></li>`);
+    if(+s.ptsReferido>0)how.push(`<li><div><b>Cada amigo que traés</b><div class="muted small">Que diga tu número cuando se anote</div></div><b class="num pos">+${+s.ptsReferido}</b></li>`);
+    if(+s.ptsBienvenida>0)how.push(`<li><div><b>Al anotarte</b></div><b class="num pos">+${+s.ptsBienvenida}</b></li>`);
+    $('#how').innerHTML=how.length?`<div class="panel"><h2>Cómo sumás puntos</h2><ul class="list">${how.join('')}</ul></div>`:'';
+    const sv=s.services||[];
+    $('#prices').innerHTML=sv.length?`<div class="panel"><h2>Precios</h2><ul class="list">${sv.map(x=>`<li><span>${esc(x.name)}</span><b class="num">${money(x.price)}</b></li>`).join('')}</ul></div>`:'';
+    if(!ctx.init){ctx.init=true;let ph='';try{ph=localStorage.getItem('bc-ph-'+slug)||''}catch(e){}if(ph){$('#ph').value=ph;lookup(ph)}}
+    else paintRes();
+  };
+}
+
+/* ================= PANEL ================= */
+function mountPanel(){
+  const slug=view.slug;ctx.tab='caja';ctx.customers=[];ctx.logs=[];ctx.cur=null;
+  app.innerHTML=`<div id="gate"></div><div id="main" hidden><div id="hdr"></div>
+  <div class="wrap wide">
+   <div class="tabs" role="tablist" id="tabs"><button role="tab" data-t="caja" aria-selected="true">Caja</button><button role="tab" data-t="clientes" aria-selected="false">Clientes</button><button role="tab" data-t="actividad" aria-selected="false">Actividad</button><button role="tab" data-t="ajustes" aria-selected="false" id="tabaj" hidden>Ajustes</button></div>
+   <section id="t-caja" class="panel"><form id="cf" class="row"><div class="grow"><label for="cph">Teléfono del cliente</label><input id="cph" type="tel" inputmode="tel" placeholder="Ej. 11 5555 1234" required autocomplete="off"></div><button class="btn" type="submit">Buscar</button></form><div id="cres" style="margin-top:16px"></div></section>
+   <section id="t-clientes" class="panel" hidden><h2>Clientes</h2><label for="csr">Buscar por nombre o teléfono</label><input id="csr" type="search" autocomplete="off"><div id="clist" style="margin-top:12px"></div></section>
+   <section id="t-actividad" class="panel" hidden><h2>Actividad reciente</h2><div id="alog"></div></section>
+   <section id="t-ajustes" class="panel" hidden></section></div></div>`;
+  $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(b)showTab(b.dataset.t)});
+  function showTab(t){
+    ctx.tab=t;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t===t)));
+    ['caja','clientes','actividad','ajustes'].forEach(n=>{$('#t-'+n).hidden=n!==t});
+    if(t==='ajustes'&&!ctx.cfgInit){ctx.cfgInit=true;mountAjustes()}
+  }
+  $('#cf').addEventListener('submit',e=>{e.preventDefault();cajaSearch($('#cph').value)});
+  $('#csr').addEventListener('input',paintClientes);
+  $('#clist').addEventListener('click',e=>{const b=e.target.closest('button[data-ph]');if(!b)return;showTab('caja');$('#cph').value=b.dataset.ph;cajaSearch(b.dataset.ph)});
+  $('#cres').addEventListener('click',onCajaClick);
+
+  async function cajaSearch(v){
+    const id=await hid(slug,v);if(!id){toast('Revisá el número: tiene al menos 8 dígitos');return}
+    try{const s=await db.doc('customers/'+slug+':'+id).get();ctx.cur={id,phone:normPhone(v),data:s.exists?s.data():null};paintCaja()}
+    catch(e){toast('No se pudo leer. ¿Tenés acceso de colaborador?')}
+  }
+  function paintCaja(){
+    const shop=shopFor(slug),cur=ctx.cur,box=$('#cres');if(!shop)return;
+    if(!cur){box.innerHTML='<div class="empty"><b>Buscá un cliente</b>Escribí su teléfono para sumar un corte, anotarlo o canjear un premio.</div>';return}
+    if(!cur.data){
+      box.innerHTML=`<h3 style="margin-top:0">${esc(fmtPhone(cur.phone))} todavía no está en el club</h3>
+       <form id="regf" class="grid2"><div><label for="rn">Nombre</label><input id="rn" required maxlength="40" autocomplete="off"></div>
+       ${+shop.ptsReferido>0?`<div><label for="rr">Lo invitó (teléfono, opcional)</label><input id="rr" type="tel" inputmode="tel" autocomplete="off"></div>`:''}
+       <div style="grid-column:1/-1"><button class="btn big" type="submit">Anotar en el club${+shop.ptsBienvenida>0?` · +${+shop.ptsBienvenida} pts`:''}</button></div></form>`;
+      $('#regf').addEventListener('submit',e=>{e.preventDefault();register($('#rn').value,$('#rr')?$('#rr').value:'')});
+      return;
+    }
+    const c=cur.data,rw=[...(shop.rewards||[])].sort((a,b)=>a.cost-b.cost);
+    box.innerHTML=`<div class="cust-top"><div><div class="name">${esc(c.name)}</div><div class="muted">${esc(fmtPhone(c.phone))} · ${c.visits||0} visitas</div></div><div class="pts"><span>${c.pts||0}</span> pts</div></div>
+     <button class="btn big" data-act="corte">Corte realizado · +${+shop.ptsCorte||0} pts</button>
+     ${rw.length?`<h3>Canjear premio</h3><ul class="list">${rw.map(r=>`<li><div><b>${esc(r.name)}</b><div class="muted small">${r.cost} pts${r.desc?' · '+esc(r.desc):''}</div></div><button class="btn ghost" data-act="canje" data-rid="${esc(r.id)}" ${(c.pts||0)>=r.cost?'':'disabled'}>Canjear</button></li>`).join('')}</ul>`:''}
+     <details><summary>Ajuste manual de puntos</summary><div class="row" style="margin-top:10px"><div style="width:130px"><label for="adjn">Puntos</label><input id="adjn" type="number" step="1" placeholder="5 o -5"></div><div class="grow"><label for="adjr">Motivo</label><input id="adjr" maxlength="60" placeholder="Opcional"></div><button class="btn ghost" data-act="ajuste">Aplicar</button></div></details>`;
+  }
+  async function applyPoints(id,{type,pts,label}){
+    const cref=db.doc('customers/'+slug+':'+id),cs=await cref.get();if(!cs.exists)throw new Error('missing');
+    const c=cs.data(),cur=c.pts||0;
+    if(type==='canje'&&cur+pts<0)throw new Error('short');
+    const np=Math.max(0,cur+pts),now=Date.now(),upd={pts:np,lastVisit:now};
+    if(type==='corte')upd.visits=(c.visits||0)+1;
+    await cref.update(upd);
+    const pref=db.doc('pub/'+slug+':'+id),ps=await pref.get(),old=ps.exists?ps.data():{};
+    await pref.set({shop:slug,first:firstName(c.name),pts:np,visits:upd.visits!=null?upd.visits:(c.visits||0),recent:[{t:now,label,pts},...(old.recent||[])].slice(0,6),upd:now});
+    await db.collection('log').add({shop:slug,cid:id,name:c.name,type,pts,label,ts:now});
+    return Object.assign({},c,upd);
+  }
+  async function guarded(fn){
+    if(ctx.busy)return;ctx.busy=true;
+    try{await fn()}catch(e){toast(e&&e.message==='short'?'No alcanzan los puntos':'No se pudo guardar. ¿Tenés acceso de colaborador?')}
+    finally{ctx.busy=false}
+  }
+  function onCajaClick(e){
+    const b=e.target.closest('button[data-act]');if(!b||!ctx.cur||!ctx.cur.data)return;
+    const shop=shopFor(slug),act=b.dataset.act,cur=ctx.cur;
+    if(act==='canje'&&b.dataset.arm!=='1'){
+      b.dataset.arm='1';b.classList.add('armed');const old=b.textContent;b.textContent='Confirmar';
+      setTimeout(()=>{if(b.isConnected){b.dataset.arm='';b.classList.remove('armed');b.textContent=old}},4000);return;
+    }
+    guarded(async()=>{
+      let r;
+      if(act==='corte'){r=await applyPoints(cur.id,{type:'corte',pts:+shop.ptsCorte||0,label:'Corte'});toast(`+${+shop.ptsCorte||0} pts para ${firstName(cur.data.name)}`)}
+      else if(act==='canje'){const rw=(shop.rewards||[]).find(x=>x.id===b.dataset.rid);if(!rw)return;r=await applyPoints(cur.id,{type:'canje',pts:-rw.cost,label:'Canje: '+rw.name});toast(`Canjeado: ${rw.name}`)}
+      else if(act==='ajuste'){const n=parseInt($('#adjn').value,10);if(!n){toast('Escribí los puntos a sumar o restar');return}r=await applyPoints(cur.id,{type:'ajuste',pts:n,label:$('#adjr').value.trim()||'Ajuste manual'});toast('Ajuste aplicado')}
+      cur.data=r;paintCaja();
+    });
+  }
+  async function register(name,refv){
+    const shop=shopFor(slug),{id,phone}=ctx.cur;name=name.trim();if(!name)return;
+    guarded(async()=>{
+      const now=Date.now(),welcome=+shop.ptsBienvenida||0,data={shop:slug,name,phone,pts:welcome,visits:0,createdAt:now,lastVisit:now};
+      let refId=null;
+      if(refv&&normPhone(refv).length>=8){
+        refId=await hid(slug,refv);if(refId===id)refId=null;
+        if(refId){const rs=await db.doc('customers/'+slug+':'+refId).get();if(rs.exists)data.referredBy=refId;else{refId=null;toast('No encontramos a quien lo invitó; se anota igual')}}
+      }
+      await db.doc('customers/'+slug+':'+id).set(data);
+      await db.doc('pub/'+slug+':'+id).set({shop:slug,first:firstName(name),pts:welcome,visits:0,recent:welcome?[{t:now,label:'Bienvenida',pts:welcome}]:[],upd:now});
+      if(welcome)await db.collection('log').add({shop:slug,cid:id,name,type:'bienvenida',pts:welcome,label:'Bienvenida',ts:now});
+      if(refId&&+shop.ptsReferido>0)await applyPoints(refId,{type:'referido',pts:+shop.ptsReferido,label:'Invitó a '+firstName(name)});
+      ctx.cur={id,phone,data};paintCaja();toast(`${firstName(name)} ya está en el club`);
+    });
+  }
+  function paintClientes(){
+    const q=$('#csr').value.trim().toLowerCase(),qd=q.replace(/\D/g,'');
+    const rows=ctx.customers.filter(c=>!q||String(c.name).toLowerCase().includes(q)||(qd&&String(c.phone).includes(qd))).sort((a,b)=>(b.pts||0)-(a.pts||0));
+    $('#clist').innerHTML=rows.length?`<ul class="list">${rows.map(c=>`<li><div><b>${esc(c.name)}</b><div class="muted small">${esc(fmtPhone(c.phone))} · ${c.visits||0} visitas</div></div><div style="display:flex;gap:10px;align-items:center"><b class="num" style="font:700 1.5rem var(--display)">${c.pts||0}</b><button class="btn ghost" data-ph="${esc(c.phone)}">Abrir</button></div></li>`).join('')}</ul>`
+      :`<div class="empty"><b>${ctx.customers.length?'Sin resultados':'Todavía no hay clientes'}</b>${ctx.customers.length?'Probá con otro nombre o número.':'Anotá al primero desde la pestaña Caja.'}</div>`;
+  }
+  function paintLog(){
+    $('#alog').innerHTML=ctx.logs.length?`<ul class="list">${ctx.logs.map(l=>`<li><div><b>${esc(l.name)}</b> · ${esc(l.label)}<div class="muted small">${fmtDate(l.ts)} ${new Date(l.ts).toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'})}</div></div><b class="num ${l.pts>=0?'pos':'neg'}">${l.pts>0?'+':''}${l.pts}</b></li>`).join('')}</ul>`
+      :'<div class="empty"><b>Sin movimientos</b>Acá vas a ver cada corte, canje y ajuste.</div>';
+  }
+  function subscribe(){
+    unsubs.push(db.collection('customers').where('shop','==',slug).onSnapshot(s=>{ctx.customers=s.docs.map(d=>Object.assign({id:d.id.split(':')[1]},d.data()));paintClientes()},()=>{}));
+    unsubs.push(db.collection('log').where('shop','==',slug).orderBy('ts','desc').limit(40).onSnapshot(s=>{ctx.logs=s.docs.map(d=>d.data());paintLog()},()=>{}));
+  }
+  /* ----- Ajustes (draft kept locally; saved with one write) ----- */
+  function mountAjustes(){
+    const shop=shopFor(slug);if(!shop)return;const D=ctx.draft=clone(shop);
+    const num=(k,l,h)=>`<div><label for="c-${k}">${l}</label><input id="c-${k}" type="number" min="0" step="1" data-k="${k}" value="${+D[k]||0}">${h?`<div class="muted small">${h}</div>`:''}</div>`;
+    $('#t-ajustes').innerHTML=`<h2>Ajustes de ${esc(shop.name)}</h2><form id="cfg">
+     <div class="grid2" style="margin:12px 0 16px"><div><label for="c-name">Nombre</label><input id="c-name" data-k="name" maxlength="40" value="${esc(D.name)}"></div>
+      <div><label for="c-tagline">Frase corta</label><input id="c-tagline" data-k="tagline" maxlength="30" value="${esc(D.tagline)}"></div>
+      <div><label for="c-color">Color de la marca</label><input id="c-color" type="color" data-k="color" value="${okColor(D.color)}"></div></div>
+     <fieldset><legend>Puntos</legend><div class="grid2">${num('ptsCorte','Por cada corte')}${num('ptsReferido','Por cada amigo invitado','0 para desactivar')}${num('ptsBienvenida','Al anotarse','0 para desactivar')}</div></fieldset>
+     <fieldset><legend>Premios (opcionales)</legend><div id="rwl"></div><button type="button" class="btn ghost" id="addrw">Agregar premio</button><p class="muted small" style="margin:10px 0 0">Dejá la lista vacía si no querés ofrecer premios. En la tarjeta impresa entran 4.</p></fieldset>
+     <fieldset><legend>Servicios y precios</legend><div id="svl"></div><button type="button" class="btn ghost" id="addsv">Agregar servicio</button><p class="muted small" style="margin:10px 0 0">En la tarjeta impresa entran 4.</p></fieldset>
+     <button class="btn" type="submit">Guardar cambios</button></form>`;
+    function lists(){
+      $('#rwl').innerHTML=D.rewards.map((r,i)=>`<div class="cfg-row r3"><input aria-label="Premio" data-l="rewards" data-i="${i}" data-f="name" placeholder="Premio" value="${esc(r.name)}"><input aria-label="Puntos" type="number" min="1" data-l="rewards" data-i="${i}" data-f="cost" placeholder="Puntos" value="${+r.cost||''}"><input aria-label="Detalle" data-l="rewards" data-i="${i}" data-f="desc" placeholder="Detalle" value="${esc(r.desc)}"><button type="button" class="btn ghost" data-rm="rewards:${i}" aria-label="Quitar premio">✕</button></div>`).join('');
+      $('#svl').innerHTML=D.services.map((r,i)=>`<div class="cfg-row"><input aria-label="Servicio" data-l="services" data-i="${i}" data-f="name" placeholder="Servicio" value="${esc(r.name)}"><input aria-label="Precio" type="number" min="0" data-l="services" data-i="${i}" data-f="price" placeholder="Precio" value="${+r.price||''}"><button type="button" class="btn ghost" data-rm="services:${i}" aria-label="Quitar servicio">✕</button></div>`).join('');
+    }
+    D.rewards=D.rewards||[];D.services=D.services||[];lists();
+    const f=$('#cfg');
+    f.addEventListener('input',e=>{
+      const t=e.target;
+      if(t.dataset.k){D[t.dataset.k]=t.type==='number'?(parseInt(t.value,10)||0):t.value}
+      else if(t.dataset.l){const it=D[t.dataset.l][+t.dataset.i],fl=t.dataset.f;it[fl]=(fl==='cost'||fl==='price')?(parseInt(t.value,10)||0):t.value}
+    });
+    f.addEventListener('click',e=>{
+      const rm=e.target.closest('[data-rm]');
+      if(rm){const [l,i]=rm.dataset.rm.split(':');D[l].splice(+i,1);lists();return}
+      if(e.target.id==='addrw'){D.rewards.push({id:'r'+Date.now().toString(36),name:'',cost:100,desc:''});lists()}
+      if(e.target.id==='addsv'){D.services.push({id:'s'+Date.now().toString(36),name:'',price:0});lists()}
+    });
+    f.addEventListener('submit',async e=>{
+      e.preventDefault();
+      const out={name:String(D.name||'').trim()||shop.name,tagline:String(D.tagline||'').trim(),color:okColor(D.color),
+        ptsCorte:Math.max(0,+D.ptsCorte||0),ptsReferido:Math.max(0,+D.ptsReferido||0),ptsBienvenida:Math.max(0,+D.ptsBienvenida||0),
+        rewards:D.rewards.filter(r=>String(r.name).trim()&&r.cost>0).map(r=>({id:r.id,name:String(r.name).trim(),cost:r.cost,desc:String(r.desc||'').trim()})),
+        services:D.services.filter(r=>String(r.name).trim()).map(r=>({id:r.id,name:String(r.name).trim(),price:r.price||0}))};
+      try{await db.doc('shops/'+slug).update(out);toast('Cambios guardados')}catch(err){toast('No se pudo guardar. Hace falta ser editor de la página.')}
+    });
+  }
+  ctx.update=()=>{
+    if(!setGate(slug))return;const s=shopFor(slug);
+    $('#main').style.setProperty('--shop',okColor(s.color));
+    $('#hdr').innerHTML=`<div class="hero"><div class="hero-in"><div class="eyebrow">Panel del equipo</div><h1>${esc(s.name)}</h1><p><a href="#">Todas las barberías</a> · <a href="#b-${esc(slug)}">Vista cliente</a> · <a href="#tarjeta-${esc(slug)}">Tarjeta QR</a></p></div><div class="pole" style="--shop:${okColor(s.color)}"></div></div>`;
+    $('#tabaj').hidden=!isAdmin;
+    if(canWrite===false&&!ctx.denied){ctx.denied=true;$('#t-caja').insertAdjacentHTML('afterbegin','<p class="small" style="color:var(--accent)"><b>Este panel es para el equipo.</b> Tu acceso es de solo lectura, así que no vas a poder guardar. Pedile al dueño que te comparta la página como colaborador.</p>')}
+    if(!ctx.subbed){ctx.subbed=true;subscribe();paintCaja();paintClientes();paintLog()}
+  };
+}
+
+/* ================= TARJETA (QR imprimible) ================= */
+function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function fitText(g,text,maxW,fontFn,start,x,y,color,align){
+  let s=start;g.font=fontFn(s);while(g.measureText(text).width>maxW&&s>start*.5){s-=start*.04;g.font=fontFn(s)}
+  let t=String(text);while(g.measureText(t).width>maxW&&t.length>1)t=t.slice(0,-1);if(t!==String(text))t=t.trimEnd()+'…';
+  g.fillStyle=color;g.textAlign=align||'center';g.fillText(t,x,y);
+}
+const lumOf=h=>{const n=parseInt(h.slice(1),16),c=[n>>16&255,n>>8&255,n&255].map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+async function drawCard(cv,shop,url,W){
+  try{await Promise.race([Promise.all([document.fonts.load('700 40px "Barlow Condensed"'),document.fonts.load('600 40px Barlow'),document.fonts.load('500 40px Barlow')]),new Promise(r=>setTimeout(r,1500))])}catch(e){}
+  const H=Math.round(W*1.4142);cv.width=W;cv.height=H;const g=cv.getContext('2d'),u=W/100;
+  const NAVY='#10213a',RED=okColor(shop.color),BLUE='#1f4f9c',GREY='#56678a';
+  const disp=s=>`700 ${s}px "Barlow Condensed","Arial Narrow",sans-serif`,body=(w,s)=>`${w} ${s}px Barlow,system-ui,sans-serif`;
+  g.fillStyle='#fff';g.fillRect(0,0,W,H);
+  g.fillStyle=NAVY;g.fillRect(0,0,W,26*u);
+  g.save();g.beginPath();g.rect(0,26*u,W,3.2*u);g.clip();
+  const cols=[RED,'#fff',BLUE,'#fff'],sw=3.2*u;
+  for(let i=-4;i<W/sw+8;i++){g.fillStyle=cols[((i%4)+4)%4];const x=i*sw;g.beginPath();g.moveTo(x,29.2*u);g.lineTo(x+sw,29.2*u);g.lineTo(x+sw+3.2*u,26*u);g.lineTo(x+3.2*u,26*u);g.closePath();g.fill()}
+  g.restore();
+  g.textBaseline='alphabetic';g.textAlign='center';g.fillStyle='rgba(255,255,255,.8)';
+  try{g.letterSpacing=(0.5*u)+'px'}catch(e){}
+  g.font=body(600,3.1*u);g.fillText(String(shop.tagline||'Club de clientes').toUpperCase(),50*u,9*u);
+  try{g.letterSpacing='0px'}catch(e){}
+  fitText(g,shop.name||'',88*u,disp,12*u,50*u,20.5*u,'#fff');
+  g.font=disp(5.6*u);g.fillStyle=NAVY;g.textAlign='center';g.fillText('ESCANEÁ Y MIRÁ TUS PUNTOS',50*u,38*u);
+  const bx=24*u,by=41*u,bs=52*u;
+  g.lineWidth=.8*u;g.strokeStyle=NAVY;rr(g,bx,by,bs,bs,2*u);g.stroke();
+  const base=String(url||'').split('#')[0].trim(),ok=/^https:\/\/\S+$/.test(base);
+  if(ok&&window.qrcode){
+    const qr=qrcode(0,'Q');qr.addData(base+'#b-'+shop.slug);qr.make();
+    const n=qr.getModuleCount(),x0=bx+3*u,y0=by+3*u,cell=46*u/n;g.fillStyle=NAVY;
+    for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(qr.isDark(r,c)){
+      const px=Math.round(x0+c*cell),py=Math.round(y0+r*cell);
+      g.fillRect(px,py,Math.round(x0+(c+1)*cell)-px,Math.round(y0+(r+1)*cell)-py);
+    }
+  }else{
+    g.save();g.setLineDash([1.2*u,1.2*u]);g.strokeStyle=GREY;g.lineWidth=.4*u;g.strokeRect(bx+3*u,by+3*u,46*u,46*u);g.restore();
+    g.fillStyle=GREY;g.font=body(500,3*u);g.fillText('Pegá el link de la página',50*u,by+25*u);g.fillText('para generar el QR',50*u,by+29*u);
+  }
+  g.fillStyle=GREY;g.font=body(500,3.1*u);g.textAlign='center';g.fillText('1 Escaneá   ·   2 Poné tu teléfono   ·   3 Mirá tus puntos',50*u,97*u);
+  const parts=[];
+  if(+shop.ptsCorte>0)parts.push(`Cada corte +${+shop.ptsCorte} pts`);
+  if(+shop.ptsReferido>0)parts.push(`Amigo que traés +${+shop.ptsReferido} pts`);
+  if(+shop.ptsBienvenida>0)parts.push(`Al anotarte +${+shop.ptsBienvenida} pts`);
+  if(parts.length){
+    g.fillStyle=RED;rr(g,5*u,101*u,90*u,9*u,4.5*u);g.fill();
+    fitText(g,parts.join('  ·  '),84*u,s=>body(600,s),3.9*u,50*u,106.8*u,lumOf(RED)>.35?NAVY:'#fff');
+  }
+  g.strokeStyle='#d5dde9';g.lineWidth=.3*u;g.beginPath();g.moveTo(50*u,113*u);g.lineTo(50*u,136.5*u);g.stroke();
+  const head=(t,x)=>{g.textAlign='left';g.fillStyle=NAVY;g.font=disp(4.4*u);g.fillText(t,x*u,118*u);g.fillStyle=RED;g.fillRect(x*u,119.2*u,8*u,.7*u)};
+  head('PREMIOS',6);head('PRECIOS',53);
+  const rw=[...(shop.rewards||[])].sort((a,b)=>a.cost-b.cost).slice(0,4),sv=(shop.services||[]).slice(0,4);
+  if(rw.length){rw.forEach((r,i)=>{const y=(124.4+i*4.4)*u;g.font=body(700,3.3*u);g.textAlign='right';g.fillStyle=NAVY;const t=r.cost+' pts';g.fillText(t,47*u,y);const w=g.measureText(t).width;fitText(g,r.name,41*u-w-2*u,s=>body(500,s),3.3*u,6*u,y,NAVY,'left')})}
+  else{g.font=body(500,3.3*u);g.textAlign='left';g.fillStyle=GREY;g.fillText('Consultá en caja',6*u,124.4*u)}
+  sv.forEach((r,i)=>{const y=(124.4+i*4.4)*u;g.font=body(700,3.3*u);g.textAlign='right';g.fillStyle=NAVY;const t=money(r.price);g.fillText(t,94*u,y);const w=g.measureText(t).width;fitText(g,r.name,41*u-w-2*u,s=>body(500,s),3.3*u,53*u,y,NAVY,'left')});
+  g.font=body(500,2.7*u);g.textAlign='center';g.fillStyle=GREY;g.fillText('Pedile a tu barbero que te anote en el club',50*u,140.2*u);
+}
+function mountTarjeta(){
+  const slug=view.slug;
+  app.innerHTML=`<div id="gate"></div><div id="main" hidden><div id="hdr"></div>
+  <div class="wrap"><section class="panel"><h2>Tarjeta con QR</h2>
+   <p class="muted">Descargala como imagen, imprimila en A5 o A6 y plastificala para dejarla en el local.</p>
+   <div class="grid2" style="margin:12px 0">
+    <div style="grid-column:1/-1"><label for="appurl">Link de esta página</label><input id="appurl" type="url" inputmode="url" placeholder="https://claude.ai/…" autocomplete="off"><div class="muted small">Usá el botón Compartir de la página, copiá el link y pegalo acá. El QR abre la vista cliente de esta barbería.</div></div>
+    <div><label for="sz">Tamaño</label><select id="sz"><option value="1748">A5 (148 × 210 mm)</option><option value="1240">A6 (105 × 148 mm)</option></select></div></div>
+   <div class="row" style="margin-bottom:16px"><button class="btn" id="dl" type="button">Descargar PNG</button><a class="btn ghost" href="#panel-${esc(slug)}">Editar premios y precios</a></div>
+   <canvas id="cv" class="cardprev" aria-label="Vista previa de la tarjeta"></canvas></section></div></div>`;
+  let seq=0,t;
+  const draw=async()=>{const my=++seq,s=shopFor(slug);if(!s)return;const url=$('#appurl').value;const cv=document.createElement('canvas');await drawCard(cv,s,url,700);if(my!==seq)return;const v=$('#cv');v.width=cv.width;v.height=cv.height;v.getContext('2d').drawImage(cv,0,0)};
+  $('#appurl').addEventListener('input',()=>{clearTimeout(t);t=setTimeout(draw,200)});
+  $('#appurl').addEventListener('change',async()=>{
+    const s=shopFor(slug),v=$('#appurl').value.trim();
+    if(isAdmin&&s&&v!==(s.appUrl||'')){try{await db.doc('shops/'+slug).update({appUrl:v});toast('Link guardado')}catch(e){}}
+  });
+  $('#dl').addEventListener('click',async()=>{
+    const s=shopFor(slug);if(!s)return;const W=+$('#sz').value,size=W>1500?'A5':'A6';
+    const cv=document.createElement('canvas');await drawCard(cv,s,$('#appurl').value,W);
+    const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
+    const dl=await use('downloads');if(!dl){toast('La descarga no está disponible en esta vista');return}
+    try{await dl.save({filename:`tarjeta-${slug}-${size}.png`,data:blob});toast('Tarjeta lista')}
+    catch(e){if(!e||e.code!=='declined')toast('No se pudo descargar la imagen')}
+  });
+  $('#sz').addEventListener('change',()=>{});
+  ctx.update=()=>{
+    if(!setGate(slug))return;const s=shopFor(slug);
+    $('#hdr').innerHTML=`<div class="hero"><div class="hero-in"><div class="eyebrow">${esc(s.name)}</div><h1>Tarjeta del local</h1><p><a href="#panel-${esc(slug)}">Volver al panel</a></p></div><div class="pole" style="--shop:${okColor(s.color)}"></div></div>`;
+    if(!ctx.init){ctx.init=true;$('#appurl').value=s.appUrl||''}
+    draw();
+  };
+}
+
+/* ================= boot ================= */
+(async()=>{
+  mount();
+  const timer=setTimeout(()=>{if(shops===null&&!dbMissing){shopsErr=shopsErr||null;ctx.slow=true}},10000);
+  try{db=await use('db')}catch(e){db=null}
+  if(!db){dbMissing=true;clearTimeout(timer);refresh();return}
+  try{userApi=await use('user')}catch(e){userApi=null}
+  if(userApi){try{canWrite=await userApi.can('data.write')}catch(e){}try{isAdmin=!!(await userApi.canEdit())}catch(e){}}
+  db.collection('shops').onSnapshot(s=>{clearTimeout(timer);shopsErr=null;shops=s.docs.map(d=>Object.assign({slug:d.id},clone(d.data())));refresh()},e=>{clearTimeout(timer);shopsErr=e;refresh()});
+  refresh();
+})();
+})();
+</script>

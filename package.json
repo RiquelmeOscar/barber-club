@@ -1,0 +1,30 @@
+{
+  "name": "barber-club",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.34.10",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter \"./apps/*\" run dev",
+    "db:reset": "pnpm --filter @barber/local-api run db:reset",
+    "typecheck": "pnpm -r run typecheck && tsc --noEmit -p tests",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "build": "pnpm --filter @barber/web run build"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@napi-rs/canvas": "^1.2.1",
+    "@types/node": "^24.19.5",
+    "@types/pngjs": "^6.0.5",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "jsqr": "^1.4.0",
+    "pngjs": "^7.0.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,30 @@
+schema: spec-driven
+
+context: |
+  Proyecto: Barber Club, sistema de fidelización multi-barbería (puntos por corte y por invitado,
+  premios opcionales por barbería, vista móvil por QR, tarjeta plastificada imprimible).
+  Language: es (español rioplatense, voseo). All artifacts must be written in es.
+  Keep OpenSpec structural headings and SHALL/MUST keywords in English.
+  Stack: Vite + React + TypeScript, Supabase (Postgres, Auth, RLS, Edge Functions), pnpm,
+  Vitest, pgTAP, Playwright.
+  La documentación de producto, reglas y seguridad vive en docs/ (leer docs/00-LEEME.md primero).
+  El prototipo de referencia está en docs/reference/referencia-prototipo.html.
+  Reglas del repositorio en CLAUDE.md.
+skillsScope: project
+
+rules:
+  proposal:
+    - Indicar qué queda fuera de alcance
+  tasks:
+    - Cada tarea lleva su verificación (prueba o comprobación concreta)
+    - Las pruebas y la documentación van dentro de cada grupo, no al final
+    - Pedir confirmación antes de crear cuentas, gastar dinero, tocar producción o enviar mensajes a personas reales
+
+operations:
+  apply:
+    guidance:
+      - Escribir la prueba antes o junto con el código y ejecutarla antes de marcar la tarea
+      - Marcar una tarea solo cuando su verificación pasó
+  archive:
+    guidance:
+      - Resumir el resultado y los cambios de specs antes de archivar

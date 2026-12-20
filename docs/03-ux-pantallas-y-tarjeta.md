@@ -1,0 +1,125 @@
+# 03. UX, pantallas y tarjeta imprimible
+
+## Principios
+
+- Celular primero. El cliente y el barbero usan el teléfono, muchas veces con una mano.
+- Pocas palabras, voseo rioplatense: "Escaneá", "Pedile a tu barbero", "Te faltan 20 puntos".
+- Cada pantalla tiene estados explícitos: cargando, vacío, error, sin permiso.
+- Objetivo de tiempo: anotar a un cliente nuevo en **menos de 30 segundos**, sumar un corte en **menos de 10**.
+
+## Identidad visual (tomada del prototipo)
+
+Señalética de barbería: azul marino, blanco y rojo, con una franja diagonal tipo poste de barbero como único adorno.
+
+| Token | Claro | Oscuro |
+|---|---|---|
+| `--bg` | `#eef1f6` | `#0a1424` |
+| `--surface` | `#ffffff` | `#12223a` |
+| `--ink` | `#0f1f38` | `#eaf0f9` |
+| `--muted` | `#56678a` | `#97aac7` |
+| `--line` | `#d5dde9` | `#25395b` |
+| `--accent` (botones) | `#c8312b` con texto blanco | `#ff6b61` con texto `#2a0a08` |
+| `--shop` (color de marca) | configurable, default `#c8312b` | igual |
+| `--blue` | `#1f4f9c` | `#7aa6f5` |
+| `--ok` | `#17744a` | `#4cc58a` |
+
+- Tipografías: **Barlow Condensed** (700, títulos y números grandes) y **Barlow** (400 a 600, texto).
+- Tema claro y oscuro con `prefers-color-scheme`. El color de marca de la barbería se usa solo en elementos decorativos (franja, barra de progreso), no en botones, para garantizar contraste.
+- Tamaño mínimo de toque 44 px. Inputs de 16 px para que iOS no haga zoom.
+- Referencia completa de estilos: `reference/referencia-prototipo.html`.
+
+## Pantallas
+
+### Cliente: `/b/<slug>`
+1. Encabezado azul con nombre y frase, franja diagonal.
+2. Formulario "Mis puntos": teléfono (`type=tel`, `autocomplete=tel`) y botón **Ver mis puntos**.
+3. Resultado: "Hola, {nombre}", puntos grandes, barra hacia el próximo premio, texto "Te faltan N puntos para {premio}", lista de premios con etiqueta **Disponible** o **Faltan N**, últimos movimientos con signo y fecha.
+4. Bloques informativos: "Cómo sumás puntos" (solo reglas activas) y "Precios".
+
+| Estado | Texto |
+|---|---|
+| Teléfono inválido | "Revisá el número. Agregá el código de área, por ejemplo 11." |
+| No está anotado | "Todavía no estás en el club. Pedile a tu barbero que te anote, son diez segundos." |
+| Demasiados intentos | "Probaste muchas veces. Esperá un minuto y volvé a intentar." |
+| Barbería pausada | "El club está en pausa por ahora. Tus puntos siguen guardados." |
+| Sin conexión | "No hay conexión. Probá de nuevo en un momento." |
+
+### Inicio e ingreso: `/` y `/login`
+Al entrar, cada persona llega a su lugar: con una sola barbería, a su panel; con varias, a la última que abrió en ese celular; el administrador, a `/admin`. Solo elige en `/` quien tiene varias y todavía no abrió ninguna. En modo local, `/login` agrega una **Demostración** con los usuarios de prueba por barbería, que no existe en producción.
+
+### Panel: `/panel/<slug>`
+Encabezado de una línea con la barbería y el rol. Al tocar el nombre se abre un menú: cambiar de barbería (si hay más de una), ver como cliente y cerrar sesión.
+
+Navegación: barra inferior en el celular y columna lateral desde 900 px, con los mismos destinos. Desde ese ancho, Caja muestra la lista y la ficha lado a lado. Al salir de una pantalla de Mi local con cambios sin guardar, se pregunta antes de descartarlos.
+
+| Destino | Dirección | Quién lo ve |
+|---|---|---|
+| **Caja** | `/panel/<slug>` | Dueño y barbero |
+| Ficha o alta de un cliente, desde Caja | `/panel/<slug>/cliente` | Dueño y barbero |
+| **Actividad** | `/panel/<slug>/actividad` | Dueño, barbero y soporte |
+| **Mi local** | `/panel/<slug>/local` | Dueño y soporte |
+| Servicios y precios, desde Mi local | `/panel/<slug>/local/precios` | Dueño y soporte |
+| Premios, desde Mi local | `/panel/<slug>/local/premios` | Dueño y soporte |
+| Puntos, desde Mi local | `/panel/<slug>/local/puntos` | Dueño y soporte |
+| Datos del local, desde Mi local | `/panel/<slug>/local/datos` | Dueño y soporte |
+| Pausar el club, desde Mi local | `/panel/<slug>/local/pausa` | Dueño |
+| Equipo, desde Mi local | `/panel/<slug>/local/equipo` | Dueño y soporte |
+
+Una dirección que no corresponde al rol lleva a su primera sección; si es una parte de Mi local que no existe, a Mi local. El teléfono de un cliente nunca va en la dirección.
+
+- **Caja:** un solo buscador, por nombre o teléfono, que filtra mientras se escribe la lista de clientes, ordenada por puntos. Toda la fila abre la ficha. Si se escribe un teléfono completo que no está, ofrece **Anotar a** ese número.
+- **Alta:** nombre, invitador opcional, casilla de consentimiento obligatoria y botón grande **Anotar en el club**. Al terminar queda abierta la ficha.
+- **Ficha:** nombre, teléfono, visitas, puntos grandes, lista de premios con **Canjear** (primer toque cambia a **Confirmar** por 4 segundos) y "Opciones del dueño" plegable (solo dueño). En el celular, **Corte realizado · +N pts** queda fijo sobre la barra de navegación. Después de sumar, ese lugar muestra el saldo nuevo y **Atender a otro**; si hay que esperar, muestra el motivo y, al dueño, **Sumar igual**.
+- **Actividad:** últimos 40 movimientos con persona, motivo, hora y signo. El dueño puede **Anular**.
+- **Mi local:** lista con el valor actual de cada parte: servicios y precios, premios, puntos (con la espera entre cortes), datos del local (nombre, frase, color), equipo, tarjeta QR y pausar el club. Cada una abre una pantalla corta.
+- **Pantallas de Mi local:** cada una guarda solo lo suyo. En el celular, **Guardar** queda fijo sobre la barra de navegación, con el error o el aviso "Tenés cambios sin guardar". Al guardar vuelve a Mi local, donde se ve el valor nuevo. Premios aclara que la lista puede quedar vacía.
+
+Reglas de interfaz del panel:
+- Mientras una operación está en curso, los botones de escritura se deshabilitan.
+- Todo resultado de una acción muestra un aviso breve ("+10 pts para Lucas").
+- El panel de un barbero sin permiso de escritura muestra un cartel claro y no ofrece acciones.
+- Las listas se actualizan en vivo; los campos de formulario no se recrean mientras alguien escribe.
+
+### Tarjeta: `/tarjeta/<slug>`
+Vista previa, tamaño (A5 o A6), botón **Descargar PNG**. En producción el QR usa el dominio configurado; no hay que pegar ningún link.
+
+### Equipo y alta: ver `05`.
+
+## Tarjeta imprimible: especificación
+
+Formato vertical con proporción de hoja A (1 : 1,4142). Todas las medidas están en unidades `u` = ancho / 100, así sirve para cualquier resolución.
+
+| Tamaño | Papel | Píxeles a 300 dpi |
+|---|---|---|
+| A5 | 148 × 210 mm | 1748 × 2480 |
+| A6 | 105 × 148 mm | 1240 × 1748 |
+
+Colores fijos para imprimir (siempre fondo blanco, aunque el sitio esté en modo oscuro): azul `#10213a`, gris `#56678a`, rojo o color de marca, azul franja `#1f4f9c`.
+
+| Zona | Posición | Contenido |
+|---|---|---|
+| Cabecera | y 0 a 26u | Fondo azul. Frase en mayúsculas (3,1u, espaciada). Nombre de la barbería en Barlow Condensed 700, hasta 12u, se achica hasta caber en 88u |
+| Franja | y 26 a 29,2u | Paralelogramos diagonales rojo / blanco / azul / blanco, ancho 3,2u |
+| Título | baseline 38u | "ESCANEÁ Y MIRÁ TUS PUNTOS", 5,6u |
+| QR | caja x24 y41, 52u de lado | Borde azul 0,8u. Módulos dentro de 46u con 3u de margen. Corrección de errores **Q** |
+| Pasos | baseline 97u | "1 Escaneá · 2 Poné tu teléfono · 3 Mirá tus puntos", 3,1u |
+| Píldora de reglas | y 101 a 110u | Fondo del color de marca. Texto "Cada corte +10 pts · Amigo que traés +5 pts" (solo reglas activas). Color de texto por luminancia para asegurar contraste |
+| Columnas | y 113 a 137u | Izquierda PREMIOS (hasta 4, nombre y costo). Derecha PRECIOS (hasta 4). Divisor vertical en x50 |
+| Pie | baseline 140,2u | "Pedile a tu barbero que te anote en el club", 2,7u |
+
+Reglas de contenido:
+- Si no hay premios activos, la columna izquierda dice "Consultá en caja".
+- Los textos largos se achican hasta el 50 % y luego se cortan con "…".
+- Si la URL no es válida (no empieza con `https://`), el QR se reemplaza por un recuadro punteado con el aviso.
+- El QR debe medir al menos 3 cm de lado impreso (en A6 mide unos 55 mm).
+
+Recomendaciones físicas (para el dueño, ver `05`): impresión en papel de 150 g o más, plastificado **mate** para evitar reflejos sobre el QR, ubicar a la altura de los ojos cerca de la caja o del espejo, y probar el escaneo desde 30 a 40 cm antes de dejarla.
+
+## Accesibilidad
+
+- Contraste AA como mínimo en ambos temas.
+- Foco visible en todo elemento interactivo; orden de tabulación lógico.
+- Etiquetas `label` en todos los campos; barra de progreso con `role="progressbar"`.
+- Avisos de resultado con `aria-live="polite"`.
+- Respetar `prefers-reduced-motion`.
+- La información nunca depende solo del color (las etiquetas "Disponible" y "Faltan N" llevan texto).

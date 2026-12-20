@@ -1,0 +1,63 @@
+import { Link, Navigate } from 'react-router';
+import { Failure, Hero, Loading } from '../components/ui.tsx';
+import { api, useSession } from '../lib/backend.ts';
+import { onlyPlace } from '../lib/entry.ts';
+import { ROLE_LABEL } from '../lib/format.ts';
+import { useData } from '../lib/hooks.ts';
+
+/** For whoever has several places to go. With only one, it opens by itself. */
+function MyShops() {
+  const { data, error, reload } = useData('me', api.me);
+  if (!data) return error ? <Failure error={error} retry={reload} /> : <Loading />;
+  const only = onlyPlace(data);
+  if (only) return <Navigate to={only} replace />;
+  const places = data.shops.length > 0 || data.is_admin;
+  return (
+    <>
+      <h2>{places ? '¿A dónde vas?' : 'Todavía no estás en ninguna barbería'}</h2>
+      {places ? (
+        <ul className="menu">
+          {data.shops.map((s) => (
+            <li key={s.slug}>
+              <Link to={`/panel/${s.slug}`}>
+                <span><b>{s.name}</b><span className="muted small" style={{ display: 'block' }}>{ROLE_LABEL[s.role]}{s.status === 'paused' && ' · En pausa'}</span></span>
+                <span aria-hidden="true">›</span>
+              </Link>
+            </li>
+          ))}
+          {data.is_admin && <li><Link to="/admin"><span><b>Plataforma</b><span className="muted small" style={{ display: 'block' }}>Administrador</span></span><span aria-hidden="true">›</span></Link></li>}
+        </ul>
+      ) : <p>Pedile al dueño que te invite con este email.</p>}
+      <p className="muted small break">Entraste como {data.email}</p>
+      <button className="btn ghost" type="button" onClick={() => void api.signOut()}>Cerrar sesión</button>
+    </>
+  );
+}
+
+export default function Home() {
+  const token = useSession();
+  return (
+    <>
+      <Hero eyebrow="Puntos de fidelidad" title="Barber Club" narrow>
+        {!token && <p>Cada corte suma puntos. Cada amigo que traés también. La barbería elige el premio.</p>}
+      </Hero>
+      <main className="wrap">
+        {token ? <section className="panel"><MyShops key={token} /></section> : (
+          <>
+            <section className="panel">
+              <h2>¿Sos cliente?</h2>
+              <p>Escaneá el QR que está en tu barbería y mirá tus puntos con tu teléfono.</p>
+            </section>
+            <section className="panel">
+              <h2>¿Trabajás en una barbería?</h2>
+              <p>Entrá para anotar clientes, sumar cortes y canjear premios.</p>
+              <Link className="btn big" to="/login">Acceso del equipo</Link>
+            </section>
+            {import.meta.env.DEV && <p className="muted small">Para probar como cliente, dueño o barbero, tocá <b>Acceso del equipo</b>: ahí está la demostración.</p>}
+          </>
+        )}
+        <p className="small"><Link to="/privacidad">Política de privacidad</Link></p>
+      </main>
+    </>
+  );
+}
