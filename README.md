@@ -21,6 +21,12 @@ $env:Path = "D:\tools\node;$env:Path"
 | `pnpm test` | Pruebas de base de datos (pgTAP), reglas, API y tarjeta |
 | `pnpm typecheck`, `pnpm lint`, `pnpm build` | Controles y compilación |
 
+### Demo pública (GitHub Pages)
+
+<https://riquelmeoscar.github.io/barber-club/> es la misma aplicación con los datos de ejemplo, pero la base de datos corre dentro del navegador de cada visitante (PGlite en un worker): lo que cambia una persona queda solo en su navegador y nadie ve los datos de otro. Es pública: cualquiera con el link puede entrar. No cargues datos reales.
+
+Se publica sola con cada push a `main` (`.github/workflows/pages.yml`), después de pasar tipos, lint y pruebas. Para armarla en esta computadora: `pnpm --filter @barber/web build:demo` y `pnpm --filter @barber/web exec vite preview --mode demo`. Su configuración está en `.env.demo`.
+
 ### Perfiles de prueba
 
 En <http://127.0.0.1:5173/login> elegís un perfil en **Demostración**, agrupados por barbería y sin contraseña:

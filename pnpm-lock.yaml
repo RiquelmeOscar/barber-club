@@ -56,9 +56,15 @@ importers:
 
   apps/web:
     dependencies:
+      '@barber/local-api':
+        specifier: workspace:*
+        version: link:../local-api
       '@barber/shared':
         specifier: workspace:*
         version: link:../../packages/shared
+      '@electric-sql/pglite':
+        specifier: ^0.6.3
+        version: 0.6.3
       '@fontsource/barlow':
         specifier: ^5.3.1
         version: 5.3.1

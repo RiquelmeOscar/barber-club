@@ -64,6 +64,14 @@ describe('printable card', () => {
     expect(decode(png)).toBeUndefined();
     expect(written).toContain('Falta configurar el dominio');
   });
+  it.each([
+    ['https://club.example.com', 'https://club.example.com/b/barberia-a?src=qr'],
+    ['https://club.example.com/', 'https://club.example.com/b/barberia-a?src=qr'],
+    ['https://user.github.io/barber-club', 'https://user.github.io/barber-club/b/barberia-a?src=qr'],
+    ['https://user.github.io/barber-club/', 'https://user.github.io/barber-club/b/barberia-a?src=qr'],
+  ])('the QR keeps the folder of "%s"', (baseUrl, expected) => {
+    expect(cardUrl(baseUrl, 'barberia-a')).toBe(expected);
+  });
   it('CRD-08: dark text on light brand colors', () => {
     expect(textOn('#f5e663')).toBe('#10213a');
     expect(textOn('#c8312b')).toBe('#ffffff');

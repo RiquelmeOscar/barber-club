@@ -10,6 +10,7 @@ import { createRoot } from 'react-dom/client';
 import { createBrowserRouter, createRoutesFromElements, Link, Navigate, Outlet, Route, RouterProvider, useLocation } from 'react-router';
 import { Loading, Message, ToastProvider } from './components/ui.tsx';
 import { useSession } from './lib/backend.ts';
+import { BASE_PATH } from './lib/env.ts';
 import Customer from './routes/Customer.tsx';
 import Home from './routes/Home.tsx';
 
@@ -40,7 +41,7 @@ const router = createBrowserRouter(createRoutesFromElements(
     <Route path="/admin/*" element={<Private><Admin /></Private>} />
     <Route path="*" element={<Message title="No encontramos esa página"><Link to="/">Ir al inicio</Link></Message>} />
   </Route>,
-));
+), { basename: BASE_PATH || '/' });
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

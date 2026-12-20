@@ -24,7 +24,8 @@ type CardShop = Pick<
 /** Destination of the QR, or null when the configured domain is not a valid https address. */
 export function cardUrl(baseUrl: string, slug: string): string | null {
   try {
-    const url = new URL(`/b/${slug}?src=qr`, baseUrl);
+    // Relative to the base folder, so a site under a path (GitHub Pages) keeps it.
+    const url = new URL(`b/${slug}?src=qr`, baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`);
     return url.protocol === 'https:' ? url.href : null;
   } catch {
     return null;

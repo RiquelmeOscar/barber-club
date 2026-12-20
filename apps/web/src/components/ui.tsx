@@ -1,6 +1,7 @@
 import type { AppError } from '@barber/shared';
 import { useCallback, useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link } from 'react-router';
+import { appUrl, DEMO } from '../lib/env.ts';
 import { ToastContext, type ShowToast } from './toast.ts';
 
 export function ToastProvider({ children }: { children: ReactNode }) {
@@ -194,11 +195,15 @@ export function ReasonForm({ label, submit, busy, onSubmit, onCancel }: {
 /** Local stand-in for the invitation email. */
 export function InviteLink({ email, token }: { email: string; token: string }) {
   const [copied, setCopied] = useState(false);
-  const url = `${location.origin}/invitacion#${token}`;
+  const url = appUrl(`/invitacion#${token}`);
   return (
     <div className="note stack" role="status">
       <p className="break">
-        <b>Invitación lista para {email}.</b> En modo local no se envía ningún email: pasale este link. Sirve una sola vez y vence en 7 días.
+        <b>Invitación lista para {email}.</b>{' '}
+        {DEMO
+          ? 'En la demostración no se envía ningún email y el link solo funciona en este navegador: abrilo en otra pestaña y entrá con ese email.'
+          : 'En modo local no se envía ningún email: pasale este link.'}{' '}
+        Sirve una sola vez y vence en 7 días.
       </p>
       <p className="small break">{url}</p>
       <div className="actions">

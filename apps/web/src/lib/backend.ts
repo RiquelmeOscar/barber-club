@@ -2,6 +2,7 @@
 // moving to a real Supabase project means replacing this file, not the screens.
 import { AppError, isErrorCode, lookupResponseSchema, type LookupResponse } from '@barber/shared';
 import { useSyncExternalStore } from 'react';
+import { BASE_PATH } from './env.ts';
 import type { AdminShop, Activity, Customer, Invite, MyContext, OpResult, Panel, PublicShop, Team } from './types.ts';
 
 // Per tab on purpose while local: an owner and a barber can be open side by side.
@@ -42,20 +43,40 @@ export const useSession = () =>
     session.get,
   );
 
-async function call<T>(method: 'GET' | 'POST', path: string, body?: object): Promise<T> {
+async function send(method: 'GET' | 'POST', path: string, body?: object): Promise<{ ok: boolean; payload: unknown }> {
   const token = session.get();
+  const authorization = token ? `Bearer ${token}` : undefined;
+  // Written out instead of DEMO so the build drops the demo database when it is off.
+  if (import.meta.env.VITE_DEMO === 'true') {
+    // Same shape as over HTTP: the body goes through JSON so undefined fields disappear.
+    const { demoRequest } = await import('./demo.ts');
+    const { status, payload } = await demoRequest({
+      method,
+      path: `/api${path}`,
+      body: body && JSON.parse(JSON.stringify(body)),
+      authorization,
+      ip: '',
+    });
+    return { ok: status < 300, payload };
+  }
   let res: Response;
   try {
     res = await fetch(`/api${path}`, {
       method,
-      headers: { 'content-type': 'application/json', ...(token && { authorization: `Bearer ${token}` }) },
+      headers: { 'content-type': 'application/json', ...(authorization && { authorization }) },
       body: body && JSON.stringify(body),
     });
   } catch {
     throw new AppError('OFFLINE');
   }
-  const payload: unknown = await res.json().catch(() => null);
-  if (res.ok) return payload as T;
+  return { ok: res.ok, payload: await res.json().catch(() => null) };
+}
+
+async function call<T>(method: 'GET' | 'POST', path: string, body?: object): Promise<T> {
+  const { ok, payload } = await send(method, path, body).catch((error: unknown) => {
+    throw error instanceof AppError ? error : new AppError('UNEXPECTED');
+  });
+  if (ok) return payload as T;
   const { code, detail } = (payload ?? {}) as { code?: unknown; detail?: string };
   if (code === 'UNAUTHENTICATED') session.set(null);
   // The dev proxy answers without a code when the local API is down.
@@ -89,7 +110,7 @@ export const api = {
   signOut: async () => {
     await call('POST', '/auth/sign-out', {}).catch(() => null);
     session.clear();
-    location.assign('/login');
+    location.assign(`${BASE_PATH}/login`);
   },
   /** Asks for another sign-in and comes back to the same screen. */
   switchUser: async () => {

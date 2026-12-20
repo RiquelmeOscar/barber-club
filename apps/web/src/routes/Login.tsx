@@ -4,6 +4,7 @@ import { Link, useLocation, useNavigate } from 'react-router';
 import { Failure, Field, Hero, Loading } from '../components/ui.tsx';
 import { api } from '../lib/backend.ts';
 import { groupTestUsers, landing, lastShop } from '../lib/entry.ts';
+import { DEMO, SHOW_TEST_PROFILES } from '../lib/env.ts';
 import { ROLE_LABEL } from '../lib/format.ts';
 import { useAction, useData } from '../lib/hooks.ts';
 
@@ -75,10 +76,14 @@ export default function Login() {
           </form>
           {problem && <p className="error" role="alert">{problem}</p>}
         </section>
-        {import.meta.env.DEV && (
+        {SHOW_TEST_PROFILES && (
           <section className="panel">
             <h2>Demostración</h2>
-            <p className="muted small">Solo en esta computadora: elegí con quién entrar, sin contraseña. Cada pestaña tiene su propia sesión.</p>
+            <p className="muted small">
+              {DEMO
+                ? 'Elegí con quién entrar, sin contraseña. Los datos son de ejemplo y lo que cambies queda guardado solo en este navegador. Cada pestaña tiene su propia sesión.'
+                : 'Solo en esta computadora: elegí con quién entrar, sin contraseña. Cada pestaña tiene su propia sesión.'}
+            </p>
             <Demo busy={busy} enter={enter} />
           </section>
         )}
