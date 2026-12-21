@@ -1,6 +1,7 @@
 import { ERROR_MESSAGES, normalizePhone, progress, type LookupResponse } from '@barber/shared';
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
-import { Link, useParams } from 'react-router';
+import { Link, useNavigate, useParams } from 'react-router';
+import { DemoBar } from '../components/DemoBar.tsx';
 import { Field, Hero, Loading, Message, PageFailure } from '../components/ui.tsx';
 import { api, toAppError } from '../lib/backend.ts';
 import { EVENT_LABEL, money, shortDate, signed } from '../lib/format.ts';
@@ -93,6 +94,7 @@ function Result({ data, shop, onChangePhone }: { data: Found; shop: PublicShop; 
 
 function ShopPage({ shop }: { shop: PublicShop }) {
   const { slug } = shop;
+  const navigate = useNavigate();
   const [phone, setPhone] = useState(() => rememberedPhone(slug));
   const [state, setState] = useState<State>(() => (phone ? { step: 'loading', auto: true } : { step: 'idle' }));
   const phoneField = useRef<HTMLInputElement>(null);
@@ -157,6 +159,8 @@ function ShopPage({ shop }: { shop: PublicShop }) {
   return (
     <div style={{ '--shop': shop.brand_color } as CSSProperties}>
       <Hero eyebrow={shop.tagline || 'Club de clientes'} title={shop.name} color={shop.brand_color} narrow />
+      {/* The customer has no account: leaving forgets the phone, so the next tester starts clean. */}
+      <DemoBar role="Cliente" place={shop.name} onExit={() => { rememberPhone(slug, null); void navigate('/'); }} />
       <main className="wrap">
         {state.step === 'loading' && state.auto && <p className="muted" role="status">Buscando tus puntos…</p>}
         {found && <Result data={state.data} shop={shop} onChangePhone={changePhone} />}

@@ -43,7 +43,7 @@ El rol se asigna **por barbería** (`shop_members`): una persona puede ser dueñ
 
 1. Ejecutá `iniciar.cmd`, o `pnpm dev`. En esta computadora Node está fuera del PATH: `$env:Path = "D:\tools\node;$env:Path"`.
 2. Abrí `http://127.0.0.1:5173`. La API escucha en el puerto 8787.
-3. En `/login`, elegí un perfil en **Demostración**, agrupados por barbería. No hay contraseña.
+3. En `/` está la guía **Cómo probar la demo**: escribí en Entrar el email del perfil (no hay contraseña). Para cambiar de perfil, **Cerrar sesión** en la franja «Demo» de arriba. El código de la guía está en `apps/web/src/lib/demo-guide.ts` y `components/DemoGuide.tsx`.
 
 | Usuario | Perfil |
 |---|---|

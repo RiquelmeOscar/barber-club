@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { api } from '../lib/backend.ts';
+import { DemoBar } from './DemoBar.tsx';
 
 /** One line header for the team screens. Touching the title opens a menu with what is not daily work. */
 export function TopBar({ title, tag, page, children }: { title: string; tag?: string; page?: string; children: ReactNode }) {
@@ -20,6 +22,7 @@ export function TopBar({ title, tag, page, children }: { title: string; tag?: st
         {tag && <span className="role">{tag}</span>}
       </div>
       <div className="pole" />
+      {tag && <DemoBar role={tag} place={title} onExit={() => void api.signOut()} />}
       {/* The browser's own dialog traps the focus, closes with Escape and returns the focus. */}
       <dialog ref={dialog} className="sheet" aria-label={`Menú de ${title}`} onClose={() => setOpen(false)} onClick={(e) => e.target === e.currentTarget && close()}>
         <div className="sheet-in">

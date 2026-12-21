@@ -1,4 +1,3 @@
-import type { TestUser } from './backend.ts';
 import type { MyContext } from './types.ts';
 
 const LAST_SHOP = 'barber-club-last-shop';
@@ -36,26 +35,4 @@ export function landing(me: MyContext, last: string | null): string {
   if (only) return only;
   if (last && placesOf(me).includes(panelUrl(last))) return panelUrl(last);
   return me.is_admin ? '/admin' : '/';
-}
-
-export interface DemoShop {
-  slug: string;
-  name: string;
-  people: { email: string; role: 'owner' | 'barber' }[];
-}
-
-export function groupTestUsers(users: TestUser[]): { shops: DemoShop[]; others: { email: string; is_admin: boolean }[] } {
-  const shops = new Map<string, DemoShop>();
-  for (const user of users) {
-    for (const s of user.shops) {
-      const group = shops.get(s.slug) ?? { slug: s.slug, name: s.shop, people: [] };
-      group.people.push({ email: user.email, role: s.role });
-      shops.set(s.slug, group);
-    }
-  }
-  for (const group of shops.values()) group.people.sort((a, b) => Number(b.role === 'owner') - Number(a.role === 'owner'));
-  return {
-    shops: [...shops.values()].sort((a, b) => a.name.localeCompare(b.name, 'es')),
-    others: users.filter((u) => u.is_admin || !u.shops.length).map(({ email, is_admin }) => ({ email, is_admin })),
-  };
 }

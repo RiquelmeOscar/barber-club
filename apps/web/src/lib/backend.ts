@@ -2,7 +2,7 @@
 // moving to a real Supabase project means replacing this file, not the screens.
 import { AppError, isErrorCode, lookupResponseSchema, type LookupResponse } from '@barber/shared';
 import { useSyncExternalStore } from 'react';
-import { BASE_PATH } from './env.ts';
+import { BASE_PATH, SHOW_TEST_PROFILES } from './env.ts';
 import type { AdminShop, Activity, Customer, Invite, MyContext, OpResult, Panel, PublicShop, Team } from './types.ts';
 
 // Per tab on purpose while local: an owner and a barber can be open side by side.
@@ -88,12 +88,6 @@ const rpc = <T = null>(name: string, args: object = {}) => call<T>('POST', `/rpc
 export const toAppError = (error: unknown): AppError =>
   error instanceof AppError ? error : new AppError('UNEXPECTED');
 
-export interface TestUser {
-  email: string;
-  is_admin: boolean;
-  shops: { role: 'owner' | 'barber'; shop: string; slug: string }[];
-}
-
 export const api = {
   // public
   publicShop: (slug: string) => rpc<PublicShop | null>('get_public_shop', { _slug: slug }),
@@ -101,7 +95,6 @@ export const api = {
     lookupResponseSchema.parse(await call('POST', '/functions/public-lookup', { slug, phone, verificationToken })),
 
   // session
-  testUsers: () => call<TestUser[]>('GET', '/auth/test-users'),
   signIn: async (email: string) => session.set((await call<{ token: string }>('POST', '/auth/sign-in', { email })).token),
   /**
    * Leaves through a full page load: the next person starts clean, not on the previous one's screen.
@@ -110,7 +103,8 @@ export const api = {
   signOut: async () => {
     await call('POST', '/auth/sign-out', {}).catch(() => null);
     session.clear();
-    location.assign(`${BASE_PATH}/login`);
+    // In the demo, back to the guide with the data of every profile.
+    location.assign(`${BASE_PATH}${SHOW_TEST_PROFILES ? '/' : '/login'}`);
   },
   /** Asks for another sign-in and comes back to the same screen. */
   switchUser: async () => {

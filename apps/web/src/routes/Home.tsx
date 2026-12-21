@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { Link, Navigate } from 'react-router';
 import { Failure, Hero, Loading } from '../components/ui.tsx';
 import { api, useSession } from '../lib/backend.ts';
@@ -5,6 +6,9 @@ import { onlyPlace } from '../lib/entry.ts';
 import { DEMO, SHOW_TEST_PROFILES } from '../lib/env.ts';
 import { ROLE_LABEL } from '../lib/format.ts';
 import { useData } from '../lib/hooks.ts';
+
+// Only the demo needs it: the real home page does not download the guide or the QR code.
+const DemoGuide = lazy(() => import('../components/DemoGuide.tsx'));
 
 /** For whoever has several places to go. With only one, it opens by itself. */
 function MyShops() {
@@ -43,7 +47,12 @@ export default function Home() {
         {!token && <p>Cada corte suma puntos. Cada amigo que traés también. La barbería elige el premio.</p>}
       </Hero>
       <main className="wrap">
-        {token ? <section className="panel"><MyShops key={token} /></section> : (
+        {token ? <section className="panel"><MyShops key={token} /></section> : SHOW_TEST_PROFILES ? (
+          <>
+            {DEMO && <p className="note small">Esta es una demostración con datos de ejemplo. Lo que cambies queda guardado solo en este navegador.</p>}
+            <Suspense fallback={<Loading />}><DemoGuide /></Suspense>
+          </>
+        ) : (
           <>
             <section className="panel">
               <h2>¿Sos cliente?</h2>
@@ -54,8 +63,6 @@ export default function Home() {
               <p>Entrá para anotar clientes, sumar cortes y canjear premios.</p>
               <Link className="btn big" to="/login">Acceso del equipo</Link>
             </section>
-            {SHOW_TEST_PROFILES && <p className="muted small">Para probar como cliente, dueño o barbero, tocá <b>Acceso del equipo</b>: ahí está la demostración.</p>}
-            {DEMO && <p className="note small">Esta es una demostración con datos de ejemplo. Lo que cambies queda guardado solo en este navegador.</p>}
           </>
         )}
         <p className="small"><Link to="/privacidad">Política de privacidad</Link></p>

@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import { TopBar } from '../components/TopBar.tsx';
 import { Failure, Loading } from '../components/ui.tsx';
 import { api } from '../lib/backend.ts';
+import { SHOW_TEST_PROFILES } from '../lib/env.ts';
 import { ROLE_LABEL } from '../lib/format.ts';
 import { useData } from '../lib/hooks.ts';
 import type { Panel } from '../lib/types.ts';
@@ -32,7 +33,8 @@ export function AccountMenu({ shop }: { shop?: Panel }) {
       <ul className="menu">
         {shop && data?.is_admin && <li><Link to="/admin">Ir a la plataforma</Link></li>}
         {shop && <li><Link to={`/b/${shop.slug}`} target="_blank">Ver como cliente</Link></li>}
-        <li><button type="button" onClick={() => void api.signOut()}>Cerrar sesión</button></li>
+        {/* In the demo the button is always in sight, in the demo bar: one is enough. */}
+        {!SHOW_TEST_PROFILES && <li><button type="button" onClick={() => void api.signOut()}>Cerrar sesión</button></li>}
       </ul>
       {data && <p className="muted small break">Entraste como {data.email}</p>}
     </>

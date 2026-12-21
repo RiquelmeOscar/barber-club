@@ -1,5 +1,5 @@
 import { test, type Page } from '@playwright/test';
-import { openCustomer, signIn } from './helpers.ts';
+import { openCustomer, signIn, signInAs } from './helpers.ts';
 
 const prefix = process.env.SHOT ?? 'antes';
 const dir = 'design-system/assets/screenshots';
@@ -53,8 +53,7 @@ test('activity and settings', async ({ page }) => {
 
 test('setup wizard', async ({ context, page }) => {
   await page.setViewportSize(PHONE);
-  await page.goto('login');
-  await page.getByRole('button', { name: /^Administrador, entrar como/ }).click();
+  await signInAs(page, 'platform-admin@example.test');
   await page.waitForURL(/\/admin/);
   await shot(page, 'plataforma-movil');
   await page.goto('admin/nueva');

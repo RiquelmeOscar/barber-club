@@ -1,11 +1,11 @@
 import { expect, test } from '@playwright/test';
+import { signInAs } from './helpers.ts';
 
 // The setup wizard only appears to the owner of a new shop: the admin creates it, the owner accepts
 // the invitation (in another tab: sessions are per tab) and lands on step 1.
 test('a new owner goes through the five setup steps', async ({ context, page }) => {
   test.setTimeout(90_000);
-  await page.goto('login');
-  await page.getByRole('button', { name: /^Administrador, entrar como/ }).click();
+  await signInAs(page, 'platform-admin@example.test');
   await page.waitForURL(/\/admin/);
   await page.goto('admin/nueva');
   await page.getByLabel('Nombre').fill('Barbería Nueva');
