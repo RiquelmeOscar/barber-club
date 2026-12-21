@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
-import { addCustomer, signIn } from './helpers.ts';
+import { signIn } from './helpers.ts';
 
 // The mechanical checks of the barber-club-ux-movil skill (scripts/revisar-movil.js) on every
 // panel screen and on the customer page, with a shop name and a customer name of 40 letters.
@@ -47,11 +47,12 @@ test('panel and customer page pass the mobile checks with long names', async ({ 
   await expect(page.getByRole('heading', { name: CUSTOMER, level: 2 })).toBeVisible();
   await check(page, 'Ficha');
 
-  for (const [path, heading] of [
+  const screens: [string, string][] = [
     ['actividad', 'Actividad reciente'], ['local', 'Mi local'], ['local/precios', 'Servicios y precios'],
     ['local/premios', 'Premios'], ['local/puntos', 'Puntos'], ['local/datos', 'Datos del local'],
     ['local/equipo', 'Equipo'], ['local/pausa', 'Pausar el club'],
-  ]) {
+  ];
+  for (const [path, heading] of screens) {
     await page.goto(`panel/barberia-a/${path}`);
     await expect(page.getByRole('heading', { name: heading, level: 2 })).toBeVisible();
     await check(page, heading);
