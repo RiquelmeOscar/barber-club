@@ -32,7 +32,7 @@ export function ActivityTab({ shop }: { shop: Panel }) {
       <ul className="list">
         {data.map((e) => (
           <li key={e.id} className={`wraps ${e.voided ? 'voided' : ''}`}>
-            <div style={{ flex: '1 1 200px' }}>
+            <div className="grow">
               <b>{e.customer_name ?? 'Cliente'}</b> · {EVENT_LABEL[e.type]}{detail(e) && `: ${detail(e)}`}
               <div className="muted small">{dateTime(e.created_at, shop.timezone)} · {e.actor_name}{e.voided && ' · Anulado'}</div>
             </div>

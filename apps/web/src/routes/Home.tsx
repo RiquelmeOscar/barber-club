@@ -21,12 +21,12 @@ function MyShops() {
           {data.shops.map((s) => (
             <li key={s.slug}>
               <Link to={`/panel/${s.slug}`}>
-                <span><b>{s.name}</b><span className="muted small" style={{ display: 'block' }}>{ROLE_LABEL[s.role]}{s.status === 'paused' && ' · En pausa'}</span></span>
+                <span><b>{s.name}</b><span className="muted small block">{ROLE_LABEL[s.role]}{s.status === 'paused' && ' · En pausa'}</span></span>
                 <span aria-hidden="true">›</span>
               </Link>
             </li>
           ))}
-          {data.is_admin && <li><Link to="/admin"><span><b>Plataforma</b><span className="muted small" style={{ display: 'block' }}>Administrador</span></span><span aria-hidden="true">›</span></Link></li>}
+          {data.is_admin && <li><Link to="/admin"><span><b>Plataforma</b><span className="muted small block">Administrador</span></span><span aria-hidden="true">›</span></Link></li>}
         </ul>
       ) : <p>Pedile al dueño que te invite con este email.</p>}
       <p className="muted small break">Entraste como {data.email}</p>

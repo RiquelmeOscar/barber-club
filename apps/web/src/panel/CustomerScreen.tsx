@@ -84,7 +84,7 @@ function OwnerTools({ shop, customer, action, onChange, onGone }: { shop: Panel;
     <details>
       <summary>Opciones del dueño</summary>
       <form className="row" noValidate onSubmit={(e) => { e.preventDefault(); void adjust(); }}>
-        <div style={{ width: 130 }}>
+        <div className="points-field">
           <Field label="Ajustar puntos">{(p) => <input {...p} inputMode="text" maxLength={5} placeholder="5 o -5" autoComplete="off" value={points} onChange={(e) => setPoints(e.target.value)} />}</Field>
         </div>
         <Field label="Motivo" className="grow">{(p) => <input {...p} maxLength={120} autoComplete="off" value={note} onChange={(e) => setNote(e.target.value)} />}</Field>

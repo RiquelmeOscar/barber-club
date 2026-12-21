@@ -94,7 +94,7 @@ export function RewardsFields({ draft, setDraft }: DraftProps) {
       ))}
       <button type="button" className="btn ghost" disabled={draft.rewards.length >= 20}
         onClick={() => setDraft((d) => ({ ...d, rewards: [...d.rewards, { row: row(), name: '', description: '', cost: 100 }] }))}>Agregar premio</button>
-      <p className="muted small" style={{ marginTop: 10 }}>Si no querés ofrecer premios, dejá la lista vacía. En la tarjeta impresa entran 4.</p>
+      <p className="muted small mt-2">Si no querés ofrecer premios, dejá la lista vacía. En la tarjeta impresa entran 4.</p>
     </div>
   );
 }
@@ -128,7 +128,7 @@ export function ServicesFields({ draft, setDraft }: DraftProps) {
       ))}
       <button type="button" className="btn ghost" disabled={draft.services.length >= 30}
         onClick={() => setDraft((d) => ({ ...d, services: [...d.services, { row: row(), name: '', price: 0 }] }))}>Agregar servicio</button>
-      <p className="muted small" style={{ marginTop: 10 }}>En la tarjeta impresa entran 4.</p>
+      <p className="muted small mt-2">En la tarjeta impresa entran 4.</p>
     </div>
   );
 }

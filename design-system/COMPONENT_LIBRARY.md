@@ -10,7 +10,7 @@ Marcas: **Hoy** es lo que hace el código. **Etapa 6** es un cambio aprobado o p
 2. **Solo tokens.** Ningún color, tamaño, espacio ni radio escrito a mano (`DESIGN_TOKENS.md`).
 3. **Sin estilos en línea, salvo valores dinámicos.** Hoy hay 19 `style=`:
    - **4 se quedan**, porque dependen de los datos: el color del dueño (`--shop`) en `Hero`, en la página del cliente y en el panel, y el ancho de la barra de avance.
-   - **15 son fijos** (márgenes como `marginTop: 10`, `display: block`, anchos). En la Etapa 6 pasan a clases o al `gap` del contenedor.
+   - **Los fijos ya no existen** (Etapa 6, paso 7): eran 14 y pasaron a clases (`.block`, `.mt-2` a `.mt-4`, `.actions.center`, `.full-row`, `.points-field`). `tests/inline-styles.test.ts` falla si vuelve a aparecer uno.
 4. **Datos de usuarios como texto.** Nunca `dangerouslySetInnerHTML` (`CLAUDE.md`, regla 10).
 5. **Celular primero.** Cada componente se diseña a 360 px. En PC cambia la disposición, no el contenido.
 

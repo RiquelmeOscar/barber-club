@@ -18,7 +18,7 @@ function Rows({ shop, customers, visit, selected }: { shop: Panel; customers: Cu
       {customers.map((c) => (
         <li key={c.id}>
           <Link to={sectionUrl(shop.slug, 'customer')} state={{ phone: c.phone, list: visit }} aria-current={c.phone === selected ? 'true' : undefined}>
-            <span><b>{c.first_name}</b><span className="muted small" style={{ display: 'block' }}>{formatPhone(c.phone)} · {plural(c.visits, 'visita', 'visitas')}</span></span>
+            <span><b>{c.first_name}</b><span className="muted small block">{formatPhone(c.phone)} · {plural(c.visits, 'visita', 'visitas')}</span></span>
             <b className="num shrink">{c.balance} pts <span aria-hidden="true">›</span></b>
           </Link>
         </li>

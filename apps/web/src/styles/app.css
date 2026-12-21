@@ -186,3 +186,13 @@ summary { cursor: pointer; font-weight: 600; padding: var(--space-3) 0; min-heig
 /* An action that reads as a link (customer page: "Cambiar teléfono"). Still 44 px tall. */
 .linkbtn { display: inline-flex; align-items: center; min-height: 44px; padding: 0; background: none; border: 0; color: var(--blue); font: inherit; text-decoration: underline; cursor: pointer; }
 .linkbtn.small { font-size: var(--text-sm); }
+
+/* Small helpers that replaced inline styles (COMPONENT_LIBRARY.md, rule 3). */
+.block { display: block; }
+.mt-2 { margin-top: var(--space-2); }
+.mt-3 { margin-top: var(--space-3); }
+.mt-4 { margin-top: var(--space-4); }
+.actions.center { justify-content: center; }
+.full-row { flex: 1 1 100%; }
+.list > li > .grow { flex: 1 1 200px; }
+.points-field { width: 130px; }

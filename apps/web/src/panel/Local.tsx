@@ -30,7 +30,7 @@ export function Local({ shop }: { shop: Panel }) {
         {rows.map((r) => (
           <li key={r.to}>
             <Link to={r.to}>
-              <span><b>{r.title}</b><span className="muted small" style={{ display: 'block' }}>{r.hint}</span></span>
+              <span><b>{r.title}</b><span className="muted small block">{r.hint}</span></span>
               <span aria-hidden="true">›</span>
             </Link>
           </li>

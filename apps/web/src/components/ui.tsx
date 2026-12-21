@@ -89,7 +89,7 @@ export function PageFailure({ error, retry }: { error: AppError; retry: () => vo
   return (
     <Message title={denied ? 'No tenés acceso' : 'No pudimos cargar esta pantalla'}>
       <p>{error.userMessage}</p>
-      <div className="actions" style={{ justifyContent: 'center' }}>
+      <div className="actions center">
         {!denied && (
           <button className="btn" type="button" onClick={retry}>
             Reintentar
@@ -174,8 +174,7 @@ export function ReasonForm({ label, submit, busy, onSubmit, onCancel }: {
   const [reason, setReason] = useState('');
   return (
     <form
-      className="row"
-      style={{ flex: '1 1 100%' }}
+      className="row full-row"
       onSubmit={(e) => {
         e.preventDefault();
         onSubmit(reason.trim());

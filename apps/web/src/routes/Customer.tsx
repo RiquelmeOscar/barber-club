@@ -69,7 +69,7 @@ function Result({ data, shop, onChangePhone }: { data: Found; shop: PublicShop; 
                 </li>
               ))}
             </ul>
-            <p className="small muted" style={{ marginTop: 10 }}>Para canjear, mostrá esta pantalla en la caja.</p>
+            <p className="small muted mt-2">Para canjear, mostrá esta pantalla en la caja.</p>
           </>
         )}
         <button className="linkbtn small" type="button" onClick={onChangePhone}>¿No sos {data.first_name}? Cambiar teléfono</button>
@@ -170,11 +170,11 @@ function ShopPage({ shop }: { shop: PublicShop }) {
               <button className="btn" disabled={state.step === 'loading'}>Ver mis puntos</button>
             </form>
             <div role="status">
-              {state.step === 'loading' && <p className="muted" style={{ marginTop: 10 }}>Buscando tus puntos…</p>}
+              {state.step === 'loading' && <p className="muted mt-2">Buscando tus puntos…</p>}
               {state.step === 'message' && <p className="error">{state.text}</p>}
             </div>
             {state.step === 'verify' && (
-              <div className="note stack" style={{ marginTop: 12 }}>
+              <div className="note stack mt-3">
                 <p>Probaste con varios números. Confirmanos que sos una persona para seguir.</p>
                 <div><button className="btn" type="button" onClick={() => submit('local-human')}>Soy una persona</button></div>
               </div>

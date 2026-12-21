@@ -48,7 +48,7 @@ export function Setup({ shop, reload }: { shop: Panel; reload: () => void }) {
           <InviteForm shop={shop} onInvited={() => {}} />
         </>
       )}
-      <div className="actions" style={{ marginTop: 18 }}>
+      <div className="actions mt-4">
         {step > 0 && <button className="btn ghost" type="button" disabled={busy} onClick={() => setStep(step - 1)}>Atrás</button>}
         <button className="btn" form="setup" disabled={busy}>{last ? 'Terminar y ver la tarjeta' : 'Siguiente'}</button>
       </div>
