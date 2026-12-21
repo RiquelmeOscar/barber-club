@@ -31,10 +31,18 @@ Señalética de barbería: azul marino, blanco y rojo, con una franja diagonal t
 ## Pantallas
 
 ### Cliente: `/b/<slug>`
-1. Encabezado azul con nombre y frase, franja diagonal.
-2. Formulario "Mis puntos": teléfono (`type=tel`, `autocomplete=tel`) y botón **Ver mis puntos**.
-3. Resultado: "Hola, {nombre}", puntos grandes, barra hacia el próximo premio, texto "Te faltan N puntos para {premio}", lista de premios con etiqueta **Disponible** o **Faltan N**, últimos movimientos con signo y fecha.
-4. Bloques informativos: "Cómo sumás puntos" (solo reglas activas) y "Precios".
+Los puntos van primero: quien vuelve ve su saldo sin tocar nada y sin pasar por el formulario.
+
+1. Encabezado azul con la frase (en texto normal) y el nombre, franja diagonal.
+2. **Primera visita, o después de cambiar el teléfono:** formulario "Mis puntos" con el teléfono (`type=tel`, `autocomplete=tel`) y el botón **Ver mis puntos**.
+3. **Con el teléfono encontrado o recordado en el celular**, el formulario no aparece. En su lugar, primero:
+   - "Hola, {nombre}", los puntos grandes, la barra hacia el próximo premio y "Te faltan N puntos para {premio}";
+   - la lista de premios con la etiqueta **Disponible** o **Faltan N**, y "Para canjear, mostrá esta pantalla en la caja";
+   - el enlace **¿No sos {nombre}? Cambiar teléfono**, que borra el teléfono guardado en ese celular y vuelve a mostrar el formulario.
+4. Últimos movimientos, con signo y fecha.
+5. Bloques informativos: "Cómo sumás puntos" (solo reglas activas) y "Precios".
+
+A 360 × 640, los puntos terminan a unos 306 px: entran en la primera pantalla junto con los premios.
 
 | Estado | Texto |
 |---|---|

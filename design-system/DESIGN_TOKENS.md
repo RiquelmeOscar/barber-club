@@ -99,7 +99,7 @@ Hoy hay 15 tamaños distintos (`AUDIT.md`). Se reducen a 9:
 | `--title-md` | 1,8 rem | Títulos de panel (h2), nombre del cliente | 1,7 y 1,8 |
 | `--title-lg` | clamp(2,2 rem, 9vw, 3,4 rem) | Nombre de la barbería | Igual |
 | `--number-lg` | 3 rem | Puntos en la ficha de la Caja, al lado del nombre | 3 (sin cambio; el boceto usó 3,4 rem pero no se probó con nombres de 40 letras) |
-| `--number-xl` | 4,6 rem | Puntos en la página del cliente | 4,6 (el boceto usó 5,4 rem; se decide al implementar "los puntos primero", midiendo a 360 px) |
+| `--number-xl` | 5,4 rem | Puntos en la página del cliente | 4,6. Decidido en la Etapa 6: a 360 × 640 el bloque de puntos termina a 306 px (295 con 4,6 rem), y los premios y "Cambiar teléfono" siguen entrando en la primera pantalla |
 
 | Token | Valor | Uso |
 |---|---|---|

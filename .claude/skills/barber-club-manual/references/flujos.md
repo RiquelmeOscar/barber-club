@@ -23,9 +23,9 @@ Dentro del panel, tocando el nombre de la barbería se abre un menú con **Cambi
 
 1. Abre `/b/<slug>` con el QR.
 2. Escribe su teléfono y toca **Ver mis puntos**.
-3. Ve saldo, avance al próximo premio, premios, últimos 6 movimientos, reglas y precios.
+3. Ve primero el saldo, el avance al próximo premio y los premios. Debajo, los últimos 6 movimientos, las reglas y los precios. El formulario desaparece.
 
-El teléfono queda guardado en ese celular y la próxima vez consulta solo. **Olvidar mi teléfono en este celular** lo borra.
+El teléfono queda guardado en ese celular y la próxima vez consulta solo: los puntos aparecen arriba, sin formulario. **¿No sos {nombre}? Cambiar teléfono** borra el teléfono guardado y vuelve a mostrar el formulario.
 
 Límites: 5 consultas por minuto y 20 por hora desde la misma conexión, y 10 por hora para un mismo teléfono. Después de 3 fallos seguidos pide **Soy una persona**. En las pruebas manuales es fácil llegar al límite: esperá un minuto.
 

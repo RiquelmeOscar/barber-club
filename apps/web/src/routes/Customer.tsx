@@ -27,7 +27,8 @@ function rememberPhone(slug: string, phone: string | null) {
 type Found = Extract<LookupResponse, { found: true }>;
 type State =
   | { step: 'idle' }
-  | { step: 'loading' }
+  // auto: the lookup of the phone remembered on this device, before the person touches anything.
+  | { step: 'loading'; auto?: boolean }
   | { step: 'message'; text: string }
   | { step: 'verify' }
   | { step: 'missing' }
@@ -39,56 +40,66 @@ const REJECTED: Record<'verify' | 'invalid_phone' | 'rate_limited', State> = {
   rate_limited: { step: 'message', text: 'Probaste muchas veces. Esperá un minuto y volvé a intentar.' },
 };
 
-function Result({ data, shop }: { data: Found; shop: PublicShop }) {
+/** Points first: the balance, how far the next reward is and the rewards, before anything else. */
+function Result({ data, shop, onChangePhone }: { data: Found; shop: PublicShop; onChangePhone: () => void }) {
   const goal = progress(data.points, data.rewards);
   return (
-    <section className="panel" aria-label="Tus puntos">
-      {data.paused && <p className="note">El club está en pausa por ahora. Tus puntos siguen guardados.</p>}
-      <div className="muted">Hola, {data.first_name}</div>
-      <div className="bigpts"><span>{data.points}</span><small>{data.points === 1 ? 'punto' : 'puntos'}</small></div>
-      {goal && (
-        <>
-          <div className="bar" role="progressbar" aria-label="Avance hacia el próximo premio" aria-valuenow={goal.percent} aria-valuemin={0} aria-valuemax={100}>
-            <i style={{ width: `${goal.percent}%` }} />
-          </div>
-          <p className="small muted">
-            {goal.next ? (
-              <>Te {goal.next.missing === 1 ? 'falta' : 'faltan'} <b className="num">{goal.next.missing}</b> {goal.next.missing === 1 ? 'punto' : 'puntos'} para <b>{goal.next.name}</b></>
-            ) : 'Ya podés canjear cualquier premio'}
-          </p>
-          <h3>Premios</h3>
-          <ul className="list">
-            {data.rewards.map((r) => (
-              <li key={`${r.name}-${r.cost}`}>
-                <div><b>{r.name}</b><div className="muted small">{r.cost} puntos{r.description && ` · ${r.description}`}</div></div>
-                {data.points >= r.cost ? <span className="tag ok">Disponible</span> : <span className="tag num">Faltan {r.cost - data.points}</span>}
-              </li>
-            ))}
-          </ul>
-          <p className="small muted" style={{ marginTop: 10 }}>Para canjear, mostrá esta pantalla en la caja.</p>
-        </>
-      )}
-      {data.recent.length > 0 && (
-        <>
-          <h3>Últimos movimientos</h3>
-          <ul className="list">
-            {data.recent.map((e, i) => (
-              <li key={i}>
-                <div>{e.type === 'referral' ? 'Trajiste a un amigo' : EVENT_LABEL[e.type]}{e.reward && `: ${e.reward}`}<div className="muted small">{shortDate(e.at, shop.timezone)}</div></div>
-                <b className={`num ${e.points > 0 ? 'pos' : 'neg'}`}>{signed(e.points)}</b>
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
-    </section>
+    <>
+      <section className="panel" aria-labelledby="points-title">
+        <h2 className="sr-only" id="points-title">Tus puntos</h2>
+        {data.paused && <p className="note">El club está en pausa por ahora. Tus puntos siguen guardados.</p>}
+        <div className="muted">Hola, {data.first_name}</div>
+        <div className="bigpts"><span>{data.points}</span><small>{data.points === 1 ? 'punto' : 'puntos'}</small></div>
+        {goal && (
+          <>
+            <div className="bar" role="progressbar" aria-label="Avance hacia el próximo premio" aria-valuenow={goal.percent} aria-valuemin={0} aria-valuemax={100}>
+              <i style={{ width: `${goal.percent}%` }} />
+            </div>
+            <p className="small muted">
+              {goal.next ? (
+                <>Te {goal.next.missing === 1 ? 'falta' : 'faltan'} <b className="num">{goal.next.missing}</b> {goal.next.missing === 1 ? 'punto' : 'puntos'} para <b>{goal.next.name}</b></>
+              ) : 'Ya podés canjear cualquier premio'}
+            </p>
+            <h3>Premios</h3>
+            <ul className="list">
+              {data.rewards.map((r) => (
+                <li key={`${r.name}-${r.cost}`}>
+                  <div><b>{r.name}</b><div className="muted small">{r.cost} puntos{r.description && ` · ${r.description}`}</div></div>
+                  {data.points >= r.cost ? <span className="tag ok">Disponible</span> : <span className="tag num">Faltan {r.cost - data.points}</span>}
+                </li>
+              ))}
+            </ul>
+            <p className="small muted" style={{ marginTop: 10 }}>Para canjear, mostrá esta pantalla en la caja.</p>
+          </>
+        )}
+        <button className="linkbtn small" type="button" onClick={onChangePhone}>¿No sos {data.first_name}? Cambiar teléfono</button>
+      </section>
+        {data.recent.length > 0 && (
+          <section className="panel">
+            <h2>Últimos movimientos</h2>
+            <ul className="list">
+              {data.recent.map((e, i) => (
+                <li key={i}>
+                  <div>{e.type === 'referral' ? 'Trajiste a un amigo' : EVENT_LABEL[e.type]}{e.reward && `: ${e.reward}`}<div className="muted small">{shortDate(e.at, shop.timezone)}</div></div>
+                  <b className={`num ${e.points > 0 ? 'pos' : 'neg'}`}>{signed(e.points)}</b>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+    </>
   );
 }
 
 function ShopPage({ shop }: { shop: PublicShop }) {
   const { slug } = shop;
   const [phone, setPhone] = useState(() => rememberedPhone(slug));
-  const [state, setState] = useState<State>(() => ({ step: phone ? 'loading' : 'idle' }));
+  const [state, setState] = useState<State>(() => (phone ? { step: 'loading', auto: true } : { step: 'idle' }));
+  const phoneField = useRef<HTMLInputElement>(null);
+  const [changes, setChanges] = useState(0);
+  useEffect(() => {
+    if (changes) phoneField.current?.focus();
+  }, [changes]);
   const request = useRef(0);
 
   const ask = useCallback(
@@ -128,6 +139,15 @@ function ShopPage({ shop }: { shop: PublicShop }) {
     setState({ step: 'loading' });
     void ask(phone, token);
   };
+  const changePhone = () => {
+    rememberPhone(slug, null);
+    setPhone('');
+    setState({ step: 'idle' });
+    setChanges((n) => n + 1);
+  };
+  const found = state.step === 'found';
+  // Whoever comes back skips the form: it only shows when there is no balance to show.
+  const showForm = !found && !(state.step === 'loading' && state.auto);
   const rules = [
     { label: 'Cada corte', points: shop.pts_per_visit },
     { label: 'Cada amigo que traés', hint: 'Que diga tu número cuando se anote. Sumás cuando se corta por primera vez.', points: shop.pts_per_referral },
@@ -138,31 +158,29 @@ function ShopPage({ shop }: { shop: PublicShop }) {
     <div style={{ '--shop': shop.brand_color } as CSSProperties}>
       <Hero eyebrow={shop.tagline || 'Club de clientes'} title={shop.name} color={shop.brand_color} narrow />
       <main className="wrap">
-        <section className="panel">
-          <h2>Mis puntos</h2>
-          <form className="row" noValidate onSubmit={(e) => { e.preventDefault(); submit(); }}>
-            <Field label="Tu teléfono" className="grow">
-              {(p) => <input {...p} type="tel" autoComplete="tel" placeholder="Ej. 11 5555 1234" maxLength={40} value={phone} onChange={(e) => setPhone(e.target.value)} />}
-            </Field>
-            <button className="btn" disabled={state.step === 'loading'}>Ver mis puntos</button>
-          </form>
-          <div role="status">
-            {state.step === 'loading' && <p className="muted" style={{ marginTop: 10 }}>Buscando tus puntos…</p>}
-            {state.step === 'message' && <p className="error">{state.text}</p>}
-          </div>
-          {state.step === 'verify' && (
-            <div className="note stack" style={{ marginTop: 12 }}>
-              <p>Probaste con varios números. Confirmanos que sos una persona para seguir.</p>
-              <div><button className="btn" type="button" onClick={() => submit('local-human')}>Soy una persona</button></div>
+        {state.step === 'loading' && state.auto && <p className="muted" role="status">Buscando tus puntos…</p>}
+        {found && <Result data={state.data} shop={shop} onChangePhone={changePhone} />}
+        {showForm && (
+          <section className="panel">
+            <h2>Mis puntos</h2>
+            <form className="row" noValidate onSubmit={(e) => { e.preventDefault(); submit(); }}>
+              <Field label="Tu teléfono" className="grow">
+                {(p) => <input {...p} ref={phoneField} type="tel" autoComplete="tel" placeholder="Ej. 11 5555 1234" maxLength={40} value={phone} onChange={(e) => setPhone(e.target.value)} />}
+              </Field>
+              <button className="btn" disabled={state.step === 'loading'}>Ver mis puntos</button>
+            </form>
+            <div role="status">
+              {state.step === 'loading' && <p className="muted" style={{ marginTop: 10 }}>Buscando tus puntos…</p>}
+              {state.step === 'message' && <p className="error">{state.text}</p>}
             </div>
-          )}
-          {state.step === 'found' && (
-            <button className="btn ghost" type="button" style={{ marginTop: 12 }}
-              onClick={() => { rememberPhone(slug, null); setPhone(''); setState({ step: 'idle' }); }}>
-              Olvidar mi teléfono en este celular
-            </button>
-          )}
-        </section>
+            {state.step === 'verify' && (
+              <div className="note stack" style={{ marginTop: 12 }}>
+                <p>Probaste con varios números. Confirmanos que sos una persona para seguir.</p>
+                <div><button className="btn" type="button" onClick={() => submit('local-human')}>Soy una persona</button></div>
+              </div>
+            )}
+          </section>
+        )}
 
         {state.step === 'missing' && (
           <section className="panel" role="status">
@@ -170,8 +188,7 @@ function ShopPage({ shop }: { shop: PublicShop }) {
             <p>Pedile a tu barbero que te anote, son diez segundos.</p>
           </section>
         )}
-        {state.step === 'found' && <Result data={state.data} shop={shop} />}
-        {shop.status === 'paused' && state.step !== 'found' && (
+        {shop.status === 'paused' && !found && (
           <p className="note">El club está en pausa por ahora. Tus puntos siguen guardados.</p>
         )}
 

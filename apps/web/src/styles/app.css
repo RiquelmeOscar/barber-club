@@ -26,7 +26,7 @@ b, strong { font-weight: 600; }
 .hero { background: var(--navy); color: var(--on-navy); }
 .hero-in { max-width: 960px; margin: 0 auto; padding: var(--space-6) var(--gutter); }
 .hero-in.narrow { max-width: 720px; }
-.hero .eyebrow { font-weight: 600; font-size: var(--text-xs); letter-spacing: 0.16em; text-transform: uppercase; color: var(--on-navy-muted); margin-bottom: var(--space-1); overflow-wrap: anywhere; }
+.hero .eyebrow { font-weight: 600; font-size: var(--text-sm); color: var(--on-navy-muted); margin-bottom: var(--space-1); overflow-wrap: anywhere; }
 .hero h1 { font-size: var(--title-lg); overflow-wrap: anywhere; }
 .hero p { color: var(--on-navy-soft); margin: var(--space-2) 0 0; max-width: 46ch; }
 .hero nav { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); margin-top: var(--space-2); }
@@ -164,3 +164,7 @@ summary { cursor: pointer; font-weight: 600; padding: var(--space-3) 0; min-heig
 .toast.error { background: var(--toast-error); margin: 0; font-size: var(--text-md); }
 .toast.on { opacity: 1; transform: translate(-50%, 0); }
 @media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
+
+/* An action that reads as a link (customer page: "Cambiar teléfono"). Still 44 px tall. */
+.linkbtn { display: inline-flex; align-items: center; min-height: 44px; padding: 0; background: none; border: 0; color: var(--blue); font: inherit; text-decoration: underline; cursor: pointer; }
+.linkbtn.small { font-size: var(--text-sm); }
