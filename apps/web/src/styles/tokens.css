@@ -63,6 +63,11 @@
   --z-toast: 20;
   /* Fixed bars on phones: the page keeps room for them. */
   --nav-height: 60px;
+  /* Motion (ANIMATION_GUIDELINES.md): short, and off with reduced motion. */
+  --dur-fast: 120ms;
+  --dur: 200ms;
+  --dur-highlight: 600ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
   --actionbar-height: 146px;
   color-scheme: light;
 }
@@ -88,5 +93,13 @@
     --ok-wash: #173b2c;
     --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 22px rgb(0 0 0 / 0.25);
     color-scheme: dark;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur: 0ms;
+    --dur-highlight: 0ms;
   }
 }

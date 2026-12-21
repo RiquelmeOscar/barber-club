@@ -151,6 +151,7 @@ Hoy hay una sola transición: la del aviso flotante, de 0,2 s. Qué se anima y q
 | `--dur-fast` | 120 ms | Respuesta al toque: botón presionado, cambio de estado |
 | `--dur` | 200 ms | Entrar y salir: aviso flotante, hojas |
 | `--ease` | cubic-bezier(0.2, 0, 0, 1) | Curva única |
+| `--dur-highlight` | 600 ms | Resaltado del saldo en la ficha. Agregado en la Etapa 6: el verde se mantiene el 40 % del tiempo y después se desvanece con `ease-out`, porque con `--ease` desaparecía antes de verse |
 
 Con `prefers-reduced-motion: reduce`, las duraciones pasan a 0.
 

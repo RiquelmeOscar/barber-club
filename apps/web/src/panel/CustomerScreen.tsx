@@ -107,6 +107,9 @@ function CustomerCard({ shop, customer, action, onChange }: { shop: Panel; custo
   const navigate = useNavigate();
   const [step, setStep] = useState<Step>({ name: 'ready' });
   const changedAt = useRef(0);
+  // The balance this card opened with: any other value came from an action here, and is highlighted.
+  const [openedWith] = useState(customer.balance);
+  const fresh = customer.balance !== openedWith;
   const active = shop.status === 'active';
   const cashier = sectionUrl(shop.slug, 'cashier');
   const afterDoubleTap = (then: () => void) => {
@@ -147,7 +150,7 @@ function CustomerCard({ shop, customer, action, onChange }: { shop: Panel; custo
           <div className="muted">{formatPhone(customer.phone)} · {plural(customer.visits, 'visita', 'visitas')}</div>
           {customer.last_visit_at && <div className="muted small">Última: {shortDate(customer.last_visit_at, shop.timezone)}</div>}
         </div>
-        <div className="pts"><span>{customer.balance}</span> pts</div>
+        <div className="pts"><span key={customer.balance} className={fresh ? 'fresh' : undefined}>{customer.balance}</span> pts</div>
       </div>
 
       {step.name === 'forcing' ? (

@@ -90,4 +90,25 @@ describe('app.css', () => {
   it('takes the stacking order from tokens', () => {
     expect(declarations(/^z-index$/).filter((d) => !d.includes('var(--z-'))).toEqual([]);
   });
+
+  // ANIMATION_GUIDELINES.md: durations come from tokens, so reduced motion turns them all off.
+  it('takes every duration from tokens', () => {
+    const timed = declarations(/^(transition|animation)(-[a-z]+)?$/).filter((d) => !/: none$/.test(d));
+    expect(timed.length).toBeGreaterThan(0);
+    expect(timed.filter((d) => /(?<![\w-])\d*\.?\d+m?s\b/.test(d))).toEqual([]);
+  });
+});
+
+describe('motion tokens', () => {
+  const reduced = css.slice(css.indexOf('@media (prefers-reduced-motion: reduce)'));
+  const durations = Object.keys(light).filter((name) => name.startsWith('dur'));
+
+  it('defines the durations of ANIMATION_GUIDELINES.md', () => {
+    expect(durations.sort()).toEqual(['dur', 'dur-fast', 'dur-highlight']);
+  });
+
+  it('turns every duration off with reduced motion', () => {
+    expect(css).toContain('@media (prefers-reduced-motion: reduce)');
+    for (const name of durations) expect(reduced).toMatch(new RegExp(`--${name}:\\s*0ms`));
+  });
 });
