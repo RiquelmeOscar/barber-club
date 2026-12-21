@@ -30,7 +30,7 @@ Se publica sola con cada push a `main` (`.github/workflows/pages.yml`), después
 
 ### Perfiles de prueba
 
-La página de inicio de la demo (y de la versión local) muestra **Cómo probar la demo**: los datos de cada perfil para escribirlos en Entrar, sin contraseña, y qué probar con cada uno. La misma guía aparece debajo del formulario de Entrar. Arriba de cada perfil hay una franja «Demo» con el único **Cerrar sesión**, que vuelve a la guía; en el cliente, además, olvida el teléfono. La guía trae un QR de la página del cliente para escanearlo con el celular (en la demo pública, ese celular arranca con los datos de ejemplo).
+La página de inicio de la demo (y de la versión local) trae el campo del email para entrar y, debajo, **Cómo probar la demo**: los datos de cada perfil para copiarlos en ese campo, sin contraseña, y qué probar con cada uno. La misma guía aparece debajo del formulario de Entrar. Arriba de cada perfil hay una franja «Demo» con el único **Cerrar sesión**, que vuelve a la guía; en el cliente, además, olvida el teléfono. La guía trae un QR de la página del cliente para escanearlo con el celular (en la demo pública, ese celular arranca con los datos de ejemplo).
 
 | Perfil | Usuario | Qué puede hacer |
 |---|---|---|

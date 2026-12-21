@@ -13,7 +13,7 @@ Después de **Entrar** el destino depende de la persona:
 3. Con varias: la última que abrió en ese celular. Si no hay, elige en `/`, en **¿A dónde vas?**; un administrador va a `/admin`.
 4. Sin ninguna: `/` le explica que pida una invitación.
 
-Con un solo destino, `/` lo abre directamente. En modo local y en la demo, `/` y `/login` muestran la guía **Cómo probar la demo**: el email o los teléfonos de cada perfil, para escribirlos, y qué probar. Cada perfil tiene una franja «Demo» con el único **Cerrar sesión**, que vuelve a la guía (en el cliente, además, olvida el teléfono guardado).
+Con un solo destino, `/` lo abre directamente. En modo local y en la demo, `/` trae el campo del email, y `/` y `/login` muestran debajo la guía **Cómo probar la demo**: el email o los teléfonos de cada perfil, para escribirlos, y qué probar. Cada perfil tiene una franja «Demo» con el único **Cerrar sesión**, que vuelve a la guía (en el cliente, además, olvida el teléfono guardado).
 
 Dentro del panel, tocando el nombre de la barbería se abre un menú con **Cambiar de barbería** (solo si hay otra), **Ver como cliente** y **Cerrar sesión**. El administrador ve además **Ir a la plataforma**.
 

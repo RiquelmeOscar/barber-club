@@ -12,11 +12,13 @@ test.describe('demo guide', () => {
     await expect(guide.getByText('11 5555-0101')).toBeVisible();
     await expect(guide.getByRole('img', { name: /QR/ })).toBeVisible();
     await expect(page.getByRole('button', { name: /entrar como/ })).toHaveCount(0);
+    // The email field is already there: no detour through another screen.
+    await expect(page.getByLabel('Tu email')).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Ir a Entrar' })).toHaveCount(0);
   });
 
-  test('the owner types the email, works and leaves with one visible button', async ({ page }) => {
+  test('the owner types the email on the first screen, works and leaves with one visible button', async ({ page }) => {
     await page.goto('./');
-    await page.getByRole('link', { name: 'Ir a Entrar' }).first().click();
     await page.getByLabel('Tu email').fill('owner-a@example.test');
     await page.getByRole('button', { name: 'Entrar', exact: true }).click();
     await expect(page).toHaveURL(/\/panel\/barberia-a/);

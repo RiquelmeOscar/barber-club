@@ -28,7 +28,7 @@ function Credential({ value, what }: { value: string; what: string }) {
   );
 }
 
-function Profile({ p, toLogin }: { p: GuideProfile; toLogin: boolean }) {
+function Profile({ p }: { p: GuideProfile }) {
   return (
     <article className="guide-card">
       <h3>{p.title}{p.shop && <span className="muted"> · {p.shop}</span>}</h3>
@@ -50,7 +50,6 @@ function Profile({ p, toLogin }: { p: GuideProfile; toLogin: boolean }) {
       <p className="small mt-2"><b>Probá:</b></p>
       <ul className="tries small">{p.tries.map((t) => <li key={t}>{t}</li>)}</ul>
       {p.note && <p className="muted small">{p.note}</p>}
-      {p.enter.kind === 'email' && toLogin && <Link className="btn ghost" to="/login">Ir a Entrar</Link>}
       {p.enter.kind === 'phone' && <CustomerWay slug={p.enter.slug} shop={p.shop ?? ''} />}
     </article>
   );
@@ -74,20 +73,20 @@ function CustomerWay({ slug, shop }: { slug: string; shop: string }) {
 }
 
 /** Only in the demo: what to type for each profile and what to try there. */
-export default function DemoGuide({ toLogin = true }: { toLogin?: boolean }) {
+export default function DemoGuide() {
   const [owner, barber, customer, ...more] = DEMO_GUIDE;
   return (
     <section className="panel" aria-labelledby="guide-title">
       <h2 id="guide-title">Cómo probar la demo</h2>
       <p>
-        Elegí un perfil, entrá con sus datos y probá lo que hace. Para cambiar de perfil, tocá <b>Cerrar sesión</b> en la franja «Demo» de arriba.
+        Elegí un perfil y probá lo que hace. El email va en el campo <b>Tu email</b>; el cliente entra desde su página. Para cambiar de perfil, tocá <b>Cerrar sesión</b> en la franja «Demo» de arriba.
       </p>
       <div className="guide">
-        {[owner!, barber!, customer!].map((p) => <Profile key={p.role} p={p} toLogin={toLogin} />)}
+        {[owner!, barber!, customer!].map((p) => <Profile key={p.role} p={p} />)}
       </div>
       <details className="mt-3">
         <summary>Más perfiles</summary>
-        {more.map((p) => <Profile key={p.role} p={p} toLogin={toLogin} />)}
+        {more.map((p) => <Profile key={p.role} p={p} />)}
         <article className="guide-card">
           <h3>Otra barbería · Barbería B</h3>
           <p className="small">Dueño <code>owner-b@example.test</code>, barbero <code>barber-b@example.test</code>. No tiene premios ni referidos.</p>

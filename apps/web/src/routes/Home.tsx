@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react';
 import { Link, Navigate } from 'react-router';
+import { SignInForm } from '../components/SignInForm.tsx';
 import { Failure, Hero, Loading } from '../components/ui.tsx';
 import { api, useSession } from '../lib/backend.ts';
 import { onlyPlace } from '../lib/entry.ts';
@@ -50,6 +51,11 @@ export default function Home() {
         {token ? <section className="panel"><MyShops key={token} /></section> : SHOW_TEST_PROFILES ? (
           <>
             {DEMO && <p className="note small">Esta es una demostración con datos de ejemplo. Lo que cambies queda guardado solo en este navegador.</p>}
+            <section className="panel" aria-labelledby="enter-title">
+              <h2 id="enter-title">Entrar</h2>
+              <p className="small">Escribí el email del perfil que elijas abajo. Para el cliente, abrí su página.</p>
+              <SignInForm />
+            </section>
             <Suspense fallback={<Loading />}><DemoGuide /></Suspense>
           </>
         ) : (

@@ -53,7 +53,7 @@ A 360 × 640, los puntos terminan a unos 306 px: entran en la primera pantalla j
 | Sin conexión | "No hay conexión. Probá de nuevo en un momento." |
 
 ### Inicio e ingreso: `/` y `/login`
-Al entrar, cada persona llega a su lugar: con una sola barbería, a su panel; con varias, a la última que abrió en ese celular; el administrador, a `/admin`. Solo elige en `/` quien tiene varias y todavía no abrió ninguna. En modo local y en la demo, `/` y `/login` muestran la guía **Cómo probar la demo** (datos de cada perfil para escribir, qué probar y un QR del cliente), y cada perfil tiene una franja «Demo» con el único **Cerrar sesión**. Nada de eso existe en producción.
+Al entrar, cada persona llega a su lugar: con una sola barbería, a su panel; con varias, a la última que abrió en ese celular; el administrador, a `/admin`. Solo elige en `/` quien tiene varias y todavía no abrió ninguna. En modo local y en la demo, `/` trae el campo del email, y `/` y `/login` muestran debajo la guía **Cómo probar la demo** (datos de cada perfil para escribir, qué probar y un QR del cliente), y cada perfil tiene una franja «Demo» con el único **Cerrar sesión**. Nada de eso existe en producción.
 
 ### Panel: `/panel/<slug>`
 Encabezado de una línea con la barbería y el rol. Al tocar el nombre se abre un menú: cambiar de barbería (si hay más de una), ver como cliente y cerrar sesión.
