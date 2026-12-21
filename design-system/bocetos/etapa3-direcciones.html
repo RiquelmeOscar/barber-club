@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barber Club: bocetos de la Etapa 3</title>
+<!--
+  Static sketches for design-system/DESIGN_DIRECTION.md. Not production code.
+  Fonts: Barlow (SIL Open Font License, see fonts/OFL-*.txt).
+  Sample data comes from supabase/seed.sql (fictional customers).
+-->
+<style>
+@font-face { font-family: Barlow; font-weight: 400; src: url(fonts/barlow-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: Barlow; font-weight: 500; src: url(fonts/barlow-latin-500-normal.woff2) format('woff2'); }
+@font-face { font-family: Barlow; font-weight: 600; src: url(fonts/barlow-latin-600-normal.woff2) format('woff2'); }
+@font-face { font-family: Barlow; font-weight: 700; src: url(fonts/barlow-latin-700-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Barlow Condensed'; font-weight: 500; src: url(fonts/barlow-condensed-latin-500-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Barlow Condensed'; font-weight: 600; src: url(fonts/barlow-condensed-latin-600-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Barlow Condensed'; font-weight: 700; src: url(fonts/barlow-condensed-latin-700-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Barlow Condensed'; font-weight: 800; src: url(fonts/barlow-condensed-latin-800-normal.woff2) format('woff2'); }
+
+/* ---------- Sheet (outside the phones) ---------- */
+* { box-sizing: border-box; }
+body { margin: 0; background: #d9dce1; color: #1b1d21; font: 16px/1.45 Barlow, system-ui, sans-serif; }
+.sheet { padding: 28px 24px 60px; max-width: 1240px; margin: 0 auto; }
+.sheet > h1 { font: 700 2rem 'Barlow Condensed', sans-serif; margin: 0 0 4px; }
+.sheet > p { margin: 0 0 24px; max-width: 70ch; }
+.dir { margin: 0 0 44px; }
+.dir header { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 4px; }
+.dir header h2 { font: 700 1.6rem 'Barlow Condensed', sans-serif; margin: 0; }
+.dir header p { margin: 0; max-width: 80ch; }
+.phones { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 14px; }
+.cap { font-size: 0.85rem; margin: 0 0 6px; font-weight: 600; }
+
+/* ---------- Phone frame ---------- */
+.phone {
+  width: 360px; height: 740px; overflow: hidden; position: relative;
+  border-radius: 28px; box-shadow: 0 0 0 8px #15171a, 0 18px 40px rgb(0 0 0 / 0.25);
+  background: var(--bg); color: var(--ink); font-family: var(--body);
+  display: flex; flex-direction: column;
+}
+.phone .scroll { flex: 1; overflow: hidden; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* ---------- Shared component shapes (each direction only swaps tokens) ---------- */
+.top { background: var(--head); color: var(--head-ink); padding: 18px 18px 16px; }
+.top .tag-line { font-size: 0.8rem; color: var(--head-muted); margin: 0 0 2px; }
+.top h1 { font: var(--title-weight) 2rem/1 var(--display); margin: 0; letter-spacing: var(--title-track); text-transform: var(--title-case); }
+.top.bar-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; }
+.top.bar-row h1 { font-size: 1.5rem; }
+.role { font-size: 0.8rem; font-weight: 600; border: 1px solid var(--head-muted); border-radius: 99px; padding: 3px 10px; color: var(--head-ink); }
+.pole { height: var(--pole-h); background: var(--pole); }
+
+.wrap { padding: 16px; display: grid; gap: 14px; }
+.muted { color: var(--muted); }
+.small { font-size: 0.9rem; }
+
+/* Points block: the main thing on the customer page */
+.points { background: var(--points-bg); color: var(--points-ink); border-radius: var(--radius-lg); padding: 18px; position: relative; overflow: hidden; border: var(--points-border); }
+.points .hi { font-size: 1rem; color: var(--points-muted); margin: 0; }
+.points .big { display: flex; align-items: baseline; gap: 8px; font-family: var(--display); font-weight: var(--num-weight); margin: 2px 0 10px; }
+.points .big b { font-size: 5.4rem; line-height: 0.9; font-weight: inherit; }
+.points .big span { font-size: 1.5rem; color: var(--points-muted); }
+.track { height: 12px; border-radius: 99px; background: var(--track); border: 1px solid var(--track-line); overflow: hidden; }
+.track i { display: block; height: 100%; width: 60%; background: var(--shop); border-radius: 99px; }
+.goal { margin: 8px 0 0; font-size: 0.95rem; }
+.goal b { font-weight: 700; }
+
+h3 { font: var(--h-weight) 1.35rem var(--display); margin: 4px 0 0; letter-spacing: var(--h-track); text-transform: var(--h-case); }
+.list { list-style: none; margin: 0; padding: 0; background: var(--surface); border-radius: var(--radius); border: 1px solid var(--line); }
+.list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; min-height: 56px; }
+.list li + li { border-top: 1px solid var(--line); }
+.list .name { font-weight: 600; }
+.chip { font-size: 0.85rem; font-weight: 600; border-radius: 99px; padding: 3px 10px; border: 1px solid currentColor; white-space: nowrap; color: var(--muted); }
+.chip.ok { color: var(--reward); background: var(--reward-bg); border-color: var(--reward-line); }
+.link { color: var(--link); text-decoration: underline; font-weight: 500; min-height: 44px; display: inline-flex; align-items: center; }
+
+/* Cashier card */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 16px; display: grid; gap: 12px; }
+.who { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.who h2 { font: var(--title-weight) 1.9rem/1 var(--display); margin: 0; letter-spacing: var(--title-track); text-transform: var(--title-case); }
+.who .pts { font: var(--num-weight) 3.4rem/0.9 var(--display); text-align: right; }
+.who .pts small { display: block; font-size: 1rem; color: var(--muted); font-weight: 600; }
+.btn { font: 600 1rem var(--body); min-height: 44px; padding: 10px 16px; border-radius: var(--radius-btn); border: 1px solid var(--ghost-line); background: transparent; color: var(--ink); }
+.btn.primary { background: var(--cta); color: var(--cta-ink); border-color: transparent; width: 100%; min-height: 60px; font-size: 1.2rem; }
+.owner { border-top: 1px solid var(--line); padding-top: 12px; font-weight: 600; min-height: 44px; display: flex; align-items: center; gap: 8px; }
+.dock { padding: 10px 16px 8px; background: var(--dock); border-top: 1px solid var(--line); }
+.tabs { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--dock); border-top: 1px solid var(--line); }
+.tabs div { min-height: 56px; display: grid; place-items: center; font-size: 0.85rem; font-weight: 600; color: var(--muted); padding: 6px 0; gap: 2px; }
+.tabs div.on { color: var(--ink); box-shadow: inset 0 3px 0 var(--tab-on); }
+.tabs svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* =====================================================================
+   A. Señalética (current identity, refined)
+   ===================================================================== */
+.A {
+  --display: 'Barlow Condensed', sans-serif; --body: Barlow, sans-serif;
+  --title-weight: 700; --title-track: 0; --title-case: none;
+  --h-weight: 700; --h-track: 0; --h-case: none; --num-weight: 700;
+  --radius: 12px; --radius-lg: 14px; --radius-btn: 8px;
+  --pole-h: 10px;
+  --pole: repeating-linear-gradient(135deg, var(--shop) 0 12px, #fff 12px 24px, #1f4f9c 24px 36px, #fff 36px 48px);
+  --shop: #c8312b;
+}
+.A.light {
+  --bg: #eef1f6; --surface: #ffffff; --ink: #0f1f38; --muted: #4f6082; --line: #d5dde9;
+  --head: #10213a; --head-ink: #ffffff; --head-muted: #c2cad6;
+  --points-bg: #ffffff; --points-ink: #0f1f38; --points-muted: #4f6082; --points-border: 1px solid #d5dde9;
+  --track: #eef1f6; --track-line: #7a8aa8;
+  --reward: #17744a; --reward-bg: transparent; --reward-line: currentColor;
+  --link: #1f4f9c; --cta: #c8312b; --cta-ink: #ffffff; --ghost-line: #7a8aa8;
+  --dock: #ffffff; --tab-on: #c8312b;
+}
+.A.dark {
+  --bg: #0a1424; --surface: #12223a; --ink: #eaf0f9; --muted: #97aac7; --line: #25395b;
+  --head: #0d1a2e; --head-ink: #ffffff; --head-muted: #97aac7;
+  --points-bg: #12223a; --points-ink: #eaf0f9; --points-muted: #97aac7; --points-border: 1px solid #25395b;
+  --track: #0d1b2f; --track-line: #7d93b8;
+  --reward: #4cc58a; --reward-bg: transparent; --reward-line: currentColor;
+  --link: #9cc3ff; --cta: #ff6b61; --cta-ink: #2a0a08; --ghost-line: #7d93b8;
+  --dock: #0d1a2e; --tab-on: #ff6b61;
+}
+
+/* =====================================================================
+   B. Oficio (stripe and three colours as accents, warmer materials)
+   ===================================================================== */
+.B {
+  --display: 'Barlow Condensed', sans-serif; --body: Barlow, sans-serif;
+  --title-weight: 800; --title-track: 0.01em; --title-case: uppercase;
+  --h-weight: 700; --h-track: 0; --h-case: none; --num-weight: 800;
+  --radius: 10px; --radius-lg: 14px; --radius-btn: 10px;
+  --pole-h: 8px;
+  --pole: repeating-linear-gradient(135deg, var(--shop) 0 10px, #f7f5f0 10px 20px, #1f4f9c 20px 30px, #f7f5f0 30px 40px);
+  --shop: #c8312b;
+}
+.B.light {
+  --bg: #f2f0eb; --surface: #ffffff; --ink: #1d1b18; --muted: #5e5850; --line: #dedad2;
+  --head: #1d1b18; --head-ink: #f7f5f0; --head-muted: #c9c2b6;
+  --points-bg: #1d1b18; --points-ink: #f7f5f0; --points-muted: #c9c2b6; --points-border: 0;
+  --track: #0e0d0c; --track-line: #8a8378;
+  --reward: #6e5214; --reward-bg: #f6ecd2; --reward-line: #c9a650;
+  --link: #1f4f9c; --cta: #b3261e; --cta-ink: #ffffff; --ghost-line: #8a8378;
+  --dock: #ffffff; --tab-on: #b3261e;
+}
+.B.dark {
+  --bg: #121110; --surface: #1c1a17; --ink: #f1eee8; --muted: #b3aca1; --line: #34302b;
+  --head: #0b0a09; --head-ink: #f7f5f0; --head-muted: #b3aca1;
+  --points-bg: #24211d; --points-ink: #f7f5f0; --points-muted: #c9c2b6; --points-border: 1px solid #3d3832;
+  --track: #121110; --track-line: #8a8378;
+  --reward: #e2bd6a; --reward-bg: #2b2416; --reward-line: #8f7434;
+  --link: #9cc3ff; --cta: #ff6b61; --cta-ink: #2a0a08; --ghost-line: #8a8378;
+  --dock: #0b0a09; --tab-on: #ff6b61;
+}
+.B .points::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: var(--pole); }
+.B .points { padding-bottom: 24px; }
+
+/* =====================================================================
+   C. Dark Luxury (charcoal and bronze, no stripe)
+   ===================================================================== */
+.C {
+  --display: 'Barlow Condensed', sans-serif; --body: Barlow, sans-serif;
+  --title-weight: 600; --title-track: 0.06em; --title-case: uppercase;
+  --h-weight: 600; --h-track: 0.04em; --h-case: uppercase; --num-weight: 500;
+  --radius: 4px; --radius-lg: 6px; --radius-btn: 4px;
+  --pole-h: 1px;
+  --shop: #b8864b;
+}
+.C.dark {
+  --bg: #0f0e0d; --surface: #191715; --ink: #efe9df; --muted: #a79d8f; --line: #2e2a25;
+  --head: #0f0e0d; --head-ink: #efe9df; --head-muted: #a79d8f;
+  --pole: #5c4a33;
+  --points-bg: #191715; --points-ink: #efe9df; --points-muted: #a79d8f; --points-border: 1px solid #3a332a;
+  --track: #0f0e0d; --track-line: #85745d;
+  --reward: #d6a868; --reward-bg: transparent; --reward-line: currentColor;
+  --link: #d6a868; --cta: #c99a5b; --cta-ink: #1a140c; --ghost-line: #85745d;
+  --dock: #0f0e0d; --tab-on: #c99a5b;
+}
+.C.light {
+  --bg: #f4f1ec; --surface: #fbfaf7; --ink: #1a1816; --muted: #5f574d; --line: #dcd5ca;
+  --head: #1a1816; --head-ink: #efe9df; --head-muted: #b9ae9f;
+  --pole: #b8864b; --shop: #8f6428;
+  --points-bg: #fbfaf7; --points-ink: #1a1816; --points-muted: #5f574d; --points-border: 1px solid #dcd5ca;
+  --track: #efe9df; --track-line: #8c7b66;
+  --reward: #7a5420; --reward-bg: transparent; --reward-line: currentColor;
+  --link: #7a5420; --cta: #1a1816; --cta-ink: #efe9df; --ghost-line: #8c7b66;
+  --dock: #fbfaf7; --tab-on: #7a5420;
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>Bocetos de la Etapa 3</h1>
+  <p>Tres direcciones con la misma estructura y los mismos datos de ejemplo, para comparar solo la identidad. Cada fila muestra la página del cliente, la ficha de la Caja y la página del cliente en el otro tema. Son bocetos estáticos: no son código de la aplicación.</p>
+
+  <template id="customer">
+    <div class="top"><p class="tag-line">Cortes con historia</p><h1>Barbería A</h1></div>
+    <div class="pole"></div>
+    <div class="scroll"><div class="wrap">
+      <section class="points" aria-label="Tus puntos">
+        <p class="hi">Hola, Martina</p>
+        <div class="big num"><b>60</b><span>puntos</span></div>
+        <div class="track" role="img" aria-label="60 de 100 puntos"><i></i></div>
+        <p class="goal">Te faltan <b class="num">40</b> para <b>Corte gratis</b></p>
+      </section>
+      <h3>Premios</h3>
+      <ul class="list">
+        <li><div><div class="name">10% de descuento</div><div class="muted small">50 puntos · En tu próximo corte</div></div><span class="chip ok">Disponible</span></li>
+        <li><div><div class="name">Corte gratis</div><div class="muted small">100 puntos</div></div><span class="chip num">Faltan 40</span></li>
+      </ul>
+      <p class="small muted" style="margin:0">Para canjear, mostrá esta pantalla en la caja.</p>
+      <a class="link small" href="#">¿No sos Martina? Cambiar teléfono</a>
+    </div></div>
+  </template>
+
+  <template id="cashier">
+    <div class="top bar-row"><h1>Barbería A</h1><span class="role">Dueño</span></div>
+    <div class="pole"></div>
+    <div class="scroll"><div class="wrap">
+      <a class="link small" href="#">‹ Caja</a>
+      <section class="card">
+        <div class="who">
+          <div><h2>Joaquín</h2><div class="muted small">11 5555-0103 · 1 visita</div><div class="muted small">Última: 15 dic</div></div>
+          <div class="pts num">120<small>puntos</small></div>
+        </div>
+        <h3>Canjear premio</h3>
+        <ul class="list">
+          <li><div><div class="name">10% de descuento</div><div class="muted small">50 puntos</div></div><button class="btn">Canjear</button></li>
+          <li><div><div class="name">Corte gratis</div><div class="muted small">100 puntos</div></div><button class="btn">Canjear</button></li>
+        </ul>
+        <div class="owner">▸ Opciones del dueño</div>
+      </section>
+    </div></div>
+    <div class="dock"><button class="btn primary">Corte realizado · +10 pts</button></div>
+    <nav class="tabs">
+      <div class="on"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1 20 20M8.1 15.9 20 4"/></svg>Caja</div>
+      <div><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Actividad</div>
+      <div><svg viewBox="0 0 24 24"><path d="M3 10h18l-2-5H5zM5 10v9h14v-9M10 19v-5h4v5"/></svg>Mi local</div>
+    </nav>
+  </template>
+
+  <section class="dir" data-dir="A" data-main="light" data-alt="dark">
+    <header><h2>A. Señalética</h2><p>La identidad actual, ordenada: azul marino, blanco y rojo, franja de barbero y Barlow. Cambia la jerarquía, no el carácter.</p></header>
+  </section>
+  <section class="dir" data-dir="B" data-main="light" data-alt="dark">
+    <header><h2>B. Oficio</h2><p>Camino intermedio: carbón cálido en lugar de azul, la franja y sus tres colores como acento, dorado solo para los premios disponibles y títulos condensados en mayúsculas.</p></header>
+  </section>
+  <section class="dir" data-dir="C" data-main="dark" data-alt="light">
+    <header><h2>C. Dark Luxury</h2><p>La dirección del brief, pura: carbón y bronce, sin franja, bordes rectos, mayúsculas espaciadas. Oscuro por defecto.</p></header>
+  </section>
+</div>
+<script>
+  // Fill each direction row with three phones built from the shared templates.
+  const views = [
+    ['customer', 'main', 'Cliente'],
+    ['cashier', 'main', 'Caja: ficha'],
+    ['customer', 'alt', 'Cliente'],
+  ];
+  const themeName = { light: 'claro', dark: 'oscuro' };
+  for (const dir of document.querySelectorAll('.dir')) {
+    const row = document.createElement('div');
+    row.className = 'phones';
+    for (const [tpl, which, label] of views) {
+      const theme = dir.dataset[which];
+      const box = document.createElement('div');
+      const cap = document.createElement('p');
+      cap.className = 'cap';
+      cap.textContent = `${label}, tema ${themeName[theme]}`;
+      const phone = document.createElement('div');
+      phone.className = `phone ${dir.dataset.dir} ${theme}`;
+      phone.append(document.getElementById(tpl).content.cloneNode(true));
+      box.append(cap, phone);
+      row.append(box);
+    }
+    dir.append(row);
+  }
+</script>
+</body>
+</html>

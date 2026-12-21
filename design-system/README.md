@@ -2,7 +2,7 @@
 
 Documenta el rediseño visual: qué hay hoy, qué se decide y cómo se aplica.
 
-**Estado: Etapa 1 (auditoría) terminada, pendiente de aprobación.** Todavía no hay una identidad nueva. Hasta que se apruebe, rige la actual (`docs/03-ux-pantallas-y-tarjeta.md`).
+**Estado: Etapas 1 a 4 aprobadas. Etapa 5 (planificación) terminada, pendiente de aprobación.** Se eligió la dirección A, Señalética: se conserva la identidad de `docs/03-ux-pantallas-y-tarjeta.md`, ordenada y con los tokens de `DESIGN_TOKENS.md`. Ningún documento cambió código todavía.
 
 ## Orden de lectura
 
@@ -11,18 +11,18 @@ Cada documento se crea en su etapa, para no llenarlo con supuestos.
 | # | Documento | Para qué | Etapa | Estado |
 |---|---|---|---|---|
 | 1 | [AUDIT.md](AUDIT.md) | Estado real, problemas y restricciones | 1 | Listo |
-| 2 | `REFERENCES.md` | Referencias y qué tomar de cada una | 2 | Pendiente |
-| 3 | `DESIGN_BRIEF.md` | Producto, personas y objetivos | 3 | Pendiente |
-| 4 | `DESIGN_DIRECTION.md` | Identidad elegida y por qué | 3 | Pendiente |
-| 5 | `DESIGN_TOKENS.md` | Colores, tipografía, espacio, radios, sombras | 3 y 4 | Pendiente |
-| 6 | `COMPONENT_LIBRARY.md` | Componentes, variantes y estados | 4 | Pendiente |
-| 7 | `ANIMATION_GUIDELINES.md` | Movimiento y duraciones | 4 | Pendiente |
-| 8 | `UX_GUIDELINES.md` | Navegación, formularios y mensajes | 4 | Pendiente |
-| 9 | `ACCESSIBILITY.md` | Contraste, foco y teclado | 4 | Pendiente |
-| 10 | `SCREEN_SPECIFICATIONS.md` | Cada pantalla en celular y PC | 5 | Pendiente |
-| 11 | `IMPLEMENTATION_PLAN.md` | Orden, riesgos y criterios de aceptación | 5 | Pendiente |
+| 2 | [REFERENCES.md](REFERENCES.md) | Referencias, direcciones, skills y librerías | 2 | Listo |
+| 3 | [DESIGN_BRIEF.md](DESIGN_BRIEF.md) | Producto, personas y objetivos | 3 | Listo |
+| 4 | [DESIGN_DIRECTION.md](DESIGN_DIRECTION.md) | Las tres opciones y la elegida (A) | 3 | Listo |
+| 5 | [DESIGN_TOKENS.md](DESIGN_TOKENS.md) | Colores, tipografía, espacio, radios, sombras, movimiento | 3 y 4 | Listo |
+| 6 | [COMPONENT_LIBRARY.md](COMPONENT_LIBRARY.md) | Componentes, variantes y estados | 4 | Listo |
+| 7 | [ANIMATION_GUIDELINES.md](ANIMATION_GUIDELINES.md) | Movimiento y duraciones | 4 | Listo |
+| 8 | [UX_GUIDELINES.md](UX_GUIDELINES.md) | Navegación, formularios y mensajes | 4 | Listo |
+| 9 | [ACCESSIBILITY.md](ACCESSIBILITY.md) | Contraste, foco y teclado | 4 | Listo |
+| 10 | [SCREEN_SPECIFICATIONS.md](SCREEN_SPECIFICATIONS.md) | Cada pantalla en celular y PC | 5 | Listo |
+| 11 | [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) | Orden, riesgos y criterios de aceptación | 5 | Listo |
 
-`assets/screenshots/` guarda las capturas. Las que empiezan con `antes-` son el punto de partida. `assets/references/` y `assets/animations/` se crean cuando tengan contenido.
+`assets/screenshots/` guarda las capturas. Las que empiezan con `antes-` son el punto de partida y las `boceto-` muestran las opciones de la Etapa 3. `bocetos/` tiene los bocetos en HTML estático, con sus fuentes. `assets/references/` y `assets/animations/` se crean cuando tengan contenido. Las capturas de sitios ajenos no se guardan sin aprobación, porque el repositorio está en GitHub.
 
 ## Cómo usarlo
 
@@ -41,4 +41,4 @@ Cada documento se crea en su etapa, para no llenarlo con supuestos.
 | Uso en el celular | skill `barber-club-ux-movil` |
 | Identidad visual | `docs/03` hasta aprobar `DESIGN_DIRECTION.md`; después, ese documento |
 
-Al aprobar una identidad nueva hay que actualizar `docs/03` y `barber-club-ux-movil`, que hoy piden conservar la actual.
+La dirección elegida (A) conserva la identidad actual, así que `docs/03` y `barber-club-ux-movil` siguen vigentes. Sí hay que actualizar `docs/03` cuando se implemente el cambio de "los puntos primero" en la página del cliente.

@@ -144,12 +144,12 @@ Los datos son medidos; que mejoren la experiencia es hipótesis [?].
 
 | Riesgo | Nivel | Cómo reducirlo |
 |---|---|---|
-| **Sin Git:** no se puede volver atrás ni comparar | Alto | Iniciar un repositorio antes de tocar código |
+| **Historial recién iniciado:** desde el 20/12 hay Git (`main`, un solo commit en GitHub) | Bajo | Un commit por etapa o arreglo, para poder volver atrás |
 | **Dos sesiones sobre la misma carpeta:** ya pasó hoy | Alto | Una sola sesión escribe código por vez |
 | **Sin pruebas de interfaz:** las 70 actuales no detectan un botón roto | Alto | Playwright en los recorridos críticos, antes de la Etapa 6 |
 | **CSS global:** cambiar `.panel` o `.btn` afecta a todas las pantallas | Medio | Primero los fundamentos, después pantalla por pantalla |
 | **Transparencias y desenfoque** lentos en celulares modestos [?] | Medio | Usarlos poco y probar en un equipo real |
-| **Incorporar componentes ajenos:** Aceternity, Magic UI y shadcn/ui suelen asumir Tailwind, que acá no existe [?] | Medio | Confirmarlo en la Etapa 2. En principio, adaptar ideas y no código |
+| **Incorporar componentes ajenos:** Aceternity, Magic UI y shadcn/ui requieren Tailwind, que acá no existe [H, confirmado en la Etapa 2: ver `REFERENCES.md`] | Medio | Adaptar ideas y no código |
 | **Todavía sin producción:** faltan Supabase, emails y Turnstile (`docs/09`) | Medio | Evitar que el rediseño los bloquee |
 
 ## 8. Decisiones abiertas
@@ -165,7 +165,7 @@ Los datos son medidos; que mejoren la experiencia es hipótesis [?].
 ## 9. Próximos pasos
 
 1. Aprobar esta auditoría.
-2. Iniciar Git. Es independiente del diseño y conviene hacerlo ya.
+2. ~~Iniciar Git.~~ Hecho el 20/12 por otra sesión: `main` publicado en GitHub. Después de esta auditoría, el commit `ca06ee6` (20/12, 18:24) agregó una demostración pública en GitHub Pages con la base en el navegador y tocó 26 archivos, entre ellos `backend.ts`, `ui.tsx`, `Login.tsx` y `vite.config.ts`. Hay que volver a medir antes de la Etapa 6, sobre todo el peso de la página del cliente (P5).
 3. Etapa 2: investigar referencias y elegir entre 3 y 5, enfocadas en fidelización, caja móvil y ficha de cliente.
 4. Resolver P1 a P4 por separado: son arreglos chicos que no dependen de la nueva identidad.
 
