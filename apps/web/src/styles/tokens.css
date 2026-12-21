@@ -15,6 +15,19 @@
   --ok-ink: #ffffff;
   --warn: #8a5100;
   --warn-bg: #fff4dc;
+  --placeholder: var(--muted);
+  --focus: #2563eb;
+  --on-navy: #ffffff;
+  --on-navy-muted: #c2cad6;
+  --on-navy-soft: #dfe5ee;
+  --on-navy-focus: #9cc3ff;
+  --stripe-blue: #1f4f9c;
+  --stripe-white: #ffffff;
+  --toast-ok: #17744a;
+  --toast-error: #a3211c;
+  --scrim: rgb(0 0 0 / 0.55);
+  --hover: var(--field);
+  --ok-wash: #dff3e8;
   --shadow: 0 1px 2px rgb(16 33 58 / 0.08), 0 8px 22px rgb(16 33 58 / 0.06);
   --display: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
   --body: Barlow, system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -39,6 +52,8 @@
     --ok-ink: #05281a;
     --warn: #f0b04a;
     --warn-bg: #2b2413;
+    --focus: #9cc3ff;
+    --ok-wash: #173b2c;
     --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 22px rgb(0 0 0 / 0.25);
     color-scheme: dark;
   }

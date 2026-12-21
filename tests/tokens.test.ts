@@ -1,0 +1,65 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+
+// Contrast of the design tokens (design-system/DESIGN_TOKENS.md, section 2), in both themes.
+const css = readFileSync(new URL('../apps/web/src/styles/tokens.css', import.meta.url), 'utf8');
+
+function block(source: string): Record<string, string> {
+  const vars: Record<string, string> = {};
+  for (const [, name, value] of source.matchAll(/--([\w-]+):\s*([^;]+);/g)) vars[name!] = value!.trim();
+  return vars;
+}
+
+const darkStart = css.indexOf('@media (prefers-color-scheme: dark)');
+const light = block(css.slice(0, darkStart));
+const themes = { light, dark: { ...light, ...block(css.slice(darkStart)) } };
+
+function luminance(hex: string): number {
+  const match = /^#([0-9a-f]{6})$/i.exec(hex);
+  if (!match) throw new Error(`Not a 6-digit hex color: ${hex}`);
+  const [r, g, b] = [0, 2, 4].map((i) => {
+    const c = parseInt(match[1]!.slice(i, i + 2), 16) / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+}
+
+function resolve(vars: Record<string, string>, token: string): string {
+  if (token.startsWith('#')) return token;
+  let value = vars[token];
+  for (let i = 0; value?.startsWith('var(--') && i < 5; i++) value = vars[value.slice(6, -1)];
+  if (!value) throw new Error(`Missing token --${token}`);
+  return value;
+}
+
+function ratio(a: string, b: string): number {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (hi! + 0.05) / (lo! + 0.05);
+}
+
+const TEXT = 4.5;
+const CONTROL = 3;
+// [foreground, background, minimum]
+const PAIRS: [string, string, number][] = [
+  ['ink', 'bg', TEXT], ['ink', 'surface', TEXT], ['ink', 'field', TEXT],
+  ['muted', 'bg', TEXT], ['muted', 'surface', TEXT], ['muted', 'field', TEXT],
+  ['placeholder', 'field', TEXT],
+  ['accent', 'surface', TEXT], ['accent-ink', 'accent', TEXT],
+  ['blue', 'surface', TEXT], ['blue', 'bg', TEXT],
+  ['ok', 'surface', TEXT], ['ok-ink', 'ok', TEXT],
+  ['warn', 'warn-bg', TEXT],
+  ['on-navy', 'navy', TEXT], ['on-navy-muted', 'navy', TEXT], ['on-navy-soft', 'navy', TEXT],
+  ['#ffffff', 'toast-ok', TEXT], ['#ffffff', 'toast-error', TEXT],
+  ['ink', 'hover', TEXT], ['ink', 'ok-wash', TEXT], ['muted', 'ok-wash', TEXT],
+  ['field-line', 'field', CONTROL], ['field-line', 'surface', CONTROL],
+  ['focus', 'bg', CONTROL], ['focus', 'surface', CONTROL], ['focus', 'field', CONTROL],
+  ['on-navy-focus', 'navy', CONTROL],
+];
+
+describe('design tokens', () => {
+  for (const [theme, vars] of Object.entries(themes)) {
+    it.each(PAIRS)(`${theme}: --%s on --%s reaches %s:1`, (fg, bg, min) => {
+      expect(ratio(resolve(vars, fg), resolve(vars, bg))).toBeGreaterThanOrEqual(min);
+    });
+  }
+});
