@@ -45,10 +45,12 @@ export function Hero({ eyebrow, title, color, narrow, children }: HeroProps) {
   );
 }
 
-export function Empty({ title, children }: { title: string; children?: ReactNode }) {
+/** Nothing to show yet. `level` follows the heading above it: 2 under the page title, 3 inside a section. */
+export function Empty({ title, children, level = 2 }: { title: string; children?: ReactNode; level?: 1 | 2 | 3 }) {
+  const Heading = `h${level}` as const;
   return (
     <div className="empty">
-      <b>{title}</b>
+      <Heading className="empty-title">{title}</Heading>
       {children}
     </div>
   );
@@ -59,7 +61,7 @@ export function Message({ title, children }: { title: string; children?: ReactNo
   return (
     <main className="wrap">
       <div className="panel">
-        <Empty title={title}>{children}</Empty>
+        <Empty title={title} level={1}>{children}</Empty>
       </div>
     </main>
   );

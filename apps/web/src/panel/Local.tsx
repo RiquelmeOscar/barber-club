@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import { arrivalFocus } from '../lib/focus.ts';
 import { money, plural } from '../lib/format.ts';
 import type { Panel } from '../lib/types.ts';
 import { SECTIONS, sectionUrl, type Section } from './sections.ts';
@@ -24,7 +25,7 @@ export function Local({ shop }: { shop: Panel }) {
   ].filter((r) => SECTIONS[r.section].roles.includes(shop.role));
   return (
     <>
-      <h2>Mi local</h2>
+      <h2 ref={arrivalFocus}>Mi local</h2>
       <ul className="menu">
         {rows.map((r) => (
           <li key={r.to}>

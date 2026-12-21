@@ -3,6 +3,7 @@ import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useToast } from '../components/toast.ts';
 import { ConfirmButton, Empty, Failure, Field, Loading, ReasonForm } from '../components/ui.tsx';
+import { arrivalFocus } from '../lib/focus.ts';
 import { api } from '../lib/backend.ts';
 import { plural, shortDate, signed } from '../lib/format.ts';
 import { useAction, useData } from '../lib/hooks.ts';
@@ -142,7 +143,7 @@ function CustomerCard({ shop, customer, action, onChange }: { shop: Panel; custo
     <>
       <div className="cust-top">
         <div>
-          <h2 className="name">{customer.first_name}</h2>
+          <h2 className="name" ref={arrivalFocus}>{customer.first_name}</h2>
           <div className="muted">{formatPhone(customer.phone)} · {plural(customer.visits, 'visita', 'visitas')}</div>
           {customer.last_visit_at && <div className="muted small">Última: {shortDate(customer.last_visit_at, shop.timezone)}</div>}
         </div>

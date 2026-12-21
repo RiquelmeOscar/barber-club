@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useToast } from '../components/toast.ts';
 import { Empty, Failure, Loading, ReasonForm } from '../components/ui.tsx';
+import { arrivalFocus } from '../lib/focus.ts';
 import { api } from '../lib/backend.ts';
 import { dateTime, EVENT_LABEL, signed } from '../lib/format.ts';
 import { useAction, useData } from '../lib/hooks.ts';
@@ -25,9 +26,9 @@ export function ActivityTab({ shop }: { shop: Panel }) {
 
   return (
     <>
-      <h2>Actividad reciente</h2>
+      <h2 ref={arrivalFocus}>Actividad reciente</h2>
       {error && <p className="note">{error.userMessage}</p>}
-      {!data.length && <Empty title="Sin movimientos">Acá vas a ver cada corte, canje y ajuste.</Empty>}
+      {!data.length && <Empty title="Sin movimientos" level={3}>Acá vas a ver cada corte, canje y ajuste.</Empty>}
       <ul className="list">
         {data.map((e) => (
           <li key={e.id} className={`wraps ${e.voided ? 'voided' : ''}`}>

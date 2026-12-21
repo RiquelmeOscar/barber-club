@@ -14,3 +14,13 @@ export async function openCustomer(page: Page, query: string, name: string) {
   await page.getByRole('link', { name: new RegExp(`^${name}`) }).click();
   await expect(page.getByRole('heading', { name, level: 2 })).toBeVisible();
 }
+
+/** Signs a new customer up from the cashier (owner or barber already signed in). */
+export async function addCustomer(page: Page, phone: string, name: string) {
+  await page.getByRole('searchbox').fill(phone);
+  await page.getByRole('button', { name: /^Anotar a / }).click();
+  await page.getByLabel('Nombre', { exact: true }).fill(name);
+  await page.getByRole('checkbox', { name: /guarde su nombre y teléfono/ }).check();
+  await page.getByRole('button', { name: /^Anotar en el club/ }).click();
+  await expect(page.getByRole('heading', { name, level: 2 })).toBeVisible();
+}

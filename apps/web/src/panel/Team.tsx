@@ -2,6 +2,7 @@ import { emailSchema, ERROR_MESSAGES } from '@barber/shared';
 import { useState } from 'react';
 import { useToast } from '../components/toast.ts';
 import { ConfirmButton, Failure, Field, InviteLink, Loading } from '../components/ui.tsx';
+import { arrivalFocus } from '../lib/focus.ts';
 import { api } from '../lib/backend.ts';
 import { ROLE_LABEL, shortDate } from '../lib/format.ts';
 import { useAction, useData } from '../lib/hooks.ts';
@@ -53,7 +54,7 @@ export function TeamTab({ shop, reload: reloadPanel }: { shop: Panel; reload: ()
 
   return (
     <>
-      <h2>Equipo</h2>
+      <h2 ref={arrivalFocus}>Equipo</h2>
       <ul className="list">
         {data.members.map((m) => {
           const other = m.role === 'owner' ? 'barber' : 'owner';

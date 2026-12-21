@@ -134,7 +134,7 @@ export default function Admin() {
               <h2>Barberías</h2>
               <Link className="btn" to="/admin/nueva">Nueva barbería</Link>
             </div>
-            {open.length ? list(open) : <section className="panel"><Empty title="Todavía no hay barberías">Creá la primera con el botón de arriba.</Empty></section>}
+            {open.length ? list(open) : <section className="panel"><Empty title="Todavía no hay barberías" level={3}>Creá la primera con el botón de arriba.</Empty></section>}
             {archived.length > 0 && <details><summary>Archivadas ({archived.length})</summary>{list(archived)}</details>}
           </>
         )}

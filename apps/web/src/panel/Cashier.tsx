@@ -5,6 +5,7 @@ import { Empty, Failure, Field, Loading } from '../components/ui.tsx';
 import { api } from '../lib/backend.ts';
 import { plural } from '../lib/format.ts';
 import { useData } from '../lib/hooks.ts';
+import { arrivalFocus } from '../lib/focus.ts';
 import type { Customer, Panel } from '../lib/types.ts';
 import { readSearch } from './search.ts';
 import { sectionUrl } from './sections.ts';
@@ -61,30 +62,33 @@ export function Cashier({ shop, visit, selected, refresh }: Props) {
   };
 
   return (
-    <div className="stack">
-      <form role="search" noValidate onSubmit={(e) => { e.preventDefault(); submit(); }}>
-        <Field label="Nombre o teléfono del cliente">
-          {(p) => <input {...p} type="search" enterKeyHint="search" maxLength={40} placeholder="Ej. Martina o 11 5555 1234" autoComplete="off" value={text} onChange={(e) => setText(e.target.value)} />}
-        </Field>
-      </form>
-      <div className={current ? '' : 'stale'} aria-busy={!current}>
-        {!customers && (error ? <Failure error={error} retry={reload} /> : <Loading />)}
-        {customers && customers.length > 0 && <Rows shop={shop} customers={customers} visit={visit} selected={selected} />}
-        {current?.length === 0 && (
-          phone ? (
-            <Empty title="No está en el club">
-              {shop.status === 'active'
-                ? <button className="btn" type="button" onClick={() => open(phone)}>Anotar a {formatPhone(phone)}</button>
-                : 'Cuando la barbería se reactive lo vas a poder anotar.'}
-            </Empty>
-          ) : (
-            <Empty title={query ? 'No encontramos a nadie' : 'Todavía no hay clientes'}>
-              {query ? 'Para anotar a alguien nuevo' : 'Para anotar al primero'}, escribí su teléfono completo, con código de área.
-            </Empty>
-          )
-        )}
-        {current && <p className="sr-only" role="status">{query && plural(current.length, 'resultado', 'resultados')}</p>}
+    <>
+      <h2 className="sr-only" ref={arrivalFocus}>Caja</h2>
+      <div className="stack">
+        <form role="search" noValidate onSubmit={(e) => { e.preventDefault(); submit(); }}>
+          <Field label="Nombre o teléfono del cliente">
+            {(p) => <input {...p} type="search" enterKeyHint="search" maxLength={40} placeholder="Ej. Martina o 11 5555 1234" autoComplete="off" value={text} onChange={(e) => setText(e.target.value)} />}
+          </Field>
+        </form>
+        <div className={current ? '' : 'stale'} aria-busy={!current}>
+          {!customers && (error ? <Failure error={error} retry={reload} /> : <Loading />)}
+          {customers && customers.length > 0 && <Rows shop={shop} customers={customers} visit={visit} selected={selected} />}
+          {current?.length === 0 && (
+            phone ? (
+              <Empty title="No está en el club">
+                {shop.status === 'active'
+                  ? <button className="btn" type="button" onClick={() => open(phone)}>Anotar a {formatPhone(phone)}</button>
+                  : 'Cuando la barbería se reactive lo vas a poder anotar.'}
+              </Empty>
+            ) : (
+              <Empty title={query ? 'No encontramos a nadie' : 'Todavía no hay clientes'}>
+                {query ? 'Para anotar a alguien nuevo' : 'Para anotar al primero'}, escribí su teléfono completo, con código de área.
+              </Empty>
+            )
+          )}
+          {current && <p className="sr-only" role="status">{query && plural(current.length, 'resultado', 'resultados')}</p>}
+        </div>
       </div>
-    </div>
+    </>
   );
 }
