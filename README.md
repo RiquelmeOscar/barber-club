@@ -19,6 +19,7 @@ $env:Path = "D:\tools\node;$env:Path"
 | `pnpm dev` | Iniciar la aplicación |
 | `pnpm db:reset` | **Borra los datos locales** y carga los de ejemplo (primero detené la aplicación) |
 | `pnpm test` | Pruebas de base de datos (pgTAP), reglas, API y tarjeta |
+| `pnpm e2e` | Recorridos en el navegador (Playwright) sobre la demo: cada prueba arranca con los datos de ejemplo y no toca tu base local. La primera vez: `pnpm exec playwright install chromium` |
 | `pnpm typecheck`, `pnpm lint`, `pnpm build` | Controles y compilación |
 
 ### Demo pública (GitHub Pages)
@@ -61,7 +62,7 @@ Teléfonos de ejemplo en Barbería A: `11 5555-0101` (Lucas), `11 5555-0102` (Ma
 
 Para publicar: opciones, costos y pasos en `docs/09-publicacion-y-mantenimiento.md`.
 
-CI, pruebas Playwright, auditorías de accesibilidad y rendimiento, Turnstile, emails, Edge Functions, cabeceras de seguridad y despliegue. La auditoría se guarda, pero no tiene pantalla. El bloqueo ante dos cajas simultáneas está escrito, pero PGlite atiende de a un pedido: hay que probarlo en Supabase. Las tareas de OpenSpec siguen sin marcar.
+CI para las pruebas Playwright, auditorías de accesibilidad y rendimiento, Turnstile, emails, Edge Functions, cabeceras de seguridad y despliegue. La auditoría se guarda, pero no tiene pantalla. El bloqueo ante dos cajas simultáneas está escrito, pero PGlite atiende de a un pedido: hay que probarlo en Supabase. Las tareas de OpenSpec siguen sin marcar.
 
 ## Continuar el desarrollo con OpenSpec
 

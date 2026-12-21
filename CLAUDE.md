@@ -20,7 +20,7 @@ pnpm e2e                        # Playwright
 pnpm build
 ```
 
-Modo local actual, sin Docker ni Supabase (ver `README.md`): `pnpm dev` levanta la web y `apps/local-api` (PGlite con las mismas migraciones), `pnpm db:reset` recrea los datos de ejemplo y `pnpm test` incluye las pruebas pgTAP. Los comandos `supabase` y `pnpm e2e` todavía no están configurados.
+Modo local actual, sin Docker ni Supabase (ver `README.md`): `pnpm dev` levanta la web y `apps/local-api` (PGlite con las mismas migraciones), `pnpm db:reset` recrea los datos de ejemplo y `pnpm test` incluye las pruebas pgTAP. Los comandos `supabase` todavía no están configurados. `pnpm e2e` corre Playwright sobre la demo (base en el navegador).
 
 ## Reglas del proyecto
 
