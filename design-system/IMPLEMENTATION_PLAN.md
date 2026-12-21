@@ -159,8 +159,37 @@ Orden pensado para que cada paso sea chico y que los arreglos sin cambio visual 
 Es una decisión técnica: se presenta con números antes de hacerla (`SCREEN_SPECIFICATIONS.md`, decisión 4).
 
 **Aceptación:**
-- [ ] Medición documentada.
-- [ ] El rediseño no sumó peso: igual o menos que 162,9 kB.
+- [x] Medición documentada (abajo).
+- [ ] El rediseño no sumó peso: igual o menos que 162,9 kB. **No se cumple por 0,09 kB** (163,01 kB). Pendiente de tu decisión.
+
+**Medición (Etapa 6, build de producción, mismo equipo y mismas dependencias):**
+
+| Archivo que se descarga al entrar | Antes de la Etapa 6 (9eadfb4) | Paso 7 (73ad4d1) | Cambio |
+|---|---|---|---|
+| JavaScript principal, comprimido | 162,92 kB | 163,01 kB | +0,09 kB (+0,06 %) |
+| CSS, comprimido | 3,73 kB | 4,53 kB | +0,80 kB (tokens, movimiento y clases nuevas) |
+
+**De qué está hecho el JavaScript principal** (comprimido, medido separando cada paquete en un build aparte, sin cambiar la configuración del proyecto):
+
+| Parte | kB | Lo necesita la página del cliente |
+|---|---|---|
+| `react-dom` | 65,3 | Sí |
+| `react-router` | 31,8 | Sí |
+| `libphonenumber-js` | unos 32 | Sí: normaliza el teléfono (regla 5 de `CLAUDE.md`) |
+| `zod` | unos 24 | Sí: valida la respuesta de la consulta (`lookupResponseSchema`) |
+| Código propio (rutas, componentes, `backend`) | unos 10 | En su mayor parte |
+
+`libphonenumber-js` y `zod` se midieron solos, por eso son aproximados.
+
+**Conclusión:** la premisa del paso no se cumple. El panel, la tarjeta, el ingreso, la administración y la privacidad **ya se cargan aparte** (`React.lazy` en `main.tsx`). El archivo principal es casi todo lo que la página del cliente necesita. Separarla en su propio archivo ahorraría menos del 1 %, lejos del 20 % pedido. No se hace.
+
+Lo que sí bajaría el peso, cada una con su costo. Ninguna se hace sin tu aprobación:
+
+| Opción | Ahorro estimado | Costo |
+|---|---|---|
+| `libphonenumber-js` con datos solo de Argentina | Unos 25 kB (15 %) | Dejaría de reconocer teléfonos de otros países. Toca la regla de teléfonos |
+| `zod/mini` en lugar de `zod` | Unos 15 a 20 kB (10 %), sin medir | Reescribir los esquemas compartidos con el servidor y sus pruebas |
+| No validar la respuesta en la página del cliente | Lo que `zod` no comparta con otras pantallas | Pierde una protección ante respuestas malformadas |
 
 ### Paso 9. Auditoría final (Etapa 7)
 
