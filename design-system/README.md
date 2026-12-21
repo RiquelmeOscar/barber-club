@@ -22,7 +22,7 @@ Cada documento se crea en su etapa, para no llenarlo con supuestos.
 | 10 | [SCREEN_SPECIFICATIONS.md](SCREEN_SPECIFICATIONS.md) | Cada pantalla en celular y PC | 5 | Listo |
 | 11 | [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) | Orden, riesgos y criterios de aceptación | 5 | Listo |
 
-`assets/screenshots/` guarda las capturas. Las que empiezan con `antes-` son el punto de partida y las `boceto-` muestran las opciones de la Etapa 3. `bocetos/` tiene los bocetos en HTML estático, con sus fuentes. `assets/references/` y `assets/animations/` se crean cuando tengan contenido. Las capturas de sitios ajenos no se guardan sin aprobación, porque el repositorio está en GitHub.
+`assets/screenshots/` guarda las capturas. Las de las pantallas reales se sacan con `SHOT=antes pnpm exec playwright test -c playwright.capture.config.ts` (o `SHOT=despues`), sobre la demo y con los datos de ejemplo. Las que empiezan con `antes-` son el punto de partida y las `boceto-` muestran las opciones de la Etapa 3. `bocetos/` tiene los bocetos en HTML estático, con sus fuentes. `assets/references/` y `assets/animations/` se crean cuando tengan contenido. Las capturas de sitios ajenos no se guardan sin aprobación, porque el repositorio está en GitHub.
 
 ## Cómo usarlo
 
