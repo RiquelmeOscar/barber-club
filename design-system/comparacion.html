@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barber Club: antes y después de la Etapa 6</title>
+<style>
+  :root { --bg: #eef1f6; --surface: #fff; --ink: #0f1f38; --muted: #56678a; --line: #d5dde9; --navy: #10213a; --accent: #c8312b; --ok: #17744a; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0a1424; --surface: #12223a; --ink: #eaf0f9; --muted: #97aac7; --line: #25395b; --navy: #0d1a2e; --accent: #ff6b61; --ok: #4cc58a; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, sans-serif; }
+  header { background: var(--navy); color: #fff; padding: 24px 16px; }
+  header h1 { margin: 0 0 4px; font-size: 1.8rem; }
+  header p { margin: 0; color: #dfe5ee; max-width: 70ch; }
+  .pole { height: 8px; background: repeating-linear-gradient(135deg, #c8312b 0 12px, #fff 12px 24px, #1f4f9c 24px 36px, #fff 36px 48px); }
+  main { max-width: 1200px; margin: 0 auto; padding: 16px; display: grid; gap: 24px; }
+  section { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  h2 { margin: 0 0 4px; font-size: 1.3rem; }
+  ul { margin: 8px 0 12px; padding-left: 20px; }
+  li { margin-bottom: 4px; }
+  .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px; }
+  .pair.wide { grid-template-columns: 1fr; }
+  figure { margin: 0; }
+  figcaption { font-weight: 700; margin-bottom: 6px; }
+  figcaption.after { color: var(--ok); }
+  img { display: block; width: 100%; max-width: 390px; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+  .wide img { max-width: 100%; }
+  .muted { color: var(--muted); }
+  table { border-collapse: collapse; width: 100%; }
+  td, th { text-align: left; padding: 6px 8px; border-top: 1px solid var(--line); vertical-align: top; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Antes y después: Etapa 6, pasos 0 a 7</h1>
+  <p>Capturas de la demo con los datos de ejemplo, en un navegador de escritorio con tamaño de celular (390 × 844) o de PC (1280 × 800). "Antes" es el código previo a la Etapa 6; "después", el del paso 7 (commit 73ad4d1).</p>
+</header>
+<div class="pole"></div>
+<main>
+
+<section>
+  <h2>Resumen de lo hecho</h2>
+  <table>
+    <tr><th>Paso</th><th>Qué cambió</th><th>Se ve</th></tr>
+    <tr><td>0</td><td>Pruebas en el navegador (Playwright), capturas y el asistente de configuración probado por primera vez</td><td>No</td></tr>
+    <tr><td>1</td><td>Texto de ejemplo de los campos legible (P2) y contorno de foco más oscuro en tema claro</td><td>Sí, leve</td></tr>
+    <tr><td>2</td><td>Colores sueltos del CSS pasan a variables</td><td>No</td></tr>
+    <tr><td>3</td><td>Caja en PC sin doble barra (P1), foco al título al cambiar de pantalla (P3), títulos en estados vacíos (P4)</td><td>Solo P1, en PC con muchos clientes</td></tr>
+    <tr><td>4</td><td>Escalas de letra, espacios y esquinas</td><td>Sí, leve</td></tr>
+    <tr><td>5</td><td>Los puntos primero en la página del cliente, "Cambiar teléfono", frase del encabezado en texto normal</td><td>Sí</td></tr>
+    <tr><td>6</td><td>Movimiento: botones al presionar, hojas que suben, saldo resaltado, barra que se llena</td><td>En movimiento, no en capturas</td></tr>
+    <tr><td>7</td><td>Estilos fijos dentro de las pantallas pasan a clases</td><td>No</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Página del cliente, cuando vuelve</h2>
+  <ul>
+    <li>Los puntos van primero; antes empezaban a 448 px, debajo del formulario y dos botones.</li>
+    <li>El formulario desaparece. En su lugar, "¿No sos Martina? Cambiar teléfono".</li>
+    <li>Número más grande (5,4 rem), frase del encabezado en texto normal, últimos movimientos en su propio panel.</li>
+  </ul>
+  <div class="pair">
+    <figure><figcaption>Antes</figcaption><img src="assets/screenshots/antes-cliente-vuelve-movil-claro.jpg" alt="Página del cliente antes: formulario arriba y puntos debajo"></figure>
+    <figure><figcaption class="after">Después</figcaption><img src="assets/screenshots/despues-cliente-vuelve-movil-claro.jpg" alt="Página del cliente después: puntos arriba, sin formulario"></figure>
+  </div>
+</section>
+
+<section>
+  <h2>Página del cliente, tema oscuro</h2>
+  <div class="pair">
+    <figure><figcaption>Antes</figcaption><img src="assets/screenshots/antes-cliente-vuelve-movil-oscuro.jpg" alt="Tema oscuro antes"></figure>
+    <figure><figcaption class="after">Después</figcaption><img src="assets/screenshots/despues-cliente-vuelve-movil-oscuro.jpg" alt="Tema oscuro después"></figure>
+  </div>
+</section>
+
+<section>
+  <h2>Página del cliente, primera visita</h2>
+  <ul>
+    <li>El orden no cambia: el formulario sigue arriba.</li>
+    <li>El texto de ejemplo del campo se lee mejor (antes no llegaba al mínimo AA de 4,5: 4,3 en claro y 3,8 en oscuro; ahora usa el gris de los textos secundarios, que sí llega).</li>
+  </ul>
+  <div class="pair">
+    <figure><figcaption>Antes</figcaption><img src="assets/screenshots/antes-cliente-primera-movil-claro.jpg" alt="Primera visita antes"></figure>
+    <figure><figcaption class="after">Después</figcaption><img src="assets/screenshots/despues-cliente-primera-movil-claro.jpg" alt="Primera visita después"></figure>
+  </div>
+</section>
+
+<section>
+  <h2>Caja</h2>
+  <ul><li>Texto de ejemplo más legible, esquinas de 12 px, filas un poco más juntas.</li></ul>
+  <div class="pair">
+    <figure><figcaption>Antes</figcaption><img src="assets/screenshots/antes-caja-movil-claro.jpg" alt="Caja antes"></figure>
+    <figure><figcaption class="after">Después</figcaption><img src="assets/screenshots/despues-caja-movil-claro.jpg" alt="Caja después"></figure>
+  </div>
+</section>
+
+<section>
+  <h2>Ficha del cliente en la Caja</h2>
+  <ul>
+    <li>Al abrirla, el foco va al nombre del cliente (P3): no se ve en la captura, pero cambia qué lee un lector de pantalla.</li>
+    <li>Después de sumar un corte, el saldo nuevo se resalta en verde 600 ms.</li>
+  </ul>
+  <div class="pair">
+    <figure><figcaption>Antes</figcaption><img src="assets/screenshots/antes-ficha-movil-claro.jpg" alt="Ficha antes"></figure>
+    <figure><figcaption class="after">Después</figcaption><img src="assets/screenshots/despues-ficha-movil-claro.jpg" alt="Ficha después"></figure>
+  </div>
+</section>
+
+<section>
+  <h2>Caja en PC</h2>
+  <ul>
+    <li>Con pocos clientes se ve igual. Con muchos, antes la página medía 1111 px cuando debía medir 832 y tenía dos barras de desplazamiento; ahora la lista se desplaza dentro de su columna (P1).</li>
+    <li>"Elegí un cliente" ahora es un título (P4).</li>
+  </ul>
+  <div class="pair wide">
+    <figure><figcaption>Antes</figcaption><img src="assets/screenshots/antes-caja-ficha-pc-claro.jpg" alt="Caja en PC antes"></figure>
+    <figure><figcaption class="after">Después</figcaption><img src="assets/screenshots/despues-caja-ficha-pc-claro.jpg" alt="Caja en PC después"></figure>
+  </div>
+</section>
+
+<section>
+  <h2>Actividad</h2>
+  <div class="pair">
+    <figure><figcaption>Antes</figcaption><img src="assets/screenshots/antes-actividad-movil-claro.jpg" alt="Actividad antes"></figure>
+    <figure><figcaption class="after">Después</figcaption><img src="assets/screenshots/despues-actividad-movil-claro.jpg" alt="Actividad después"></figure>
+  </div>
+  <p class="muted">La actividad del dueño sigue ocupando unas 3 pantallas: reducirla es una decisión abierta, fuera de este plan.</p>
+</section>
+
+<section>
+  <h2>Mi local y ajustes</h2>
+  <div class="pair">
+    <figure><figcaption>Antes</figcaption><img src="assets/screenshots/antes-mi-local-movil-claro.jpg" alt="Mi local antes"></figure>
+    <figure><figcaption class="after">Después</figcaption><img src="assets/screenshots/despues-mi-local-movil-claro.jpg" alt="Mi local después"></figure>
+    <figure><figcaption>Antes</figcaption><img src="assets/screenshots/antes-ajustes-puntos-movil-claro.jpg" alt="Ajustes de puntos antes"></figure>
+    <figure><figcaption class="after">Después</figcaption><img src="assets/screenshots/despues-ajustes-puntos-movil-claro.jpg" alt="Ajustes de puntos después"></figure>
+  </div>
+</section>
+
+<section>
+  <h2>Asistente de configuración</h2>
+  <div class="pair">
+    <figure><figcaption>Antes</figcaption><img src="assets/screenshots/antes-asistente-paso1-movil-claro.jpg" alt="Asistente paso 1 antes"></figure>
+    <figure><figcaption class="after">Después</figcaption><img src="assets/screenshots/despues-asistente-paso1-movil-claro.jpg" alt="Asistente paso 1 después"></figure>
+  </div>
+</section>
+
+<section>
+  <h2>Plataforma (administrador)</h2>
+  <ul><li>Cambios leves de escala: esquinas, espacios y texto de ejemplo.</li></ul>
+  <div class="pair">
+    <figure><figcaption>Antes</figcaption><img src="assets/screenshots/antes-plataforma-movil-claro.jpg" alt="Plataforma antes"></figure>
+    <figure><figcaption class="after">Después</figcaption><img src="assets/screenshots/despues-plataforma-movil-claro.jpg" alt="Plataforma después"></figure>
+  </div>
+</section>
+
+</main>
+</body>
+</html>

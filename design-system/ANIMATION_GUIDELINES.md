@@ -74,7 +74,7 @@ Los `@keyframes`, como el del resaltado del saldo, también se apagan en el mism
 
 ## 7. Verificación
 
-- [ ] Con la animación desactivada en el sistema, toda la información sigue visible y nada queda a mitad de camino.
-- [ ] Sumar un corte sigue tardando lo mismo: la animación no demora el siguiente toque.
-- [ ] Ninguna animación dura más de 200 ms, salvo el resaltado del saldo.
+- [x] Con la animación desactivada en el sistema, toda la información sigue visible y nada queda a mitad de camino.
+- [x] Sumar un corte sigue tardando lo mismo: la animación no demora el siguiente toque.
+- [x] Ninguna animación dura más de 200 ms, salvo el resaltado del saldo.
 - [ ] Probado en un celular real (pendiente).

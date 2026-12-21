@@ -39,9 +39,9 @@ Orden pensado para que cada paso sea chico y que los arreglos sin cambio visual 
 - **Si se aprueba la opción A:** instalar y configurar Playwright, con un primer recorrido que pase sobre el código actual.
 
 **Aceptación:**
-- [ ] Documentación en Git.
-- [ ] Capturas guardadas.
-- [ ] Asistente recorrido.
+- [x] Documentación en Git.
+- [x] Capturas guardadas.
+- [x] Asistente recorrido.
 
 ### Paso 1. Tokens nuevos y P2
 
@@ -57,8 +57,8 @@ Orden pensado para que cada paso sea chico y que los arreglos sin cambio visual 
 **Cambio visible:** el texto de ejemplo de los campos se ve más oscuro (P2), y el contorno de foco en claro pasa a #2563eb.
 
 **Aceptación:**
-- [ ] La prueba de contraste pasa.
-- [ ] El texto de ejemplo mide 5,33 en claro y 7,32 en oscuro.
+- [x] La prueba de contraste pasa.
+- [x] El texto de ejemplo mide 5,33 en claro y 7,32 en oscuro.
 
 ### Paso 2. Colores sueltos a tokens
 
@@ -71,8 +71,8 @@ Orden pensado para que cada paso sea chico y que los arreglos sin cambio visual 
 **Cambio visible:** ninguno. Las capturas `antes-` y `despues-` deben coincidir.
 
 **Aceptación:**
-- [ ] Cero valores hexadecimales en `app.css`.
-- [ ] Capturas iguales en claro y en oscuro.
+- [x] Cero valores hexadecimales en `app.css`.
+- [x] Capturas iguales en claro y en oscuro.
 
 ### Paso 3. Arreglos P1, P3 y P4
 
@@ -100,9 +100,9 @@ Orden pensado para que cada paso sea chico y que los arreglos sin cambio visual 
 **Riesgo:** el CSS es global y un cambio en `.panel` o `.btn` afecta a todas las pantallas. Se compara cada pantalla antes y después.
 
 **Aceptación:**
-- [ ] `revisar-movil.js` da `ok: true` en todas las pantallas a 390 × 844 y 360 × 640.
-- [ ] Nombres de 40 letras sin desborde.
-- [ ] Claro y oscuro revisados.
+- [x] `revisar-movil.js` da `ok: true` en todas las pantallas a 390 × 844 y 360 × 640.
+- [x] Nombres de 40 letras sin desborde.
+- [x] Claro y oscuro revisados: el contraste, con prueba en los dos temas; capturas en oscuro solo de la página del cliente y la Caja en PC.
 
 ### Paso 5. Los puntos primero (S2)
 
@@ -115,9 +115,9 @@ Orden pensado para que cada paso sea chico y que los arreglos sin cambio visual 
 **Código:** según `SCREEN_SPECIFICATIONS.md`, S2. Se decide el tamaño del número (`--number-xl`, 4,6 o 5,4 rem), midiendo a 360 px.
 
 **Aceptación:**
-- [ ] Puntos dentro de la primera pantalla a 360 × 640.
-- [ ] 0 toques para ver los puntos.
-- [ ] `docs/03` y el manual actualizados en el mismo commit.
+- [x] Puntos dentro de la primera pantalla a 360 × 640.
+- [x] 0 toques para ver los puntos.
+- [x] `docs/03` y el manual actualizados en el mismo commit.
 
 ### Paso 6. Movimiento y respuesta al toque
 
@@ -134,9 +134,9 @@ Orden pensado para que cada paso sea chico y que los arreglos sin cambio visual 
 - transición del ancho de la barra.
 
 **Aceptación:**
-- [ ] Ninguna animación supera los 200 ms, salvo el resaltado.
-- [ ] Sumar un corte no se hace más lento.
-- [ ] Con el movimiento reducido, todo cambia al instante.
+- [x] Ninguna animación supera los 200 ms, salvo el resaltado.
+- [x] Sumar un corte no se hace más lento.
+- [x] Con el movimiento reducido, todo cambia al instante.
 
 ### Paso 7. Estilos en línea fijos
 
@@ -147,7 +147,7 @@ Orden pensado para que cada paso sea chico y que los arreglos sin cambio visual 
 **Cambio visible:** ninguno, más allá de lo redondeado en el paso 4.
 
 **Aceptación:**
-- [ ] Solo quedan los 4 dinámicos.
+- [x] Solo quedan los 4 dinámicos.
 
 ### Paso 8. Peso de la página del cliente (P5)
 
@@ -160,7 +160,7 @@ Es una decisión técnica: se presenta con números antes de hacerla (`SCREEN_SP
 
 **Aceptación:**
 - [x] Medición documentada (abajo).
-- [ ] El rediseño no sumó peso: igual o menos que 162,9 kB. **No se cumple por 0,09 kB** (163,01 kB). Pendiente de tu decisión.
+- [x] El rediseño no sumó peso: igual o menos que 162,9 kB. **Aceptado con 0,09 kB de más** (163,01 kB): lo aprobaste en la Etapa 6, porque recortarlo no justificaba el cambio.
 
 **Medición (Etapa 6, build de producción, mismo equipo y mismas dependencias):**
 
@@ -198,6 +198,8 @@ Se repite la auditoría de la Etapa 1 sobre el resultado:
 - **Mediciones:** las de `AUDIT.md`, comparadas antes y después.
 - **Pruebas pendientes de `ACCESSIBILITY.md`:** teclado completo, lectores de pantalla en un celular real, zoom al 200 % y revisión automática con aprobación.
 - **Documentación:** actualizar los documentos de `design-system/` con lo que cambió al implementar.
+
+**Hecho:** resultado en `FINAL_AUDIT.md`. Quedan pendientes las pruebas que necesitan un celular real y la revisión automática, que requiere tu aprobación.
 
 ## 4. Riesgos
 

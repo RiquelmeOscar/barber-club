@@ -2,7 +2,7 @@
 
 Documenta el rediseño visual: qué hay hoy, qué se decide y cómo se aplica.
 
-**Estado: Etapas 1 a 4 aprobadas. Etapa 5 (planificación) terminada, pendiente de aprobación.** Se eligió la dirección A, Señalética: se conserva la identidad de `docs/03-ux-pantallas-y-tarjeta.md`, ordenada y con los tokens de `DESIGN_TOKENS.md`. Ningún documento cambió código todavía.
+**Estado: Etapas 1 a 6 terminadas. Etapa 7 (auditoría final) hecha, pendiente de aprobación** ([FINAL_AUDIT.md](FINAL_AUDIT.md)). Se eligió la dirección A, Señalética: se conserva la identidad de `docs/03-ux-pantallas-y-tarjeta.md`, ordenada y con los tokens de `DESIGN_TOKENS.md`. Quedan pendientes las pruebas en un celular real.
 
 ## Orden de lectura
 
@@ -20,9 +20,10 @@ Cada documento se crea en su etapa, para no llenarlo con supuestos.
 | 8 | [UX_GUIDELINES.md](UX_GUIDELINES.md) | Navegación, formularios y mensajes | 4 | Listo |
 | 9 | [ACCESSIBILITY.md](ACCESSIBILITY.md) | Contraste, foco y teclado | 4 | Listo |
 | 10 | [SCREEN_SPECIFICATIONS.md](SCREEN_SPECIFICATIONS.md) | Cada pantalla en celular y PC | 5 | Listo |
-| 11 | [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) | Orden, riesgos y criterios de aceptación | 5 | Listo |
+| 11 | [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) | Orden, riesgos y criterios de aceptación | 5 | Listo. Pasos 0 a 9 hechos |
+| 12 | [FINAL_AUDIT.md](FINAL_AUDIT.md) | Resultado medido, pruebas y hallazgos nuevos | 7 | Listo |
 
-`assets/screenshots/` guarda las capturas. Las de las pantallas reales se sacan con `SHOT=antes pnpm exec playwright test -c playwright.capture.config.ts` (o `SHOT=despues`), sobre la demo y con los datos de ejemplo. Las que empiezan con `antes-` son el punto de partida y las `boceto-` muestran las opciones de la Etapa 3. `bocetos/` tiene los bocetos en HTML estático, con sus fuentes. `assets/references/` y `assets/animations/` se crean cuando tengan contenido. Las capturas de sitios ajenos no se guardan sin aprobación, porque el repositorio está en GitHub.
+`assets/screenshots/` guarda las capturas. Las de las pantallas reales se sacan con `SHOT=antes pnpm exec playwright test -c playwright.capture.config.ts` (o `SHOT=despues`), sobre la demo y con los datos de ejemplo. Las que empiezan con `antes-` son el punto de partida, las `despues-` el resultado de la Etapa 6 y las `boceto-` muestran las opciones de la Etapa 3. [comparacion.html](comparacion.html) pone cada par lado a lado. `bocetos/` tiene los bocetos en HTML estático, con sus fuentes. `assets/references/` y `assets/animations/` se crean cuando tengan contenido. Las capturas de sitios ajenos no se guardan sin aprobación, porque el repositorio está en GitHub.
 
 ## Cómo usarlo
 
@@ -41,4 +42,4 @@ Cada documento se crea en su etapa, para no llenarlo con supuestos.
 | Uso en el celular | skill `barber-club-ux-movil` |
 | Identidad visual | `docs/03` hasta aprobar `DESIGN_DIRECTION.md`; después, ese documento |
 
-La dirección elegida (A) conserva la identidad actual, así que `docs/03` y `barber-club-ux-movil` siguen vigentes. Sí hay que actualizar `docs/03` cuando se implemente el cambio de "los puntos primero" en la página del cliente.
+La dirección elegida (A) conserva la identidad actual, así que `docs/03` y `barber-club-ux-movil` siguen vigentes. `docs/03` ya describe "los puntos primero".

@@ -43,7 +43,7 @@ Marcas: **[H]** comprobado en el código o medido (`AUDIT.md`, `DESIGN_TOKENS.md
 - **Foco siempre visible**, con `:focus-visible` y el token `--focus`. Dentro del encabezado azul se usa `--on-navy-focus`.
 - **Las barras fijas no tapan el elemento enfocado** (WCAG 2.2, criterio 2.4.11).
   - **Hoy:** solo las pantallas con `.actionbar` tienen `scroll-padding-bottom`.
-  - **Pendiente:** las pantallas que solo tienen la navegación inferior de 60 px no reservan ese espacio, y el aviso flotante de arriba puede tapar la barra superior. Se revisa en la Etapa 6.
+  - **Pendiente:** las pantallas que solo tienen la navegación inferior de 60 px no reservan ese espacio. Medido en la Etapa 7: nada queda tapado del todo, pero en Actividad 2 de 12 elementos quedan tapados en parte (`FINAL_AUDIT.md`, H3).
 - **Al cambiar de pantalla, el foco va al encabezado nuevo.**
   - **Hoy (P3):** al abrir la ficha de un cliente en el celular, el foco queda en `body`. Quien usa lector de pantalla o teclado no sabe que cambió la pantalla.
   - **Etapa 6:** el `<h2>` con el nombre del cliente recibe el foco (`tabIndex={-1}` y `focus()`) cuando se abre la ficha. Lo mismo al pasar de una sección a otra del panel.
@@ -62,7 +62,7 @@ Marcas: **[H]** comprobado en el código o medido (`AUDIT.md`, `DESIGN_TOKENS.md
 
 - Etiqueta visible unida al campo (`Field` genera `id` y `htmlFor`). La ayuda va unida con `aria-describedby`.
 - Los errores de formulario usan `role="alert"` y dicen qué corregir.
-- **Pendiente para la Etapa 6:** unir el error al campo con `aria-describedby` y `aria-invalid` cuando el error es de un campo concreto. Hoy el mensaje aparece debajo del formulario.
+- **Pendiente:** unir el error al campo con `aria-describedby` y `aria-invalid` cuando el error es de un campo concreto. Hoy el mensaje aparece debajo del formulario y se anuncia, pero no queda unido al campo (`FINAL_AUDIT.md`, H2).
 - Autocompletar donde corresponde: `autoComplete="tel"` en el teléfono del cliente. En los campos donde no sirve, como la búsqueda de la Caja o los motivos, va `autoComplete="off"`.
 - **Resultados de búsqueda:** la cantidad se anuncia con un `role="status"` oculto (`.sr-only`). Al corregir P1, ese elemento tiene que seguir siendo legible para los lectores de pantalla.
 
@@ -78,16 +78,16 @@ Marcas: **[H]** comprobado en el código o medido (`AUDIT.md`, `DESIGN_TOKENS.md
 |---|---|---|
 | Desborde, tamaño de controles, letra de campos y etiquetas | `scripts/revisar-movil.js` de `barber-club-ux-movil`, a 390 × 844 y 360 × 640 | Hecha en la Etapa 1: 26 combinaciones [H] |
 | Contraste de los tokens | Cálculo WCAG 2 sobre los colores reales | Hecho en las Etapas 3 y 4 [H] |
-| Recorrido completo solo con teclado | Navegador de escritorio a 1280 × 800 | **Pendiente:** en la Etapa 1 fue parcial |
+| Recorrido completo solo con teclado | Navegador de escritorio a 1280 × 800 | **Hecho** en la Etapa 7 (`FINAL_AUDIT.md`) |
 | Lector de pantalla en el celular | TalkBack (Android) y VoiceOver (iPhone), en un equipo real | **Pendiente** |
 | Revisión automática | axe o Lighthouse | **Pendiente.** Requiere instalar una herramienta o usar una extensión del navegador: se pide aprobación antes |
-| Zoom al 200 % y texto agrandado del sistema | Navegador y celular | **Pendiente** |
+| Zoom al 200 % y texto agrandado del sistema | Navegador y celular | Zoom: **hecho** en la Etapa 7, sin desplazamiento horizontal. Texto agrandado en el celular: **pendiente** |
 
 **Para cada cambio de pantalla de la Etapa 6:**
 
-- [ ] `revisar-movil.js` da `ok: true` en los dos tamaños.
-- [ ] Tema claro y oscuro: nada por debajo de lo pedido en la sección 2.
-- [ ] El foco llega al encabezado de la pantalla nueva y se ve.
-- [ ] Todo se puede hacer con teclado, y Escape cierra lo que se abrió.
-- [ ] Con la animación desactivada, no se pierde información.
-- [ ] Nombres de 40 letras sin desbordes.
+- [x] `revisar-movil.js` da `ok: true` en los dos tamaños.
+- [x] Tema claro y oscuro: nada por debajo de lo pedido en la sección 2.
+- [x] El foco llega al encabezado de la pantalla nueva y se ve.
+- [x] Todo se puede hacer con teclado, y Escape cierra lo que se abrió.
+- [x] Con la animación desactivada, no se pierde información.
+- [x] Nombres de 40 letras sin desbordes.
