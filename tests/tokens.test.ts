@@ -70,4 +70,24 @@ describe('app.css', () => {
   it('takes every color from tokens.css', () => {
     expect(app.match(/#[0-9a-f]{3,8}\b|rgba?\(/gi) ?? []).toEqual([]);
   });
+
+  // Scales of DESIGN_TOKENS.md, sections 3 to 5. A declaration breaks them when it writes a length
+  // of its own; calc() may still combine tokens. Layout sizes (heights, offsets) are not scales.
+  const declarations = (property: RegExp) =>
+    [...app.matchAll(/(?<=[{;]\s*)([a-z-]+)\s*:\s*([^;}]+)/g)]
+      .filter(([, name]) => property.test(name!))
+      .map(([, name, value]) => `${name}: ${value!.trim()}`);
+  const ownLength = /(?<![\w-])-?\d*\.?\d+(px|rem|em)\b/;
+
+  it.each([
+    ['type sizes', /^font(-size)?$/],
+    ['spacing', /^(gap|row-gap|column-gap|padding(-[a-z]+)?|margin(-[a-z]+)?)$/],
+    ['radii', /^border(-[a-z]+)*-radius$/],
+  ])('takes %s from the scale', (_, property) => {
+    expect(declarations(property).filter((d) => ownLength.test(d.replace(/env\([^)]*\)/g, '')))).toEqual([]);
+  });
+
+  it('takes the stacking order from tokens', () => {
+    expect(declarations(/^z-index$/).filter((d) => !d.includes('var(--z-'))).toEqual([]);
+  });
 });

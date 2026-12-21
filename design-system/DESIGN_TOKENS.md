@@ -120,8 +120,11 @@ Hoy hay 10 separaciones distintas. Se usa una escala de 4 en 4:
 | `--space-2` | 8 px | 8 y 10 |
 | `--space-3` | 12 px | 12 y 14 |
 | `--space-4` | 16 px | 16 y 18 |
+| `--space-5` | 20 px | 20. Agregado en la Etapa 6: separación arriba de los subtítulos (h3) y margen inferior de las hojas, que no cambian |
 | `--space-6` | 24 px | 22 y 24 |
 | `--gutter` | sin cambio | Márgenes laterales con área segura |
+
+**Reservas para las barras fijas del celular** (agregadas en la Etapa 6): `--nav-height` 60 px (navegación inferior) y `--actionbar-height` 146 px (barra de acción). El espacio libre al pie de la página se calcula sumándolas con `--space-6`, en lugar de escribir 84 y 230 px.
 
 Separación mínima entre controles: `--space-2` (8 px), según `barber-club-ux-movil`.
 
