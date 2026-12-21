@@ -25,10 +25,14 @@
   --stripe-white: #ffffff;
   --toast-ok: #17744a;
   --toast-error: #a3211c;
+  --toast-ink: #ffffff;
   --scrim: rgb(0 0 0 / 0.55);
+  --paper: #ffffff;
   --hover: var(--field);
   --ok-wash: #dff3e8;
   --shadow: 0 1px 2px rgb(16 33 58 / 0.08), 0 8px 22px rgb(16 33 58 / 0.06);
+  --shadow-raised: 0 -6px 18px rgb(0 0 0 / 0.18);
+  --shadow-toast: 0 6px 24px rgb(0 0 0 / 0.3);
   --display: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
   --body: Barlow, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --gutter: max(16px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));

@@ -55,6 +55,8 @@ Reemplazan valores escritos a mano en `app.css` o cubren lo que hoy falta.
 | `--toast-ok` | #17744a | #17744a | Aviso de éxito | 5,78 con texto blanco |
 | `--toast-error` | #a3211c | #a3211c | Aviso de error | 7,52 con texto blanco |
 | `--scrim` | rgb(0 0 0 / 0.55) | igual | Fondo detrás de las hojas | Sin cambio de valor |
+| `--toast-ink` | #ffffff | #ffffff | Texto blanco del aviso flotante | Agregado en la Etapa 6: el texto del aviso no depende del encabezado |
+| `--paper` | #ffffff | #ffffff | Fondo de la vista previa de la tarjeta | Agregado en la Etapa 6: la tarjeta impresa es blanca en los dos temas |
 | `--hover` | #f6f8fc (= `--field`) | #0d1b2f (= `--field`) | Nuevo | Fondo de botones secundarios y filas de menú al pasar el puntero. Texto encima: 15,51 en claro y 15,09 en oscuro |
 | `--ok-wash` | #dff3e8 | #173b2c | Nuevo | Resaltado del saldo después de sumar o canjear. Texto principal encima: 14,23 en claro y 10,79 en oscuro; secundario: 4,89 y 5,23 |
 

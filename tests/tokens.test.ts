@@ -49,7 +49,7 @@ const PAIRS: [string, string, number][] = [
   ['ok', 'surface', TEXT], ['ok-ink', 'ok', TEXT],
   ['warn', 'warn-bg', TEXT],
   ['on-navy', 'navy', TEXT], ['on-navy-muted', 'navy', TEXT], ['on-navy-soft', 'navy', TEXT],
-  ['#ffffff', 'toast-ok', TEXT], ['#ffffff', 'toast-error', TEXT],
+  ['toast-ink', 'toast-ok', TEXT], ['toast-ink', 'toast-error', TEXT],
   ['ink', 'hover', TEXT], ['ink', 'ok-wash', TEXT], ['muted', 'ok-wash', TEXT],
   ['field-line', 'field', CONTROL], ['field-line', 'surface', CONTROL],
   ['focus', 'bg', CONTROL], ['focus', 'surface', CONTROL], ['focus', 'field', CONTROL],
@@ -62,4 +62,12 @@ describe('design tokens', () => {
       expect(ratio(resolve(vars, fg), resolve(vars, bg))).toBeGreaterThanOrEqual(min);
     });
   }
+});
+
+describe('app.css', () => {
+  const app = readFileSync(new URL('../apps/web/src/styles/app.css', import.meta.url), 'utf8');
+
+  it('takes every color from tokens.css', () => {
+    expect(app.match(/#[0-9a-f]{3,8}\b|rgba?\(/gi) ?? []).toEqual([]);
+  });
 });
