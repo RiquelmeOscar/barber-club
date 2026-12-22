@@ -4,26 +4,10 @@ import { Link, useNavigate, useParams } from 'react-router';
 import { DemoBar } from '../components/DemoBar.tsx';
 import { Field, Hero, Loading, Message, PageFailure } from '../components/ui.tsx';
 import { api, toAppError } from '../lib/backend.ts';
-import { EVENT_LABEL, money, shortDate, signed } from '../lib/format.ts';
+import { forgetPerson, forgetRequest, rememberedPhone, rememberPhone, requests } from '../lib/device.ts';
+import { clock, dayOf, EVENT_LABEL, money, shortDate, signed } from '../lib/format.ts';
 import { useData } from '../lib/hooks.ts';
 import type { PublicShop } from '../lib/types.ts';
-
-const storageKey = (slug: string) => `barber-club-phone-${slug}`;
-function rememberedPhone(slug: string): string {
-  try {
-    return localStorage.getItem(storageKey(slug)) ?? '';
-  } catch {
-    return '';
-  }
-}
-function rememberPhone(slug: string, phone: string | null) {
-  try {
-    if (phone) localStorage.setItem(storageKey(slug), phone);
-    else localStorage.removeItem(storageKey(slug));
-  } catch {
-    // storage blocked: the phone is simply not remembered
-  }
-}
 
 type Found = Extract<LookupResponse, { found: true }>;
 type State =
@@ -40,6 +24,49 @@ const REJECTED: Record<'verify' | 'invalid_phone' | 'rate_limited', State> = {
   invalid_phone: { step: 'message', text: ERROR_MESSAGES.INVALID_PHONE },
   rate_limited: { step: 'message', text: 'Probaste muchas veces. Esperá un minuto y volvé a intentar.' },
 };
+
+const STATE = {
+  pending: { label: 'Esperando respuesta', tone: 'warn' },
+  confirmed: { label: 'Confirmado', tone: 'ok' },
+  rejected: { label: 'No se pudo', tone: '' },
+  cancelled: { label: 'Cancelado', tone: '' },
+  expired: { label: 'Venció', tone: '' },
+} as const;
+const HOUR = 3_600_000;
+
+/** What was asked from this device, and the way to ask for more. */
+function Appointments({ shop }: { shop: PublicShop }) {
+  const { data } = useData(`appointments:${shop.slug}`, async () => {
+    const all = await Promise.all(requests(shop.slug).map(async (key) => ({ key, appointment: await api.appointmentStatus(shop.slug, key) })));
+    return all.flatMap(({ key, appointment }) => {
+      // Over, or it never reached the shop.
+      if (appointment && Date.parse(appointment.starts_at) > Date.now() - 3 * HOUR) return [{ key, ...appointment }];
+      forgetRequest(shop.slug, key);
+      return [];
+    }).sort((a, b) => a.starts_at.localeCompare(b.starts_at));
+  }, 15_000);
+  const open = shop.status === 'active' && shop.staff.length > 0 && shop.services.length > 0;
+  if (!open && !data?.length) return null;
+  return (
+    <section className="panel">
+      <h2>Turnos</h2>
+      {!!data?.length && (
+        <>
+          <ul className="list" aria-label="Tus turnos">
+            {data.map((a) => (
+              <li key={a.key}>
+                <div><b>{dayOf(a.starts_at, shop.timezone)} · {clock(a.starts_at, shop.timezone)}</b><div className="muted small">{a.service}{a.staff && ` con ${a.staff}`}</div></div>
+                <span className={`tag ${STATE[a.state].tone}`}>{STATE[a.state].label}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="small muted mt-2">Si no podés ir, avisá en el local.</p>
+        </>
+      )}
+      {open && <Link className="btn ghost big mt-2" to={`/b/${shop.slug}/turno`}>Pedir turno</Link>}
+    </section>
+  );
+}
 
 /** Points first: the balance, how far the next reward is and the rewards, before anything else. */
 function Result({ data, shop, onChangePhone }: { data: Found; shop: PublicShop; onChangePhone: () => void }) {
@@ -75,6 +102,7 @@ function Result({ data, shop, onChangePhone }: { data: Found; shop: PublicShop; 
         )}
         <button className="linkbtn small" type="button" onClick={onChangePhone}>¿No sos {data.first_name}? Cambiar teléfono</button>
       </section>
+        <Appointments shop={shop} />
         {data.recent.length > 0 && (
           <section className="panel">
             <h2>Últimos movimientos</h2>
@@ -142,7 +170,7 @@ function ShopPage({ shop }: { shop: PublicShop }) {
     void ask(phone, token);
   };
   const changePhone = () => {
-    rememberPhone(slug, null);
+    forgetPerson(slug);
     setPhone('');
     setState({ step: 'idle' });
     setChanges((n) => n + 1);
@@ -160,7 +188,7 @@ function ShopPage({ shop }: { shop: PublicShop }) {
     <div style={{ '--shop': shop.brand_color } as CSSProperties}>
       <Hero eyebrow={shop.tagline || 'Club de clientes'} title={shop.name} color={shop.brand_color} narrow />
       {/* The customer has no account: leaving forgets the phone, so the next tester starts clean. */}
-      <DemoBar role="Cliente" place={shop.name} onExit={() => { rememberPhone(slug, null); void navigate('/'); }} />
+      <DemoBar role="Cliente" place={shop.name} onExit={() => { forgetPerson(slug); void navigate('/'); }} />
       <main className="wrap">
         {state.step === 'loading' && state.auto && <p className="muted" role="status">Buscando tus puntos…</p>}
         {found && <Result data={state.data} shop={shop} onChangePhone={changePhone} />}
@@ -196,6 +224,7 @@ function ShopPage({ shop }: { shop: PublicShop }) {
           <p className="note">El club está en pausa por ahora. Tus puntos siguen guardados.</p>
         )}
 
+        {showForm && <Appointments shop={shop} />}
         {rules.length > 0 && (
           <section className="panel">
             <h2>Cómo sumás puntos</h2>

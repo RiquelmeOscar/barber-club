@@ -1,7 +1,7 @@
 // The API without HTTP: what the public demo runs inside the browser.
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { openDb, readSources, type Db } from '../apps/local-api/src/db.ts';
-import { createHandler, type ApiRequest } from '../apps/local-api/src/handler.ts';
+import { createHandler, toHttpError, type ApiRequest } from '../apps/local-api/src/handler.ts';
 import { migrate } from '../apps/local-api/src/migrate.ts';
 
 const A = '00000000-0000-4000-8000-00000000000a';
@@ -46,6 +46,13 @@ describe('handler', () => {
   it('looks up a customer by phone', async () => {
     const res = await post('/api/functions/public-lookup', { slug: 'barberia-a', phone: '11 5555-0101' });
     expect(res.payload).toMatchObject({ found: true, first_name: 'Lucas' });
+  });
+});
+
+describe('errors', () => {
+  it('keeps the business reason when the demo worker drops the database code', () => {
+    expect(toHttpError(new Error('COOLDOWN'), 'test')).toMatchObject({ status: 400, code: 'COOLDOWN' });
+    expect(toHttpError(Object.assign(new Error('COOLDOWN'), { code: 'P0001' }), 'test')).toMatchObject({ status: 400, code: 'COOLDOWN' });
   });
 });
 

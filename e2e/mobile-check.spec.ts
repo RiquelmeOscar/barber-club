@@ -48,6 +48,7 @@ test('panel and customer page pass the mobile checks with long names', async ({ 
   await check(page, 'Ficha');
 
   const screens: [string, string][] = [
+    ['turnos', 'Turnos'], ['turnos/nuevo', 'Anotar turno'], ['turnos/bloquear', 'Bloquear horario'], ['local/horarios', 'Horarios'],
     ['actividad', 'Actividad reciente'], ['local', 'Mi local'], ['local/precios', 'Servicios y precios'],
     ['local/premios', 'Premios'], ['local/puntos', 'Puntos'], ['local/datos', 'Datos del local'],
     ['local/equipo', 'Equipo'], ['local/pausa', 'Pausar el club'],
@@ -63,4 +64,9 @@ test('panel and customer page pass the mobile checks with long names', async ({ 
   await page.getByRole('button', { name: 'Ver mis puntos' }).click();
   await expect(page.getByText(`Hola, ${CUSTOMER}`)).toBeVisible();
   await check(page, 'Página del cliente');
+
+  await page.getByRole('link', { name: 'Pedir turno' }).click();
+  await page.getByRole('button', { name: /^Corte\s*30 min/ }).click();
+  await expect(page.getByRole('group', { name: 'Horario' })).toBeVisible();
+  await check(page, 'Pedir turno');
 });

@@ -22,6 +22,7 @@ export const DEMO_GUIDE: GuideProfile[] = [
     tries: [
       'En Caja, buscá a Lucas y sumale un corte.',
       'Canjeá un premio con Joaquín, que tiene puntos de sobra.',
+      'En Turnos, aceptá el pedido de Lucas y anotale un turno a Martina.',
       'En Actividad, anulá un movimiento. En la ficha de un cliente, ajustá sus puntos.',
       'En Mi local, cambiá premios y precios, invitá a alguien al equipo y mirá la tarjeta con el QR.',
     ],
@@ -35,6 +36,7 @@ export const DEMO_GUIDE: GuideProfile[] = [
       'Anotá un cliente nuevo con un teléfono inventado, por ejemplo 11 5555-0150.',
       'Sumale un corte y probá sumarle otro enseguida: no te deja.',
       'Canjeá un premio y mirá el registro en Actividad.',
+      'En Turnos, mirá tu agenda del próximo día hábil.',
     ],
     note: 'El barbero no puede corregir, configurar ni invitar: eso es del dueño.',
   },
@@ -53,6 +55,7 @@ export const DEMO_GUIDE: GuideProfile[] = [
     },
     tries: [
       'Mirá tus puntos y cuánto te falta para el próximo premio.',
+      'Pedí un turno, aceptalo como dueño en otra pestaña y volvé a mirar.',
       'Abrí la misma página con otro teléfono de la lista.',
     ],
     note: 'El cliente no tiene cuenta: entra con el QR de la barbería y su teléfono.',

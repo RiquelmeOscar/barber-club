@@ -19,6 +19,7 @@ Este paquete resume lo que ya funciona en el prototipo (una página hecha en Cla
 | `07-mejoras-y-roadmap.md` | Limitaciones del prototipo, mejoras priorizadas, ideas de cobro |
 | `08-prompt-agente-de-codigo.md` | Prompt listo para pegar, fases con criterios de aceptación |
 | `09-publicacion-y-mantenimiento.md` | Dónde publicar, costos, pasos y mantenimiento |
+| `10-modulo-turnos.md` | Módulo Turnos: reglas, pantallas, datos, pruebas y prompt |
 | `CLAUDE.md` | Archivo de convenciones para la raíz del repo |
 | `referencia-prototipo.html` | Código del prototipo (única página). Sirve como referencia de comportamiento y de la tarjeta |
 

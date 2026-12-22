@@ -8,6 +8,8 @@ export interface SqlSources {
   /** File name → SQL. Applied in name order. */
   migrations: Record<string, string>;
   seed: string;
+  /** Examples added later. Applied once, also on databases that already had the seed. */
+  seedAppointments: string;
 }
 
 export async function migrate(db: PGliteInterface, sources: SqlSources): Promise<void> {
@@ -24,4 +26,5 @@ export async function migrate(db: PGliteInterface, sources: SqlSources): Promise
   };
   for (const name of Object.keys(sources.migrations).sort()) await apply(name, sources.migrations[name]!);
   await apply('seed', sources.seed);
+  await apply('seed-appointments', sources.seedAppointments);
 }

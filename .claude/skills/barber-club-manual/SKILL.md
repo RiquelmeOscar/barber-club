@@ -26,6 +26,7 @@ El rol se asigna **por barbería** (`shop_members`): una persona puede ser dueñ
 - **Saldo y movimientos:** la verdad son los movimientos (`point_events`), que nunca se editan ni se borran. Un error se corrige con una anulación.
 - **Espera entre cortes:** un cliente no puede sumar dos cortes seguidos (120 minutos por defecto). Solo el dueño puede forzarlo, con motivo.
 - **Referido:** quien invitó suma cuando su amigo se corta **por primera vez**, no al anotarlo.
+- **Turno:** cada barbero tiene su agenda. El cliente pide, el dueño acepta y el barbero mira. No suma puntos por sí solo.
 - **Pausa:** los clientes siguen viendo sus puntos, pero nadie registra movimientos.
 - **Teléfono:** identifica al cliente dentro de una barbería. Siempre se normaliza antes de buscar o guardar.
 
@@ -57,6 +58,7 @@ Clientes de ejemplo en `barberia-a`: Lucas `11 5555-0101` (45 puntos), Martina `
 Para probar sin sorpresas:
 
 - La sesión es **por pestaña**: para ver dos perfiles a la vez, abrí dos pestañas.
+- `barberia-a` tiene horarios, un pedido de Lucas y un turno de Martina en el próximo día hábil. `barberia-b` no tiene horarios.
 - `pnpm db:reset` borra los datos locales y vuelve a los de ejemplo. Pedí permiso antes, porque puede haber datos cargados por el usuario, y detené la aplicación primero.
 - `pnpm test` usa una base en memoria: no toca los datos locales.
 - No se envía ningún email. El link de invitación aparece en pantalla.

@@ -11,6 +11,7 @@ export interface Service {
   id?: string;
   name: string;
   price: number;
+  duration_minutes?: number;
 }
 
 export interface PublicShop {
@@ -25,15 +26,19 @@ export interface PublicShop {
   status: ShopStatus;
   rewards: Reward[];
   services: Service[];
+  /** Who takes appointments. */
+  staff: { id: string; name: string }[];
 }
 
-export interface Panel extends PublicShop {
+export interface Panel extends Omit<PublicShop, 'staff'> {
   id: string;
   /** "support" is a platform admin: no cashier and no customer data. */
   role: 'owner' | 'barber' | 'support';
   visit_cooldown_minutes: number;
   platform_hold: boolean;
   setup_completed: boolean;
+  /** Requests waiting for an answer. Only for owners. */
+  pending_appointments: number | null;
 }
 
 export interface Customer {
@@ -94,4 +99,47 @@ export interface AdminShop {
   barbers: number;
   customers: number;
   visits_7d: number;
+}
+
+/** Dates and times in the local time of the shop. Only days with something free. */
+export interface Availability {
+  days: { date: string; times: string[] }[];
+}
+
+export interface AgendaItem {
+  id: string;
+  state: 'pending' | 'confirmed';
+  starts_at: string;
+  ends_at: string;
+  /** Already finished: nothing left to change. */
+  over: boolean;
+  service: string;
+  price: number;
+  staff_id: string;
+  /** Null when they are no longer in the team. */
+  staff: string | null;
+  customer: { first_name: string | null; phone: string | null };
+}
+export interface AgendaBlock {
+  id: string;
+  /** Null: the whole shop. */
+  staff_id: string | null;
+  starts_at: string;
+  ends_at: string;
+}
+export interface Agenda {
+  date: string;
+  today: string;
+  me: string;
+  staff: { id: string; name: string; has_hours: boolean }[];
+  appointments: AgendaItem[];
+  blocks: AgendaBlock[];
+  pending: AgendaItem[];
+  orphans: AgendaItem[];
+}
+
+export interface StaffHours {
+  id: string;
+  name: string;
+  hours: { weekday: number; opens: string; closes: string }[];
 }

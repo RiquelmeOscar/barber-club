@@ -51,6 +51,7 @@ export function ShopBar({ shop, section }: { shop: Panel; section?: Section }) {
 
 const ICONS: Partial<Record<Section, ReactNode>> = {
   cashier: <><circle cx="6" cy="6" r="3" /><circle cx="6" cy="18" r="3" /><path d="M8.5 7.8 20 18M8.5 16.2 20 6" /></>,
+  appointments: <><rect x="4" y="5" width="16" height="15" rx="2" /><path d="M4 10h16M8 3v4M16 3v4" /></>,
   activity: <path d="M4 6h16M4 12h16M4 18h10" />,
   local: <path d="M4 10v10h16V10M3 10l2-6h14l2 6zM10 20v-6h4v6" />,
 };
@@ -62,7 +63,12 @@ export function MainNav({ shop, section }: { shop: Panel; section: Section }) {
       {navFor(shop.role).map((s) => (
         <Link key={s} to={sectionUrl(shop.slug, s)} aria-current={SECTIONS[section].nav === s ? 'page' : undefined}>
           <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">{ICONS[s]}</svg>
-          {SECTIONS[s].label}
+          <span>
+            {SECTIONS[s].label}
+            {s === 'appointments' && !!shop.pending_appointments && (
+              <> <span className="badge num">{shop.pending_appointments}<span className="sr-only"> por aceptar</span></span></>
+            )}
+          </span>
         </Link>
       ))}
     </nav>

@@ -63,7 +63,7 @@ select throws_ok($$select save_settings(tests.a(), jsonb_set((select v from t wh
 select tests.clear_authentication();
 select is(get_public_shop('no-existe'), null, 'unknown shop');
 select is((select array_agg(k order by k) from jsonb_object_keys(get_public_shop('barberia-a')) k),
-  array['brand_color','name','pts_per_referral','pts_per_visit','pts_welcome','rewards','services','slug','status','tagline','timezone'],
+  array['brand_color','name','pts_per_referral','pts_per_visit','pts_welcome','rewards','services','slug','staff','status','tagline','timezone'],
   'public shop has only public data');
 
 -- Lookup (the API calls it as service_role)

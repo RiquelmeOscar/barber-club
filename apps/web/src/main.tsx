@@ -15,6 +15,7 @@ import Customer from './routes/Customer.tsx';
 import Home from './routes/Home.tsx';
 
 // Customers arrive from the QR with a phone: they only download their own screen.
+const Booking = lazy(() => import('./routes/Booking.tsx'));
 const Login = lazy(() => import('./routes/Login.tsx'));
 const Panel = lazy(() => import('./routes/Panel.tsx'));
 const Card = lazy(() => import('./routes/Card.tsx'));
@@ -33,6 +34,7 @@ const router = createBrowserRouter(createRoutesFromElements(
   <Route element={<Suspense fallback={<main className="wrap"><Loading /></main>}><Outlet /></Suspense>}>
     <Route path="/" element={<Home />} />
     <Route path="/b/:slug" element={<Customer />} />
+    <Route path="/b/:slug/turno" element={<Booking />} />
     <Route path="/privacidad" element={<Privacy />} />
     <Route path="/login" element={<Login />} />
     <Route path="/invitacion" element={<Private><Invitation /></Private>} />

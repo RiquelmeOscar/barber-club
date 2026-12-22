@@ -40,6 +40,8 @@ export const serviceSchema = z.object({
   id: z.string().optional(),
   name: text(2, 40, 'El nombre del servicio va de 2 a 40 letras.'),
   price: integer(0, 10000000, 'El precio va de $ 0 a $ 10.000.000, sin centavos.'),
+  // Optional, without a default: a default would overwrite the saved duration.
+  duration_minutes: integer(5, 240, 'Un servicio dura entre 5 y 240 minutos.').multipleOf(5, 'La duración va de a 5 minutos.').optional(),
 });
 
 export const settingsSchema = z.object({
@@ -88,3 +90,51 @@ export const lookupResponseSchema = z.union([
   }),
 ]);
 export type LookupResponse = z.infer<typeof lookupResponseSchema>;
+
+// ---------------------------------------------------------- appointments
+
+const time = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'Completá las horas de cada franja.');
+
+/** The week of one person. The database checks the same. */
+export const weekSchema = z
+  .array(z.object({
+    weekday: z.number().int().min(0).max(6),
+    opens: time.regex(/[05]$/, 'Las horas van de a 5 minutos.'),
+    closes: time.regex(/[05]$/, 'Las horas van de a 5 minutos.'),
+  }))
+  .refine((hours) => hours.every((h) => h.closes > h.opens), 'La hora de cierre tiene que ser después de la de apertura.')
+  .refine(
+    (hours) => hours.every((a, i) => hours.every((b, j) => i === j || a.weekday !== b.weekday || a.closes <= b.opens || b.closes <= a.opens)),
+    'Hay dos franjas del mismo día que se pisan.',
+  );
+export type Week = z.infer<typeof weekSchema>;
+
+/** Date and time are the ones of the shop, whatever the clock of the phone says. */
+export const appointmentRequestSchema = z.object({
+  slug: z.string().max(40),
+  phone: phoneSchema,
+  service: z.uuid(),
+  /** Null: whoever is free. */
+  staff: z.uuid().nullable(),
+  date: z.iso.date(),
+  time,
+  key: z.uuid(),
+  verificationToken: z.string().max(2048).optional(),
+});
+
+export const publicAppointmentSchema = z.strictObject({
+  state: z.enum(['pending', 'confirmed', 'rejected', 'cancelled', 'expired']),
+  starts_at: z.string(),
+  service: z.string(),
+  staff: z.string().nullable(),
+});
+export type PublicAppointment = z.infer<typeof publicAppointmentSchema>;
+
+/** Strict, like the points lookup: it is read by people without an account. */
+export const appointmentResponseSchema = z.union([
+  z.strictObject({ status: z.literal('ok'), appointment: publicAppointmentSchema }),
+  z.strictObject({
+    status: z.enum(['invalid_phone', 'invalid', 'rate_limited', 'verify', 'not_registered', 'paused', 'limit', 'slot_taken']),
+  }),
+]);
+export type AppointmentResponse = z.infer<typeof appointmentResponseSchema>;

@@ -6,8 +6,11 @@ import { lastShop } from '../lib/entry.ts';
 import { useData, useMedia } from '../lib/hooks.ts';
 import type { Panel as PanelData } from '../lib/types.ts';
 import { ActivityTab } from '../panel/Activity.tsx';
+import { AppointmentsTab } from '../panel/Appointments.tsx';
+import { BlockScreen, BookingScreen } from '../panel/Booking.tsx';
 import { Cashier } from '../panel/Cashier.tsx';
 import { CustomerScreen } from '../panel/CustomerScreen.tsx';
+import { HoursScreen } from '../panel/Hours.tsx';
 import { Local } from '../panel/Local.tsx';
 import { resolveSection, SECTIONS, sectionUrl, type Section } from '../panel/sections.ts';
 import { PauseScreen, SettingsScreen } from '../panel/Settings.tsx';
@@ -44,6 +47,10 @@ function Content({ shop, section, reload }: { shop: PanelData; section: Section;
     <>
       {back !== section && <Back shop={shop} to={back} />}
       <section className="panel">
+        {section === 'appointments' && <AppointmentsTab key={key} shop={shop} reload={reload} />}
+        {section === 'booking' && <BookingScreen shop={shop} />}
+        {section === 'block' && <BlockScreen shop={shop} />}
+        {section === 'hours' && <HoursScreen shop={shop} />}
         {section === 'activity' && <ActivityTab shop={shop} />}
         {section === 'local' && <Local shop={shop} />}
         {(section === 'prices' || section === 'rewards' || section === 'points' || section === 'identity') && (

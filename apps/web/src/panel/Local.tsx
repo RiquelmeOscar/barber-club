@@ -16,6 +16,7 @@ export function Local({ shop }: { shop: Panel }) {
   const row = (section: Section, hint: string) => ({ section, to: sectionUrl(shop.slug, section), title: SECTIONS[section].label, hint });
   const rows = [
     row('prices', summary(shop.services.map((s) => `${s.name} ${money(s.price)}`), 'Sin precios cargados')),
+    row('hours', 'Cuándo toma turnos cada uno'),
     row('rewards', summary(shop.rewards.map((r) => `${r.name} (${r.cost} pts)`), 'Sin premios')),
     row('points', `${plural(shop.pts_per_visit, 'punto', 'puntos')} por corte · ${wait(shop.visit_cooldown_minutes)}`),
     row('identity', [shop.name, shop.tagline].filter(Boolean).join(' · ')),

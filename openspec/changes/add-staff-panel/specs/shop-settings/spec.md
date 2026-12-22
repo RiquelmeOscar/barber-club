@@ -69,7 +69,7 @@ El sistema SHALL ocultar a los barberos la sección Mi local, que contiene la co
 
 #### Scenario: Vista de barbero
 - **WHEN** un barbero abre el panel
-- **THEN** ve Caja y Actividad, y no ve Mi local
+- **THEN** ve Caja, Turnos y Actividad, y no ve Mi local
 
 #### Scenario: Dirección de configuración abierta por un barbero
 - **WHEN** un barbero abre `/panel/<slug>/local/precios`

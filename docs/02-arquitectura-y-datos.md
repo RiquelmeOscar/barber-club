@@ -226,7 +226,7 @@ Todas son `security definer`, validan `auth.uid()` y pertenencia, y fijan `searc
 | `anonymize_customer(customer)` | dueño | Borra nombre y teléfono, marca `anonymized_at` (RN-13) |
 | `create_shop(slug, name, owner_email)` | admin de plataforma | Crea la barbería con defaults e invita al dueño |
 | `set_member_role` / `remove_member` | dueño | Gestiona equipo. No se puede quitar al último dueño |
-| `get_public_shop(slug)` | anon | Devuelve solo datos públicos: nombre, frase, color, reglas, premios activos, servicios activos |
+| `get_public_shop(slug)` | anon | Devuelve solo datos públicos: nombre, frase, color, reglas, premios activos, servicios activos con su duración y el nombre de quienes toman turnos |
 
 Esqueleto de `add_visit`:
 ```sql
@@ -242,6 +242,10 @@ Esqueleto de `add_visit`:
 ```
 
 Códigos de error: `NOT_MEMBER`, `NOT_OWNER`, `SHOP_PAUSED`, `CUSTOMER_NOT_FOUND`, `DUPLICATE_PHONE`, `INVALID_PHONE`, `COOLDOWN`, `INSUFFICIENT_POINTS`, `REWARD_INACTIVE`, `ADJUST_LIMIT`, `NOTE_REQUIRED`, `LAST_OWNER`, `INVITE_EXPIRED`.
+
+### Turnos
+
+Tablas `staff_hours`, `agenda_blocks`, `appointments` y `booking_attempts`, sin acceso directo para ningún rol: solo por funciones. El pedido del cliente entra por la función `request-appointment`, con el mismo esquema que `public-lookup`. Tablas, funciones y trampas conocidas en `10-modulo-turnos.md`.
 
 ## Consulta pública de puntos (Edge Function `public-lookup`)
 

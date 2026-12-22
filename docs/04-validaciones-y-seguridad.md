@@ -41,6 +41,13 @@ Toda validación se hace **en el servidor** (restricciones de la base y funcione
 | Barbero que ya no trabaja conserva acceso | El dueño lo quita del equipo. La sesión deja de tener permisos de inmediato (RLS evalúa en cada consulta) |
 | Último dueño eliminado por error | `LAST_OWNER` impide quitarlo o degradarlo |
 
+### Turnos
+
+- Los pedidos tienen su propio límite: 10 por hora por IP y 5 por teléfono. Con 3 teléfonos desconocidos seguidos se pide verificación humana.
+- El teléfono no alcanza para ver un turno: hace falta la clave que quedó en el celular que lo pidió. La base guarda solo su hash.
+- Los horarios libres no dicen quién ocupa los demás.
+- Quien sepa un teléfono anotado puede pedir a su nombre: por eso el dueño acepta cada pedido y hay un máximo de 2 abiertos.
+
 ## Modelo de amenazas
 
 | Amenaza | Mitigación |

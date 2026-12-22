@@ -2,7 +2,7 @@
 
 Los nombres en negrita son los textos exactos de la pantalla.
 
-Índice: 1 Entrar y salir · 2 Cliente consulta · 3 Anotar · 4 Corte · 5 Canje · 6 Correcciones · 7 Ajustes · 8 Equipo e invitaciones · 9 Alta de barbería · 10 Pausa y archivo · 11 Tarjeta
+Índice: 1 Entrar y salir · 2 Cliente consulta · 3 Anotar · 4 Corte · 5 Canje · 6 Correcciones · 7 Ajustes · 8 Equipo e invitaciones · 9 Alta de barbería · 10 Pausa y archivo · 11 Tarjeta · 12 Turnos
 
 ## 1. Entrar y salir
 
@@ -100,6 +100,17 @@ Si vuelve antes de terminar, empieza en el paso 1 con lo que ya había guardado.
 ## 11. Tarjeta QR
 
 **Mi local** → **Tarjeta QR** (`/tarjeta/<slug>`) → tamaño A5 o A6 → **Descargar PNG**. El QR usa `VITE_APP_BASE_URL`. Con el dominio de ejemplo la pantalla avisa que no se imprima.
+
+## 12. Turnos
+
+1. **Preparar:** Mi local → Horarios, por persona. La duración de cada servicio está en Servicios y precios. Quien no tiene horarios no aparece para el cliente.
+2. **El cliente pide:** `/b/<slug>` → **Pedir turno** → servicio, con quién, día, hora y teléfono. Tiene que estar anotado en el club. Queda "Esperando respuesta" y el lugar reservado.
+3. **El dueño responde:** Turnos → **Aceptar** o **Rechazar**. Sin respuesta, vence a las 24 horas o a la hora del turno.
+4. **El cliente mira la respuesta** al volver a entrar, desde el mismo celular. No se envían mensajes y no puede cancelar solo.
+5. **El dueño anota** a un cliente: Turnos → **Anotar turno**. Queda confirmado. Fuera del horario pide confirmación; encima de otro turno o de un bloqueo, nunca.
+6. **Bloquear horario:** por persona o todo el local, hasta 60 días. Los turnos que ya estaban se mantienen.
+
+Un turno no suma puntos: cuando el cliente viene, tocá el turno → **Ir a la ficha** → **Corte realizado**. Las reglas son RN-16 a RN-28 de `docs/01`.
 
 ## Si falla la conexión
 

@@ -49,7 +49,7 @@ Escala: valor (Alto, Medio, Bajo) / esfuerzo (S, M, L).
 | M13 | Varias sucursales por marca | Medio | M |
 | M14 | Tarjeta en Apple Wallet y Google Wallet | Medio | L |
 | M15 | Dominio propio por barbería (`club.mibarberia.com`) | Medio | M |
-| M16 | Integración con turnos o agenda | Alto | L |
+| M16 | Turnos: base hecha (`10`). Falta avisar al cliente, que cancele solo, mover un turno y repetirlo | Alto | L |
 | M17 | Códigos QR únicos por cliente para escanear en caja | Medio | M |
 | M18 | Metas y premios por visitas consecutivas | Bajo | M |
 | M19 | Panel para la plataforma con métricas globales | Medio | M |

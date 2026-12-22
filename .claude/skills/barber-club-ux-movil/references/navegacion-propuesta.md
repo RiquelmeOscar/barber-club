@@ -4,6 +4,8 @@
 
 Desde 900 px, la lista y la ficha de Caja se ven lado a lado (20/12/2026).
 
+Con el módulo Turnos (21/12/2026) la barra tiene 4 destinos para el dueño, el máximo de la guía: **Caja, Turnos, Actividad, Mi local**. El próximo módulo no entra en la barra.
+
 ## Idea
 
 Pasar de 9 destinos a 3, ordenados por frecuencia de uso, en una barra inferior.

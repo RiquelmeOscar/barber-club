@@ -2,7 +2,9 @@
 // No Node imports: the local server wraps it in HTTP and the public demo calls it inside the browser.
 // Sign-in has no password, so it must never serve shared data outside this machine.
 import type { PGliteInterface } from '@electric-sql/pglite';
-import { emailSchema, isErrorCode, lookupRequestSchema, lookupResponseSchema } from '@barber/shared';
+import {
+  appointmentRequestSchema, appointmentResponseSchema, emailSchema, isErrorCode, lookupRequestSchema, lookupResponseSchema, phoneSchema,
+} from '@barber/shared';
 
 const LOOKUP_MIN_MS = 150;
 /** Stands in for the Turnstile token until the real widget is configured. */
@@ -42,7 +44,8 @@ const randomToken = () => hex(crypto.getRandomValues(new Uint8Array(32)));
 export function toHttpError(error: unknown, where: string): HttpError {
   if (error instanceof HttpError) return error;
   const { code, message } = error as { code?: string; message?: string };
-  if (code === 'P0001' && isErrorCode(message)) return new HttpError(400, message);
+  // In the demo the database runs in a worker that only passes the message on, without the code.
+  if ((code === 'P0001' || code === undefined) && isErrorCode(message)) return new HttpError(400, message);
   if (code === '42501') return new HttpError(403, 'FORBIDDEN');
   if (code && /^(22|23)/.test(code)) return new HttpError(400, 'INVALID_INPUT');
   console.error(`[local-api] unexpected error in ${where} (${code ?? (error as Error).name})`);
@@ -105,6 +108,32 @@ export function createHandler(db: PGliteInterface, options: { salt: string }) {
     return result;
   }
 
+  async function requestAppointment(body: Record<string, unknown>, ip: string): Promise<unknown> {
+    const started = performance.now();
+    if (!phoneSchema.safeParse(body.phone).success) return { status: 'invalid_phone' };
+    const parsed = appointmentRequestSchema.safeParse(body);
+    if (!parsed.success) return { status: 'invalid' };
+    const { slug, phone, service, staff, date, time, key, verificationToken } = parsed.data;
+    const { rows } = await db.query<{ result: unknown }>(
+      'select public.public_request_appointment($1, $2, $3, $4, $5, $6, $7, $8, $9) as result',
+      [
+        slug,
+        phone,
+        service,
+        staff,
+        `${date} ${time}`,
+        key,
+        await sha256(`${options.salt}:ip:${ip}`),
+        await sha256(`${options.salt}:phone:${phone}`),
+        verificationToken === LOCAL_HUMAN_TOKEN,
+      ],
+    );
+    const result = appointmentResponseSchema.parse(rows[0]?.result);
+    // Same response time whether the customer exists or not.
+    await new Promise((done) => setTimeout(done, LOOKUP_MIN_MS - (performance.now() - started)));
+    return result;
+  }
+
   async function sessionUser(authorization: string | undefined): Promise<string | null> {
     const token = /^Bearer ([a-f0-9]{64})$/.exec(authorization ?? '')?.[1];
     if (!token) return null;
@@ -150,6 +179,7 @@ export function createHandler(db: PGliteInterface, options: { salt: string }) {
 
     if (path === '/api/auth/sign-in') return signIn(args);
     if (path === '/api/functions/public-lookup') return publicLookup(args, ip);
+    if (path === '/api/functions/request-appointment') return requestAppointment(args, ip);
     if (path === '/api/auth/sign-out') {
       const token = authorization?.slice('Bearer '.length) ?? '';
       await db.query('delete from local.sessions where token_hash = $1', [await sha256(token)]);

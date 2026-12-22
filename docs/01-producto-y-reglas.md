@@ -50,6 +50,11 @@ Invita barberos (u otros dueños) por email, y puede quitarlos. Detalle en `05`.
 ### F7. Admin de plataforma da de alta una barbería
 Crea la barbería, invita al primer dueño y verifica que complete el asistente. Detalle en `05`.
 
+### F8. Cliente pide un turno
+1. En `/b/<slug>` toca **Pedir turno**, elige servicio, barbero (o cualquiera), día y hora, y confirma con su teléfono.
+2. El pedido queda **pendiente** hasta que el dueño lo acepta en Turnos.
+3. El cliente ve la respuesta al volver a entrar desde el mismo celular.
+
 ## Reglas de negocio
 
 | ID | Regla |
@@ -69,6 +74,24 @@ Crea la barbería, invita al primer dueño y verifica que complete el asistente.
 | RN-13 | Baja de cliente: el dueño puede anonimizar (borrar nombre y teléfono, conservar movimientos sin datos personales) |
 | RN-14 | Los días y horas se calculan en la zona horaria de la barbería (default `America/Argentina/Buenos_Aires`) |
 | RN-15 | Los precios son pesos enteros (ARS). Se muestran con formato `es-AR` |
+
+### Turnos (detalle en `10`)
+
+| ID | Regla |
+|---|---|
+| RN-16 | Cada barbero tiene su agenda y sus horarios. Un dueño que corta también puede tenerlos. Quien no tiene horarios cargados no aparece para el cliente |
+| RN-17 | Dos turnos del mismo barbero nunca se superponen. Uno puede empezar justo cuando termina el otro |
+| RN-18 | El pedido de un cliente queda **pendiente** y reserva el lugar. Vence a las 24 horas o cuando llega la hora del turno, lo que pase primero, y el lugar se libera |
+| RN-19 | Solo el dueño acepta, rechaza, anota, cancela y bloquea. Lo que anota el dueño queda confirmado directamente |
+| RN-20 | Solo pide turno quien ya está anotado en el club. El alta sigue siendo del equipo, con consentimiento |
+| RN-21 | Un cliente puede tener hasta 2 pedidos propios abiertos (pendientes o confirmados, a futuro). Los que anota el dueño no cuentan |
+| RN-22 | "Cualquiera" asigna a un barbero libre: el que tenga menos turnos ese día y, si empatan, por orden alfabético |
+| RN-23 | El cliente elige desde 1 hora después de ahora y hasta 30 días, con horarios cada 30 minutos contados desde la apertura |
+| RN-24 | El dueño puede anotar fuera del horario de atención, con una confirmación. Nunca encima de otro turno ni de un bloqueo |
+| RN-25 | Un turno no suma puntos. Se sigue usando **Corte realizado**, con su espera de siempre |
+| RN-26 | En pausa no se pide, no se acepta y no se anota. Sí se puede ver, rechazar y cancelar |
+| RN-27 | Dar de baja a un cliente cancela sus turnos futuros |
+| RN-28 | Quitar a alguien del equipo es inmediato. Sus turnos futuros quedan a la vista del dueño como "Ex integrante", para que los cancele y los anote con otro. Un pendiente suyo se puede rechazar, pero no aceptar (`STAFF_UNAVAILABLE`) |
 
 ## Configuración por barbería (valores por defecto)
 

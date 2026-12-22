@@ -20,13 +20,14 @@ export function readSources(): SqlSources {
     shim: read(resolve(here, '../sql/supabase-shim.sql')),
     migrations: Object.fromEntries(files.map((f) => [basename(f), read(resolve(MIGRATIONS, f))])),
     seed: read(resolve(ROOT, 'supabase/seed.sql')),
+    seedAppointments: read(resolve(ROOT, 'supabase/seed-appointments.sql')),
   };
 }
 
 /** Opens the database and applies whatever is missing. Without a folder it lives in memory. */
-export async function openDb(dataDir?: string): Promise<Db> {
+export async function openDb(dataDir?: string, sources = readSources()): Promise<Db> {
   if (dataDir) mkdirSync(dirname(dataDir), { recursive: true });
   const db = new PGlite({ dataDir, extensions: { pgtap } });
-  await migrate(db, readSources());
+  await migrate(db, sources);
   return db;
 }

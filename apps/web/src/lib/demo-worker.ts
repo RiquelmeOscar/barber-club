@@ -5,6 +5,7 @@ import { PGlite } from '@electric-sql/pglite';
 import { worker } from '@electric-sql/pglite/worker';
 import shim from '../../../local-api/sql/supabase-shim.sql?raw';
 import seed from '../../../../supabase/seed.sql?raw';
+import seedAppointments from '../../../../supabase/seed-appointments.sql?raw';
 
 const files = import.meta.glob<string>('../../../../supabase/migrations/*.sql', {
   query: '?raw',
@@ -18,7 +19,7 @@ const DEMO_DATABASE = 'idb://barber-club-demo';
 void worker({
   async init() {
     const db = new PGlite(DEMO_DATABASE);
-    await migrate(db, { shim, migrations, seed });
+    await migrate(db, { shim, migrations, seed, seedAppointments });
     await db.query('select public.purge_lookup_attempts()');
     return db;
   },

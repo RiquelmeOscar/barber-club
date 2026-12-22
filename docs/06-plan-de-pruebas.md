@@ -141,6 +141,10 @@ Formato Dado / Cuando / Entonces. Prefijos: PH teléfono, PT puntos, REG alta, V
 | UI-06 | Sin conexión | Mensaje claro, sin pantalla en blanco |
 | UI-07 | Un campo de texto no pierde el foco cuando llegan datos en vivo | Verificado |
 
+### Turnos
+
+Casos TUR-01 a TUR-17 en `10-modulo-turnos.md`. Están en `supabase/tests/004-appointments.sql`, `tests/appointments.test.ts` y `e2e/appointments.spec.ts`.
+
 ### Concurrencia
 | ID | Caso | Esperado |
 |---|---|---|

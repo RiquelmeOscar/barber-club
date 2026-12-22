@@ -3,8 +3,8 @@ import { navFor, resolveSection, SECTIONS, sectionUrl, type Section } from '../a
 
 describe('panel sections', () => {
   it('shows each role only its destinations, the most used first', () => {
-    expect(navFor('owner')).toEqual(['cashier', 'activity', 'local']);
-    expect(navFor('barber')).toEqual(['cashier', 'activity']);
+    expect(navFor('owner')).toEqual(['cashier', 'appointments', 'activity', 'local']);
+    expect(navFor('barber')).toEqual(['cashier', 'appointments', 'activity']);
     expect(navFor('support')).toEqual(['activity', 'local']);
   });
 
@@ -23,6 +23,13 @@ describe('panel sections', () => {
   it('never opens the cashier nor a customer for platform support', () => {
     for (const path of ['', 'cliente']) expect(resolveSection('support', path)).toBe('activity');
     expect(resolveSection('support', 'local/precios')).toBe('prices');
+  });
+
+  it('lets a barber see the agenda, not change it, and keeps it from support', () => {
+    expect(resolveSection('barber', 'turnos')).toBe('appointments');
+    for (const path of ['turnos/nuevo', 'turnos/bloquear']) expect(resolveSection('barber', path)).toBe('appointments');
+    for (const path of ['turnos', 'turnos/nuevo']) expect(resolveSection('support', path)).toBe('activity');
+    expect(resolveSection('support', 'local/horarios')).toBe('hours');
   });
 
   it('leaves pausing to the owner: the platform pauses from its own screen', () => {

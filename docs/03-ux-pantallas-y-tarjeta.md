@@ -52,6 +52,10 @@ A 360 × 640, los puntos terminan a unos 306 px: entran en la primera pantalla j
 | Barbería pausada | "El club está en pausa por ahora. Tus puntos siguen guardados." |
 | Sin conexión | "No hay conexión. Probá de nuevo en un momento." |
 
+### Pedir turno: `/b/<slug>/turno`
+
+Servicio, con quién, día, hora y teléfono en una sola pantalla. Los puntos siguen primero en `/b/<slug>`; debajo aparecen los turnos pedidos desde ese celular y **Pedir turno**. Detalle en `10`.
+
 ### Inicio e ingreso: `/` y `/login`
 Al entrar, cada persona llega a su lugar: con una sola barbería, a su panel; con varias, a la última que abrió en ese celular; el administrador, a `/admin`. Solo elige en `/` quien tiene varias y todavía no abrió ninguna. En modo local y en la demo, `/` trae el campo del email, y `/` y `/login` muestran debajo la guía **Cómo probar la demo** (datos de cada perfil para escribir, qué probar y un QR del cliente), y cada perfil tiene una franja «Demo» con el único **Cerrar sesión**. Nada de eso existe en producción.
 
@@ -64,9 +68,12 @@ Navegación: barra inferior en el celular y columna lateral desde 900 px, con lo
 |---|---|---|
 | **Caja** | `/panel/<slug>` | Dueño y barbero |
 | Ficha o alta de un cliente, desde Caja | `/panel/<slug>/cliente` | Dueño y barbero |
+| **Turnos** | `/panel/<slug>/turnos` | Dueño y barbero |
+| Anotar turno y Bloquear horario, desde Turnos | `/panel/<slug>/turnos/nuevo` y `/turnos/bloquear` | Dueño |
 | **Actividad** | `/panel/<slug>/actividad` | Dueño, barbero y soporte |
 | **Mi local** | `/panel/<slug>/local` | Dueño y soporte |
 | Servicios y precios, desde Mi local | `/panel/<slug>/local/precios` | Dueño y soporte |
+| Horarios, desde Mi local | `/panel/<slug>/local/horarios` | Dueño y soporte |
 | Premios, desde Mi local | `/panel/<slug>/local/premios` | Dueño y soporte |
 | Puntos, desde Mi local | `/panel/<slug>/local/puntos` | Dueño y soporte |
 | Datos del local, desde Mi local | `/panel/<slug>/local/datos` | Dueño y soporte |
@@ -78,6 +85,7 @@ Una dirección que no corresponde al rol lleva a su primera sección; si es una 
 - **Caja:** un solo buscador, por nombre o teléfono, que filtra mientras se escribe la lista de clientes, ordenada por puntos. Toda la fila abre la ficha. Si se escribe un teléfono completo que no está, ofrece **Anotar a** ese número.
 - **Alta:** nombre, invitador opcional, casilla de consentimiento obligatoria y botón grande **Anotar en el club**. Al terminar queda abierta la ficha.
 - **Ficha:** nombre, teléfono, visitas, puntos grandes, lista de premios con **Canjear** (primer toque cambia a **Confirmar** por 4 segundos) y "Opciones del dueño" plegable (solo dueño). En el celular, **Corte realizado · +N pts** queda fijo sobre la barra de navegación. Después de sumar, ese lugar muestra el saldo nuevo y **Atender a otro**; si hay que esperar, muestra el motivo y, al dueño, **Sumar igual**.
+- **Turnos:** pedidos por aceptar (solo dueño, con la cantidad en la pestaña) y la agenda del día, por persona o de todos. El barbero solo mira. Detalle en `10`.
 - **Actividad:** últimos 40 movimientos con persona, motivo, hora y signo. El dueño puede **Anular**.
 - **Mi local:** lista con el valor actual de cada parte: servicios y precios, premios, puntos (con la espera entre cortes), datos del local (nombre, frase, color), equipo, tarjeta QR y pausar el club. Cada una abre una pantalla corta.
 - **Pantallas de Mi local:** cada una guarda solo lo suyo. En el celular, **Guardar** queda fijo sobre la barra de navegación, con el error o el aviso "Tenés cambios sin guardar". Al guardar vuelve a Mi local, donde se ve el valor nuevo. Premios aclara que la lista puede quedar vacía.

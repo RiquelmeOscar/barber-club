@@ -119,15 +119,16 @@ export function ServicesFields({ draft, setDraft }: DraftProps) {
   return (
     <div>
       {draft.services.map((s) => (
-        <div className="item two" key={s.row}>
+        <div className="item three" key={s.row}>
           <Field label="Servicio">{(p) => <input {...p} maxLength={40} value={s.name} onChange={(e) => edit(s.row, { name: e.target.value })} />}</Field>
           <Field label="Precio ($)">{(p) => <NumberInput {...p} max={10000000} value={s.price} onChange={(price) => edit(s.row, { price })} />}</Field>
+          <Field label="Dura (minutos)">{(p) => <NumberInput {...p} min={5} max={240} value={s.duration_minutes ?? 30} onChange={(duration_minutes) => edit(s.row, { duration_minutes })} />}</Field>
           <button type="button" className="btn ghost" aria-label={`Quitar servicio ${s.name}`}
             onClick={() => setDraft((d) => ({ ...d, services: d.services.filter((x) => x.row !== s.row) }))}>Quitar</button>
         </div>
       ))}
       <button type="button" className="btn ghost" disabled={draft.services.length >= 30}
-        onClick={() => setDraft((d) => ({ ...d, services: [...d.services, { row: row(), name: '', price: 0 }] }))}>Agregar servicio</button>
+        onClick={() => setDraft((d) => ({ ...d, services: [...d.services, { row: row(), name: '', price: 0, duration_minutes: 30 }] }))}>Agregar servicio</button>
       <p className="muted small mt-2">En la tarjeta impresa entran 4.</p>
     </div>
   );

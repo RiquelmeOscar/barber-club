@@ -12,6 +12,26 @@ export const dateTime = (iso: string, timeZone?: string) =>
     day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false, timeZone,
   });
 
+export const clock = (iso: string, timeZone: string) =>
+  new Date(iso).toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone });
+
+/** Days written as "2026-12-22" have no time zone: read and written in UTC, they never move. */
+const utcDay = (day: string) => new Date(`${day}T00:00:00Z`);
+export const addDays = (day: string, n: number) => {
+  const date = utcDay(day);
+  date.setUTCDate(date.getUTCDate() + n);
+  return date.toISOString().slice(0, 10);
+};
+/** "martes 22 de diciembre" */
+export const longDay = (day: string) =>
+  utcDay(day).toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).replace(',', '');
+/** "mar 22" */
+export const chipDay = (day: string) =>
+  `${utcDay(day).toLocaleDateString('es-AR', { weekday: 'short', timeZone: 'UTC' }).replace('.', '')} ${Number(day.slice(8))}`;
+/** The day of an instant in the shop: "mar 22 dic" */
+export const dayOf = (iso: string, timeZone: string) =>
+  new Date(iso).toLocaleDateString('es-AR', { weekday: 'short', day: 'numeric', month: 'short', timeZone }).replace(/[.,]/g, '');
+
 export const EVENT_LABEL: Record<EventType, string> = {
   visit: 'Corte',
   referral: 'Trajo a un amigo',

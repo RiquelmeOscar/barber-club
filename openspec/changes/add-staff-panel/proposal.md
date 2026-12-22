@@ -7,7 +7,7 @@ El equipo de la barbería necesita una herramienta rápida para el día a día: 
 ## What Changes
 
 - Inicio de sesión por email con link mágico para el equipo y rutas protegidas.
-- Panel `/panel/<slug>` con las secciones Caja (con la lista de clientes y la ficha), Actividad y Mi local (solo dueño; incluye la configuración por partes y Equipo), cada una con su dirección.
+- Panel `/panel/<slug>` con las secciones Caja (con la lista de clientes y la ficha), Turnos (ver `docs/10-modulo-turnos.md`), Actividad y Mi local (solo dueño; incluye la configuración por partes y Equipo), cada una con su dirección.
 - Cada acción de escritura genera una clave de idempotencia por intento y bloquea los botones mientras se procesa.
 - Canje con doble paso de confirmación.
 - Ajustes de nombre, frase, color, reglas, cooldown, premios, servicios, pausa y archivado.
