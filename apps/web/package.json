@@ -15,6 +15,7 @@
     "@electric-sql/pglite": "^0.6.3",
     "@fontsource/barlow": "^5.3.1",
     "@fontsource/barlow-condensed": "^5.3.1",
+    "@fontsource/figtree": "^5.3.1",
     "qrcode-generator": "^2.0.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

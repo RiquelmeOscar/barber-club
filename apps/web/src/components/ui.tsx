@@ -2,6 +2,8 @@ import type { AppError } from '@barber/shared';
 import { useCallback, useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { appUrl, DEMO } from '../lib/env.ts';
+import { Icon } from './Icon.tsx';
+import { Scene } from './Scene.tsx';
 import { ToastContext, type ShowToast } from './toast.ts';
 
 export function ToastProvider({ children }: { children: ReactNode }) {
@@ -16,7 +18,8 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     <ToastContext value={show}>
       {children}
       <div className={`toast ${toast.kind === 'error' ? 'error' : ''} ${toast.on ? 'on' : ''}`} role="status" aria-live="polite">
-        {toast.text}
+        {toast.text && <Icon name={toast.kind === 'error' ? 'alert' : 'check'} />}
+        <span>{toast.text}</span>
       </div>
     </ToastContext>
   );
@@ -27,20 +30,22 @@ interface HeroProps {
   title: string;
   color?: string;
   narrow?: boolean;
+  /** The name becomes one line of brand, to leave the header to what comes in `children`. */
+  brand?: boolean;
   children?: ReactNode;
 }
-export function Hero({ eyebrow, title, color, narrow, children }: HeroProps) {
+export function Hero({ eyebrow, title, color, narrow, brand, children }: HeroProps) {
   useEffect(() => {
     document.title = title === 'Barber Club' ? title : `${title} · Barber Club`;
   }, [title]);
   return (
-    <header className="hero" style={color ? ({ '--shop': color } as CSSProperties) : undefined}>
+    <header className={`hero ${brand ? 'brand' : ''}`} style={color ? ({ '--shop': color } as CSSProperties) : undefined}>
+      <Scene />
       <div className={`hero-in ${narrow ? 'narrow' : ''}`}>
-        <div className="eyebrow">{eyebrow}</div>
-        <h1>{title}</h1>
+        {!brand && <div className="eyebrow">{eyebrow}</div>}
+        <h1>{brand && <Icon name="cut" />}<span>{title}</span></h1>
         {children}
       </div>
-      <div className="pole" />
     </header>
   );
 }
@@ -116,7 +121,7 @@ export function Field({ label, hint, children, className }: FieldProps) {
       <label htmlFor={id}>{label}</label>
       {children({ id, 'aria-describedby': hint ? `${id}-hint` : undefined })}
       {hint && (
-        <div className="muted small" id={`${id}-hint`}>
+        <div className="muted small mt-2" id={`${id}-hint`}>
           {hint}
         </div>
       )}

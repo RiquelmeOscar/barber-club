@@ -52,7 +52,7 @@ export function IdentityFields({ draft, setDraft }: DraftProps) {
       <div className="grid2">
         <Field label="Nombre">{(p) => <input {...p} maxLength={40} value={draft.name} onChange={(e) => set({ name: e.target.value })} />}</Field>
         <Field label="Frase corta">{(p) => <input {...p} maxLength={30} value={draft.tagline ?? ''} onChange={(e) => set({ tagline: e.target.value })} />}</Field>
-        <Field label="Color de la marca" hint="Se usa en la franja, la barra de avance y la tarjeta.">
+        <Field label="Color de la marca" hint="Ilumina el espejo del encabezado y se usa en la barra de avance y la tarjeta.">
           {(p) => <input {...p} type="color" value={draft.brand_color} onChange={(e) => set({ brand_color: e.target.value })} />}
         </Field>
       </div>

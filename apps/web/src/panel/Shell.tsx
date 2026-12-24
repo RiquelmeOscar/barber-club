@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
 import { Link } from 'react-router';
+import { Chevron, Icon, IconBox, type IconName } from '../components/Icon.tsx';
 import { TopBar } from '../components/TopBar.tsx';
 import { Failure, Loading } from '../components/ui.tsx';
 import { api } from '../lib/backend.ts';
@@ -23,7 +23,9 @@ export function AccountMenu({ shop }: { shop?: Panel }) {
             {others.map((s) => (
               <li key={s.slug}>
                 <Link to={`/panel/${s.slug}`}>
-                  <span><b>{s.name}</b><span className="muted small"> · {ROLE_LABEL[s.role]}{s.status === 'paused' && ' · En pausa'}</span></span>
+                  <IconBox name="shop" />
+                  <span className="grow"><b>{s.name}</b><span className="muted small"> · {ROLE_LABEL[s.role]}{s.status === 'paused' && ' · En pausa'}</span></span>
+                  <Chevron />
                 </Link>
               </li>
             ))}
@@ -31,10 +33,10 @@ export function AccountMenu({ shop }: { shop?: Panel }) {
         </>
       )}
       <ul className="menu">
-        {shop && data?.is_admin && <li><Link to="/admin">Ir a la plataforma</Link></li>}
-        {shop && <li><Link to={`/b/${shop.slug}`} target="_blank">Ver como cliente</Link></li>}
+        {shop && data?.is_admin && <li><Link to="/admin"><IconBox name="team" /><span className="grow">Ir a la plataforma</span><Chevron /></Link></li>}
+        {shop && <li><Link to={`/b/${shop.slug}`} target="_blank"><IconBox name="user" /><span className="grow">Ver como cliente</span><Chevron /></Link></li>}
         {/* In the demo the button is always in sight, in the demo bar: one is enough. */}
-        {!SHOW_TEST_PROFILES && <li><button type="button" onClick={() => void api.signOut()}>Cerrar sesión</button></li>}
+        {!SHOW_TEST_PROFILES && <li><button type="button" onClick={() => void api.signOut()}><IconBox name="undo" /><span className="grow">Cerrar sesión</span></button></li>}
       </ul>
       {data && <p className="muted small break">Entraste como {data.email}</p>}
     </>
@@ -49,20 +51,16 @@ export function ShopBar({ shop, section }: { shop: Panel; section?: Section }) {
   );
 }
 
-const ICONS: Partial<Record<Section, ReactNode>> = {
-  cashier: <><circle cx="6" cy="6" r="3" /><circle cx="6" cy="18" r="3" /><path d="M8.5 7.8 20 18M8.5 16.2 20 6" /></>,
-  appointments: <><rect x="4" y="5" width="16" height="15" rx="2" /><path d="M4 10h16M8 3v4M16 3v4" /></>,
-  activity: <path d="M4 6h16M4 12h16M4 18h10" />,
-  local: <path d="M4 10v10h16V10M3 10l2-6h14l2 6zM10 20v-6h4v6" />,
-};
+const ICONS: Partial<Record<Section, IconName>> = { cashier: 'cut', appointments: 'calendar', activity: 'activity', local: 'shop' };
 
 /** Bottom bar on phones, side column on wide screens. */
 export function MainNav({ shop, section }: { shop: Panel; section: Section }) {
   return (
     <nav className="appnav" aria-label="Secciones del panel">
+      <div className="appnav-in">
       {navFor(shop.role).map((s) => (
         <Link key={s} to={sectionUrl(shop.slug, s)} aria-current={SECTIONS[section].nav === s ? 'page' : undefined}>
-          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">{ICONS[s]}</svg>
+          <Icon name={ICONS[s] ?? 'shop'} />
           <span>
             {SECTIONS[s].label}
             {s === 'appointments' && !!shop.pending_appointments && (
@@ -71,10 +69,11 @@ export function MainNav({ shop, section }: { shop: Panel; section: Section }) {
           </span>
         </Link>
       ))}
+      </div>
     </nav>
   );
 }
 
 export function Back({ shop, to }: { shop: Panel; to: Section }) {
-  return <Link className="back" to={sectionUrl(shop.slug, to)}><span aria-hidden="true">‹</span> {SECTIONS[to].label}</Link>;
+  return <Link className="back" to={sectionUrl(shop.slug, to)}><Icon name="back" />{SECTIONS[to].label}</Link>;
 }

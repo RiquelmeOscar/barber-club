@@ -1,6 +1,7 @@
-import { customerNameSchema, ERROR_MESSAGES, formatPhone, normalizePhone } from '@barber/shared';
+import { customerNameSchema, ERROR_MESSAGES, formatPhone, normalizePhone, progress } from '@barber/shared';
 import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
+import { Avatar, Icon, IconBox } from '../components/Icon.tsx';
 import { useToast } from '../components/toast.ts';
 import { ConfirmButton, Empty, Failure, Field, Loading, ReasonForm } from '../components/ui.tsx';
 import { arrivalFocus } from '../lib/focus.ts';
@@ -38,7 +39,7 @@ function SignUp({ shop, phone, action, onDone }: { shop: Panel; phone: string; a
   };
 
   return (
-    <form className="stack" noValidate onSubmit={(e) => { e.preventDefault(); void submit(); }}>
+    <form className="panel stack" noValidate onSubmit={(e) => { e.preventDefault(); void submit(); }}>
       <h2>{formatPhone(phone)} no está en el club</h2>
       <div className="grid2">
         <Field label="Nombre">{(p) => <input {...p} autoFocus required maxLength={40} autoComplete="off" value={name} onChange={(e) => setName(e.target.value)} />}</Field>
@@ -81,7 +82,7 @@ function OwnerTools({ shop, customer, action, onChange, onGone }: { shop: Panel;
     }
   };
   return (
-    <details>
+    <details className="panel">
       <summary>Opciones del dueño</summary>
       <form className="row" noValidate onSubmit={(e) => { e.preventDefault(); void adjust(); }}>
         <div className="points-field">
@@ -110,6 +111,7 @@ function CustomerCard({ shop, customer, action, onChange }: { shop: Panel; custo
   // The balance this card opened with: any other value came from an action here, and is highlighted.
   const [openedWith] = useState(customer.balance);
   const fresh = customer.balance !== openedWith;
+  const goal = progress(customer.balance, shop.rewards);
   const active = shop.status === 'active';
   const cashier = sectionUrl(shop.slug, 'cashier');
   const afterDoubleTap = (then: () => void) => {
@@ -144,14 +146,26 @@ function CustomerCard({ shop, customer, action, onChange }: { shop: Panel; custo
 
   return (
     <>
-      <div className="cust-top">
-        <div>
+      <section className="panel cust-top">
+        <div className="cardrow">
+          <Avatar name={customer.first_name} big />
+          <div>
           <h2 className="name" ref={arrivalFocus}>{customer.first_name}</h2>
           <div className="muted">{formatPhone(customer.phone)} · {plural(customer.visits, 'visita', 'visitas')}</div>
           {customer.last_visit_at && <div className="muted small">Última: {shortDate(customer.last_visit_at, shop.timezone)}</div>}
+          </div>
         </div>
         <div className="pts"><span key={customer.balance} className={fresh ? 'fresh' : undefined}>{customer.balance}</span> pts</div>
-      </div>
+        {goal && (
+          <>
+            {/* The sentence below says the same: the bar is only for the eye. */}
+            <div className="bar" aria-hidden="true"><i style={{ width: `${goal.percent}%` }} /></div>
+            <p className="muted small">
+              {goal.next ? <>Le {goal.next.missing === 1 ? 'falta' : 'faltan'} {plural(goal.next.missing, 'punto', 'puntos')} para {goal.next.name}</> : 'Ya puede canjear cualquier premio'}
+            </p>
+          </>
+        )}
+      </section>
 
       {step.name === 'forcing' ? (
         // In the page, not in the fixed bar: the keyboard would cover it.
@@ -162,6 +176,7 @@ function CustomerCard({ shop, customer, action, onChange }: { shop: Panel; custo
         <div className="actionbar">
           {step.name === 'ready' && (
             <button className="btn big" type="button" disabled={action.busy || !active} onClick={() => void visit()}>
+              <Icon name="cut" />
               Corte realizado{shop.pts_per_visit > 0 && ` · +${shop.pts_per_visit} pts`}
             </button>
           )}
@@ -184,19 +199,20 @@ function CustomerCard({ shop, customer, action, onChange }: { shop: Panel; custo
       )}
 
       {shop.rewards.length > 0 && (
-        <>
+        <section className="sec">
           <h3>Canjear premio</h3>
-          <ul className="list">
+          <ul className="list panel">
             {shop.rewards.map((r) => (
               <li key={r.id}>
-                <div><b>{r.name}</b><div className="muted small">{r.cost} pts{r.description && ` · ${r.description}`}</div></div>
+                <IconBox name="gift" />
+                <div className="grow"><b>{r.name}</b><div className="muted small">{r.cost} pts{r.description && ` · ${r.description}`}</div></div>
                 {customer.balance >= r.cost
                   ? <ConfirmButton label={r.name} disabled={action.busy || !active} onConfirm={() => void redeem(r.id!, r.name)}>Canjear</ConfirmButton>
                   : <span className="tag num">Faltan {r.cost - customer.balance}</span>}
               </li>
             ))}
           </ul>
-        </>
+        </section>
       )}
       {shop.role === 'owner' && (
         <OwnerTools shop={shop} customer={customer} action={action} onChange={onChange} onGone={() => void navigate(cashier, { replace: true })} />

@@ -1,6 +1,7 @@
 import { formatPhone } from '@barber/shared';
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
+import { Avatar, Chevron, Icon } from '../components/Icon.tsx';
 import { Empty, Failure, Field, Loading } from '../components/ui.tsx';
 import { api } from '../lib/backend.ts';
 import { plural } from '../lib/format.ts';
@@ -18,8 +19,10 @@ function Rows({ shop, customers, visit, selected }: { shop: Panel; customers: Cu
       {customers.map((c) => (
         <li key={c.id}>
           <Link to={sectionUrl(shop.slug, 'customer')} state={{ phone: c.phone, list: visit }} aria-current={c.phone === selected ? 'true' : undefined}>
-            <span><b>{c.first_name}</b><span className="muted small block">{formatPhone(c.phone)} · {plural(c.visits, 'visita', 'visitas')}</span></span>
-            <b className="num shrink">{c.balance} pts <span aria-hidden="true">›</span></b>
+            <Avatar name={c.first_name} />
+            <span className="grow"><b>{c.first_name}</b><span className="muted small block">{formatPhone(c.phone)} · {plural(c.visits, 'visita', 'visitas')}</span></span>
+            <span className="pts num"><b>{c.balance}</b> <span className="muted small">pts</span></span>
+            <Chevron />
           </Link>
         </li>
       ))}
@@ -67,7 +70,7 @@ export function Cashier({ shop, visit, selected, refresh }: Props) {
       <div className="stack">
         <form role="search" noValidate onSubmit={(e) => { e.preventDefault(); submit(); }}>
           <Field label="Nombre o teléfono del cliente">
-            {(p) => <input {...p} type="search" enterKeyHint="search" maxLength={40} placeholder="Ej. Martina o 11 5555 1234" autoComplete="off" value={text} onChange={(e) => setText(e.target.value)} />}
+            {(p) => <div className="search"><Icon name="search" /><input {...p} type="search" enterKeyHint="search" maxLength={40} placeholder="Ej. Martina o 11 5555 1234" autoComplete="off" value={text} onChange={(e) => setText(e.target.value)} /></div>}
           </Field>
         </form>
         <div className={current ? '' : 'stale'} aria-busy={!current}>

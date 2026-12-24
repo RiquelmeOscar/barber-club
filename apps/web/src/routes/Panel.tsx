@@ -18,6 +18,9 @@ import { Setup } from '../panel/Setup.tsx';
 import { Back, MainNav, ShopBar } from '../panel/Shell.tsx';
 import { TeamTab } from '../panel/Team.tsx';
 
+/** Sections made of loose cards; the others are one form or one list in a panel. */
+const LOOSE: Section[] = ['appointments', 'activity', 'local'];
+
 function Content({ shop, section, reload }: { shop: PanelData; section: Section; reload: () => void }) {
   const { key, state } = useLocation();
   const wide = useMedia('(min-width: 900px)');
@@ -31,8 +34,8 @@ function Content({ shop, section, reload }: { shop: PanelData; section: Section;
     const open = section === 'customer' ? phone : undefined;
     // Keyed by visit: touching "Caja" again leaves it ready for the next customer.
     const visit = (open && list) || key;
-    const cashier = <section className="panel"><Cashier key={visit} shop={shop} visit={visit} selected={open} refresh={changes} /></section>;
-    const card = open && <section className="panel"><CustomerScreen key={open} shop={shop} phone={open} onChange={() => setChanges((n) => n + 1)} /></section>;
+    const cashier = <section className="screen"><Cashier key={visit} shop={shop} visit={visit} selected={open} refresh={changes} /></section>;
+    const card = open && <section className="screen"><CustomerScreen key={open} shop={shop} phone={open} onChange={() => setChanges((n) => n + 1)} /></section>;
     if (wide) {
       return (
         <div className="duo">
@@ -46,7 +49,7 @@ function Content({ shop, section, reload }: { shop: PanelData; section: Section;
   return (
     <>
       {back !== section && <Back shop={shop} to={back} />}
-      <section className="panel">
+      <section className={LOOSE.includes(section) ? 'screen' : 'panel'}>
         {section === 'appointments' && <AppointmentsTab key={key} shop={shop} reload={reload} />}
         {section === 'booking' && <BookingScreen shop={shop} />}
         {section === 'block' && <BlockScreen shop={shop} />}

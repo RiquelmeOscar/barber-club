@@ -2,7 +2,7 @@
 
 Documenta el rediseño visual: qué hay hoy, qué se decide y cómo se aplica.
 
-**Estado: Etapas 1 a 6 terminadas. Etapa 7 (auditoría final) hecha, pendiente de aprobación** ([FINAL_AUDIT.md](FINAL_AUDIT.md)). Se eligió la dirección A, Señalética: se conserva la identidad de `docs/03-ux-pantallas-y-tarjeta.md`, ordenada y con los tokens de `DESIGN_TOKENS.md`. Quedan pendientes las pruebas en un celular real.
+**Estado: Etapas 1 a 6 terminadas. Etapa 7 (auditoría final) hecha, pendiente de aprobación** ([FINAL_AUDIT.md](FINAL_AUDIT.md)). La primera vuelta conservó la identidad azul, blanca y roja (dirección A, Señalética). **Desde el 24/12/2026 la identidad vigente es Espejo: [IDENTIDAD_ESPEJO.md](IDENTIDAD_ESPEJO.md).** Quedan pendientes las pruebas en un celular real.
 
 ## Orden de lectura
 
@@ -40,6 +40,6 @@ Cada documento se crea en su etapa, para no llenarlo con supuestos.
 | Reglas de negocio | `docs/01-producto-y-reglas.md` |
 | Roles y flujos actuales | skill `barber-club-manual` |
 | Uso en el celular | skill `barber-club-ux-movil` |
-| Identidad visual | `docs/03` hasta aprobar `DESIGN_DIRECTION.md`; después, ese documento |
+| Identidad visual | `IDENTIDAD_ESPEJO.md` |
 
-La dirección elegida (A) conserva la identidad actual, así que `docs/03` y `barber-club-ux-movil` siguen vigentes. `docs/03` ya describe "los puntos primero".
+`docs/03` y `barber-club-ux-movil` ya describen la identidad Espejo y "los puntos primero".

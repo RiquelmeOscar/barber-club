@@ -1,5 +1,7 @@
 # Biblioteca de componentes
 
+> **Identidad anterior.** Desde el 24/12/2026 rige [IDENTIDAD_ESPEJO.md](IDENTIDAD_ESPEJO.md). Los colores, letras y medidas de este documento son históricos; las reglas de uso siguen vigentes.
+
 **Etapa 4. Fecha: 21/12/2026.** Describe los componentes que **existen hoy** en `apps/web/src`, cómo deben usarse y qué hay que corregir en cada uno. No agrega componentes: la dirección A conserva la identidad y el cambio aprobado ("los puntos primero") se resuelve reordenando piezas existentes.
 
 Marcas: **Hoy** es lo que hace el código. **Etapa 6** es un cambio aprobado o propuesto que todavía no se aplicó.

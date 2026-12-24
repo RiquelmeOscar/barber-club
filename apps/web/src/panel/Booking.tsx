@@ -2,6 +2,7 @@ import { ERROR_MESSAGES, formatPhone } from '@barber/shared';
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 import { Chips } from '../components/Chips.tsx';
+import { Avatar, Chevron } from '../components/Icon.tsx';
 import { useToast } from '../components/toast.ts';
 import { Empty, Failure, Field, Loading } from '../components/ui.tsx';
 import { api } from '../lib/backend.ts';
@@ -30,9 +31,9 @@ function PickCustomer({ shop, onPick }: { shop: Panel; onPick: (c: Customer) => 
         {(p) => <input {...p} type="search" maxLength={40} placeholder="Nombre o teléfono" autoComplete="off" value={text} onChange={(e) => setText(e.target.value)} />}
       </Field>
       {!customers && (error ? <Failure error={error} retry={reload} /> : <Loading />)}
-      <ul className="menu">
+      <ul className="menu mt-2">
         {customers?.slice(0, SHOWN).map((c) => (
-          <li key={c.id}><button type="button" onClick={() => onPick(c)}><span><b>{c.first_name}</b><span className="muted small block">{formatPhone(c.phone)}</span></span><span aria-hidden="true">›</span></button></li>
+          <li key={c.id}><button type="button" onClick={() => onPick(c)}><Avatar name={c.first_name} /><span className="grow"><b>{c.first_name}</b><span className="muted small block">{formatPhone(c.phone)}</span></span><Chevron /></button></li>
         ))}
       </ul>
       {data?.length === 0 && <p className="mt-2">No está en el club. <Link to={sectionUrl(shop.slug, 'cashier')}>Anotalo primero en Caja</Link>.</p>}

@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('accessibility', () => {
-  for (const [scheme, color] of [['light', 'rgb(86, 103, 138)'], ['dark', 'rgb(151, 170, 199)']] as const) {
+  for (const [scheme, color] of [['light', 'rgb(102, 94, 87)'], ['dark', 'rgb(170, 163, 157)']] as const) {
     test(`placeholders use the muted token (${scheme})`, async ({ page }) => {
       await page.emulateMedia({ colorScheme: scheme });
       await page.goto('b/barberia-a');
@@ -18,6 +18,6 @@ test.describe('accessibility', () => {
     await page.keyboard.press('Tab');
     const focused = page.locator(':focus-visible');
     await expect(focused).toHaveCount(1);
-    expect(await focused.evaluate((el) => getComputedStyle(el).outlineColor)).toBe('rgb(37, 99, 235)');
+    expect(await focused.evaluate((el) => getComputedStyle(el).outlineColor)).toBe('rgb(169, 72, 6)');
   });
 });

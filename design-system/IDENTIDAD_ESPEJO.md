@@ -1,0 +1,45 @@
+# Identidad vigente: Espejo
+
+**Aprobada el 24/12/2026.** Reemplaza a la dirección A, Señalética (azul, blanco, rojo, franja y Barlow). Plantilla aprobada: [plantilla-rediseno.html](../docs/reference/plantilla-rediseno.html).
+
+Este documento manda sobre la identidad visual. En los demás documentos de esta carpeta, los colores, letras, radios y la franja que nombran son históricos; siguen vigentes sus reglas de uso, accesibilidad y movimiento. Los valores exactos están en `apps/web/src/styles/tokens.css`.
+
+## Idea
+
+La barbería de noche: un espejo iluminado, fondo casi negro y un solo acento naranja quemado. El contenido va en tarjetas con luz en el borde superior.
+
+## Color
+
+- **El tema sigue al celular** (`prefers-color-scheme`). El encabezado con la escena es nocturno en los dos.
+- **Naranja** (`--accent` en textos e íconos, `--accent-fill` en botones con texto blanco): acción, selección y sección actual.
+- **Rojo** (`--danger`): solo errores, puntos que se restan y acciones que no se deshacen. Nunca comparte token con el acento.
+- **Verde** (`--ok`): disponible, confirmado, puntos que se suman. **Amarillo** (`--warn`): esperando, en pausa.
+- **`--shop`**, el color de cada barbería: solo la luz del espejo y la barra de avance. Ningún texto ni botón depende de él.
+- `tests/tokens.test.ts` mide el contraste de cada par en los dos temas.
+
+## Letra
+
+**Figtree** 400, 500 y 600, autoalojada. Los títulos van en 500, sin mayúsculas. Los puntos van grandes y livianos. Barlow queda solo en la tarjeta impresa, que no cambia, y se descarga solo en esa pantalla.
+
+## Componentes
+
+| Pieza | Clase o archivo | Regla |
+|---|---|---|
+| Encabezado con escena | `Hero`, `Scene` | En páginas públicas y de ingreso. Con `brand`, el nombre pasa a una línea y el saldo ocupa el lugar |
+| Tarjeta | `.panel` | Radio de 20 px, degradado y borde superior claro. Una tarjeta no va dentro de otra, salvo filas de `.menu` |
+| Título y tarjetas sueltas | `.sec`, `.screen`, `.cards` | El título va afuera de la tarjeta |
+| Ícono | `Icon`, `IconBox` | Trazo de 1,6, siempre junto a su texto |
+| Inicial | `Avatar` | No hay fotos: solo guardamos el nombre de pila |
+| Fecha | `DateBox` | Decorativa: la fecha también va escrita |
+| Premio | `.reward`, `.seal` | El sello muestra el costo y se enciende cuando alcanza |
+| Mosaico | `.tiles` | Solo en Mi local, con el valor actual de cada parte |
+| Agenda | `.slot`, `.slot-card` | Hora a la izquierda, tarjeta a la derecha. Lo bloqueado va rayado |
+| Barra de navegación | `.appnav` | Flotante en el celular, columna en PC. Cuatro destinos como máximo |
+| Barra de acción | `.actionbar` | Sobre la navegación, una sola acción principal |
+| Aviso | `.toast` | Siempre arriba, lejos de las barras |
+
+## Lo que se dejó afuera
+
+- **Botón "+" central:** compite con la acción principal y el barbero no puede anotar turnos.
+- **Explorar, Mensajes y campanita:** la app no tiene esas funciones.
+- **`backdrop-filter`:** frena listas largas en celulares; el efecto se logra con degradados y bordes.

@@ -1,5 +1,7 @@
 # Dirección visual
 
+> **Identidad anterior.** Desde el 24/12/2026 rige [IDENTIDAD_ESPEJO.md](IDENTIDAD_ESPEJO.md). Los colores, letras y medidas de este documento son históricos; las reglas de uso siguen vigentes.
+
 **Etapa 3. Fecha: 20/12/2026. Estado: elegida la opción A, Señalética.** El responsable la eligió el 20/12/2026 y con eso aprobó también el cambio de la sección 2, los puntos primero.
 
 Consecuencias:

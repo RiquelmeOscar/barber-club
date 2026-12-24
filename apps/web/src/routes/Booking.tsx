@@ -2,6 +2,7 @@ import { ERROR_MESSAGES, normalizePhone, type AppointmentResponse, type PublicAp
 import { useState, type CSSProperties } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { Chips } from '../components/Chips.tsx';
+import { Icon } from '../components/Icon.tsx';
 import { DemoBar } from '../components/DemoBar.tsx';
 import { Empty, Failure, Field, Hero, Loading, Message, PageFailure } from '../components/ui.tsx';
 import { api } from '../lib/backend.ts';
@@ -136,10 +137,10 @@ export default function Booking() {
   const open = shop.status === 'active' && shop.staff.length > 0 && shop.services.length > 0;
   return (
     <div style={{ '--shop': shop.brand_color } as CSSProperties}>
-      <Hero eyebrow={shop.tagline || 'Club de clientes'} title={shop.name} color={shop.brand_color} narrow />
       <DemoBar role="Cliente" place={shop.name} onExit={() => { forgetPerson(slug); void navigate('/'); }} />
+      <Hero eyebrow={shop.tagline || 'Club de clientes'} title={shop.name} color={shop.brand_color} narrow />
       <main className="wrap">
-        <Link className="back" to={`/b/${slug}`}><span aria-hidden="true">‹</span> Mis puntos</Link>
+        <Link className="back" to={`/b/${slug}`}><Icon name="back" />Mis puntos</Link>
         {sent ? <Sent appointment={sent} shop={shop} />
           : open ? <BookingForm shop={shop} onSent={setSent} />
           : <section className="panel"><Empty title="No hay turnos por acá">{shop.status === 'active' ? 'Esta barbería todavía no toma turnos desde la página.' : 'La barbería está en pausa por ahora.'}</Empty></section>}

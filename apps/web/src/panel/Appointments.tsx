@@ -2,6 +2,8 @@ import { formatPhone } from '@barber/shared';
 import { Fragment, useRef, useState, type ReactNode } from 'react';
 import { Link, useLocation } from 'react-router';
 import { Chips } from '../components/Chips.tsx';
+import { DateBox } from '../components/DateBox.tsx';
+import { Avatar, Icon } from '../components/Icon.tsx';
 import { useToast } from '../components/toast.ts';
 import { ConfirmButton, Empty, Failure, Loading } from '../components/ui.tsx';
 import { api } from '../lib/backend.ts';
@@ -17,18 +19,22 @@ const EVERYONE = 'all';
 
 type Act = (attempt: string, done: string, action: (key: string) => Promise<unknown>) => Promise<void>;
 
-function Row({ time, title, detail, tag, children }: { time: string; title: string; detail: string; tag?: string; children?: ReactNode }) {
+function Row({ time, title, detail, tag, off, children }: { time: string; title: string; detail: string; tag?: string; off?: boolean; children?: ReactNode }) {
   const [open, setOpen] = useState(false);
   const content = (
     <>
       <b className="num">{time}</b>
-      <span><b>{title}</b><span className="muted small block">{detail}</span></span>
-      <span>{tag && <span className="tag warn">{tag}</span>}</span>
+      <span className="slot-card">
+        {!off && <Avatar name={title} />}
+        <span className="grow"><b>{title}</b><span className="muted small block">{detail}</span></span>
+        {tag && <span className="tag warn">{tag}</span>}
+      </span>
     </>
   );
+  const look = `slot ${off ? 'off' : ''}`;
   return (
     <li>
-      {children ? <button type="button" className="slot" aria-expanded={open} onClick={() => setOpen(!open)}>{content}</button> : <div className="slot">{content}</div>}
+      {children ? <button type="button" className={look} aria-expanded={open} onClick={() => setOpen(!open)}>{content}</button> : <div className={look}>{content}</div>}
       {open && <div className="actions">{children}</div>}
     </li>
   );
@@ -52,13 +58,16 @@ function useAnswers(onDone: () => void) {
 function Request({ a, shop, busy, act }: { a: AgendaItem; shop: Panel; busy: boolean; act: Act }) {
   const who = a.customer.first_name ?? '';
   return (
-    <li className="wraps">
-      <div className="grow">
-        <b>{dayOf(a.starts_at, shop.timezone)} · {clock(a.starts_at, shop.timezone)}</b>
-        <div>{who}</div>
-        <div className="muted small">{a.service} · {a.staff ?? 'Ex integrante'}</div>
+    <li className="panel">
+      <div className="cardrow">
+        <DateBox iso={a.starts_at} timeZone={shop.timezone} />
+        <div className="grow">
+          <b>{who}</b>
+          <div>{dayOf(a.starts_at, shop.timezone)} · {clock(a.starts_at, shop.timezone)}</div>
+          <div className="muted small">{a.service} · {a.staff ?? 'Ex integrante'}</div>
+        </div>
       </div>
-      <div className="actions">
+      <div className="actions half">
         <ConfirmButton danger label={who} disabled={busy} confirmText="Sí, rechazar" onConfirm={() => void act(`reject:${a.id}`, 'Pedido rechazado', (key) => api.decide(shop.id, a.id, false, key))}>Rechazar</ConfirmButton>
         {/* Somebody who left the team cannot take it: the request can only be rejected. */}
         {a.staff && <button className="btn" type="button" aria-label={`Aceptar: ${who}`} disabled={busy || shop.status !== 'active'} onClick={() => void act(`accept:${a.id}`, `Turno confirmado para ${who}`, (key) => api.decide(shop.id, a.id, true, key))}>Aceptar</button>}
@@ -90,7 +99,7 @@ function Day({ agenda, shop, staff, act, busy }: {
     ...agenda.blocks.filter((b) => mine(b.staff_id)).map((b) => ({
       at: b.starts_at, id: b.id,
       row: (
-        <Row time={time(b.starts_at)} title="Bloqueado" detail={`${b.staff_id ? (agenda.staff.find((s) => s.id === b.staff_id)?.name ?? '') : 'Todo el local'} · ${until(b)}`}>
+        <Row time={time(b.starts_at)} title="Bloqueado" off detail={`${b.staff_id ? (agenda.staff.find((s) => s.id === b.staff_id)?.name ?? '') : 'Todo el local'} · ${until(b)}`}>
           {owner && <ConfirmButton disabled={busy} confirmText="Sí, quitar" onConfirm={() => void act(`unblock:${b.id}`, 'Horario liberado', () => api.unblock(shop.id, b.id))}>Quitar bloqueo</ConfirmButton>}
         </Row>
       ),
@@ -124,13 +133,13 @@ export function AppointmentsTab({ shop, reload: reloadPanel }: { shop: Panel; re
     <>
       <h2 className="sr-only" ref={arrivalFocus}>Turnos</h2>
       {owner && agenda.pending.length > 0 && (
-        <section aria-label="Por aceptar">
-          <h3 className="flush">Por aceptar ({agenda.pending.length})</h3>
-          <ul className="list">{agenda.pending.map((a) => <Request key={a.id} a={a} shop={shop} busy={busy} act={act} />)}</ul>
+        <section className="sec" aria-label="Por aceptar">
+          <h3>Por aceptar ({agenda.pending.length})</h3>
+          <ul className="cards">{agenda.pending.map((a) => <Request key={a.id} a={a} shop={shop} busy={busy} act={act} />)}</ul>
         </section>
       )}
       {owner && agenda.orphans.length > 0 && (
-        <section className="note mt-3" aria-label="Turnos de quien ya no está">
+        <section className="note" aria-label="Turnos de quien ya no está">
           <p><b>Turnos de alguien que ya no está en el equipo.</b> Cancelalos y anotalos con otra persona.</p>
           <ul className="list">
             {agenda.orphans.map((a) => (
@@ -143,12 +152,12 @@ export function AppointmentsTab({ shop, reload: reloadPanel }: { shop: Panel; re
         </section>
       )}
 
-      <section aria-label="Agenda del día">
+      <section className="sec" aria-label="Agenda del día">
         <h3 className="capital">{longDay(day)}{day === agenda.today && ' · Hoy'}</h3>
         <div className="daynav">
-          <button className="btn ghost" type="button" aria-label="Día anterior" onClick={() => setDate(addDays(day, -1))}>‹</button>
+          <button className="round" type="button" aria-label="Día anterior" onClick={() => setDate(addDays(day, -1))}><Icon name="back" /></button>
           <input type="date" aria-label="Ir a otra fecha" value={day} onChange={(e) => e.target.value && setDate(e.target.value)} />
-          <button className="btn ghost" type="button" aria-label="Día siguiente" onClick={() => setDate(addDays(day, 1))}>›</button>
+          <button className="round" type="button" aria-label="Día siguiente" onClick={() => setDate(addDays(day, 1))}><Icon name="next" /></button>
         </div>
         {working.length > 1 && (
           <Chips label="De quién" strip value={staff} onChange={setChosen}
@@ -168,10 +177,10 @@ export function AppointmentsTab({ shop, reload: reloadPanel }: { shop: Panel; re
           </div>
         )}
       </section>
-      {owner && <Link className="btn ghost mt-3" to={sectionUrl(shop.slug, 'block')} state={{ date: day }}>Bloquear horario</Link>}
+      {owner && <Link className="btn ghost" to={sectionUrl(shop.slug, 'block')} state={{ date: day }}>Bloquear horario</Link>}
       {owner && active && (
         <div className="actionbar">
-          <Link className="btn big" to={sectionUrl(shop.slug, 'booking')} state={{ date: day }}>Anotar turno</Link>
+          <Link className="btn big" to={sectionUrl(shop.slug, 'booking')} state={{ date: day }}><Icon name="book" />Anotar turno</Link>
         </div>
       )}
     </>

@@ -13,7 +13,7 @@ insert into public.platform_admins values ('00000000-0000-4000-8000-0000000000d1
 
 insert into public.shops
   (id, slug, name, tagline, brand_color, pts_per_visit, pts_per_referral, pts_welcome, setup_completed_at, created_at) values
-  ('00000000-0000-4000-8000-00000000000a', 'barberia-a', 'Barbería A', 'Cortes con historia', '#c8312b', 10, 5, 0, now(), now() - interval '60 days'),
+  ('00000000-0000-4000-8000-00000000000a', 'barberia-a', 'Barbería A', 'Cortes con historia', '#f0802f', 10, 5, 0, now(), now() - interval '60 days'),
   ('00000000-0000-4000-8000-00000000000b', 'barberia-b', 'Barbería B', 'Navaja y toalla', '#17744a', 20, 0, 10, now(), now() - interval '30 days');
 
 insert into public.shop_members (shop_id, user_id, role, display_name) values

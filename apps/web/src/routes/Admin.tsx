@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router';
+import { Icon } from '../components/Icon.tsx';
 import { useToast } from '../components/toast.ts';
 import { TopBar } from '../components/TopBar.tsx';
 import { Empty, Failure, Field, InviteLink, Loading, PageFailure, ReasonForm } from '../components/ui.tsx';
@@ -122,7 +123,7 @@ export default function Admin() {
         {!data && <Loading />}
         {data && creating && (
           <>
-            <Link className="back" to="/admin"><span aria-hidden="true">‹</span> Barberías</Link>
+            <Link className="back" to="/admin"><Icon name="back" />Barberías</Link>
             <NewShop onCreated={(created) => { onInvite(created); void navigate('/admin', { replace: true }); }} />
           </>
         )}

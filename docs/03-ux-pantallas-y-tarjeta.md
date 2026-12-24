@@ -7,42 +7,43 @@
 - Cada pantalla tiene estados explícitos: cargando, vacío, error, sin permiso.
 - Objetivo de tiempo: anotar a un cliente nuevo en **menos de 30 segundos**, sumar un corte en **menos de 10**.
 
-## Identidad visual (tomada del prototipo)
+## Identidad visual: Espejo
 
-Señalética de barbería: azul marino, blanco y rojo, con una franja diagonal tipo poste de barbero como único adorno.
+La barbería de noche: un espejo iluminado, fondo casi negro y un solo acento naranja. Aprobada el 24/12/2026; el detalle está en `design-system/IDENTIDAD_ESPEJO.md` y los valores en `apps/web/src/styles/tokens.css`.
 
 | Token | Claro | Oscuro |
 |---|---|---|
-| `--bg` | `#eef1f6` | `#0a1424` |
-| `--surface` | `#ffffff` | `#12223a` |
-| `--ink` | `#0f1f38` | `#eaf0f9` |
-| `--muted` | `#56678a` | `#97aac7` |
-| `--line` | `#d5dde9` | `#25395b` |
-| `--accent` (botones) | `#c8312b` con texto blanco | `#ff6b61` con texto `#2a0a08` |
-| `--shop` (color de marca) | configurable, default `#c8312b` | igual |
-| `--blue` | `#1f4f9c` | `#7aa6f5` |
-| `--ok` | `#17744a` | `#4cc58a` |
+| `--bg` | `#f3f1ee` | `#0b0b0d` |
+| `--surface` | `#ffffff` | `#17171a` |
+| `--ink` | `#1b1816` | `#f5f2ef` |
+| `--muted` | `#665e57` | `#aaa39d` |
+| `--accent` (textos e íconos) | `#a94806` | `#f58a3c` |
+| `--accent-fill` (botones, texto blanco) | `#c2560c` | igual |
+| `--danger` (errores y restas) | `#b3261e` | `#ff8278` |
+| `--ok` | `#17704a` | `#5fce98` |
+| `--shop` (color de marca) | configurable | igual |
 
-- Tipografías: **Barlow Condensed** (700, títulos y números grandes) y **Barlow** (400 a 600, texto).
-- Tema claro y oscuro con `prefers-color-scheme`. El color de marca de la barbería se usa solo en elementos decorativos (franja, barra de progreso), no en botones, para garantizar contraste.
+- Tipografía: **Figtree** (400, 500 y 600). Barlow y Barlow Condensed quedan solo en la tarjeta impresa.
+- Tema claro y oscuro con `prefers-color-scheme`. El color de marca de la barbería se usa solo en elementos decorativos (luz del espejo, barra de progreso), no en botones, para garantizar contraste.
 - Tamaño mínimo de toque 44 px. Inputs de 16 px para que iOS no haga zoom.
-- Referencia completa de estilos: `reference/referencia-prototipo.html`.
+- Plantilla aprobada: `reference/plantilla-rediseno.html`. El prototipo original (`reference/referencia-prototipo.html`) queda como registro.
 
 ## Pantallas
 
 ### Cliente: `/b/<slug>`
 Los puntos van primero: quien vuelve ve su saldo sin tocar nada y sin pasar por el formulario.
 
-1. Encabezado azul con la frase (en texto normal) y el nombre, franja diagonal.
+1. Encabezado con la escena del espejo, la frase y el nombre. Con el saldo a la vista, el nombre pasa a una línea.
 2. **Primera visita, o después de cambiar el teléfono:** formulario "Mis puntos" con el teléfono (`type=tel`, `autocomplete=tel`) y el botón **Ver mis puntos**.
 3. **Con el teléfono encontrado o recordado en el celular**, el formulario no aparece. En su lugar, primero:
-   - "Hola, {nombre}", los puntos grandes, la barra hacia el próximo premio y "Te faltan N puntos para {premio}";
-   - la lista de premios con la etiqueta **Disponible** o **Faltan N**, y "Para canjear, mostrá esta pantalla en la caja";
-   - el enlace **¿No sos {nombre}? Cambiar teléfono**, que borra el teléfono guardado en ese celular y vuelve a mostrar el formulario.
+   - en el encabezado, "Hola, {nombre}", los puntos grandes, la barra hacia el próximo premio, "Te faltan N puntos para {premio}" y **Pedir turno** si la barbería toma turnos;
+   - los turnos pedidos desde ese celular;
+   - los premios, cada uno con su costo en un sello y la etiqueta **Disponible** o **Faltan N**, y "Para canjear, mostrá esta pantalla en la caja";
+   - al pie, el enlace **¿No sos {nombre}? Cambiar teléfono**, que borra el teléfono guardado en ese celular y vuelve a mostrar el formulario.
 4. Últimos movimientos, con signo y fecha.
 5. Bloques informativos: "Cómo sumás puntos" (solo reglas activas) y "Precios".
 
-A 360 × 640, los puntos terminan a unos 306 px: entran en la primera pantalla junto con los premios.
+A 360 × 640, los puntos y la acción **Pedir turno** entran en la primera pantalla.
 
 | Estado | Texto |
 |---|---|
@@ -54,7 +55,7 @@ A 360 × 640, los puntos terminan a unos 306 px: entran en la primera pantalla j
 
 ### Pedir turno: `/b/<slug>/turno`
 
-Servicio, con quién, día, hora y teléfono en una sola pantalla. Los puntos siguen primero en `/b/<slug>`; debajo aparecen los turnos pedidos desde ese celular y **Pedir turno**. Detalle en `10`.
+Servicio, con quién, día, hora y teléfono en una sola pantalla. Los puntos siguen primero en `/b/<slug>`, con **Pedir turno** debajo del saldo; después aparecen los turnos pedidos desde ese celular. Detalle en `10`.
 
 ### Inicio e ingreso: `/` y `/login`
 Al entrar, cada persona llega a su lugar: con una sola barbería, a su panel; con varias, a la última que abrió en ese celular; el administrador, a `/admin`. Solo elige en `/` quien tiene varias y todavía no abrió ninguna. En modo local y en la demo, `/` trae el campo del email, y `/` y `/login` muestran debajo la guía **Cómo probar la demo** (datos de cada perfil para escribir, qué probar y un QR del cliente), y cada perfil tiene una franja «Demo» con el único **Cerrar sesión**. Nada de eso existe en producción.
@@ -87,7 +88,7 @@ Una dirección que no corresponde al rol lleva a su primera sección; si es una 
 - **Ficha:** nombre, teléfono, visitas, puntos grandes, lista de premios con **Canjear** (primer toque cambia a **Confirmar** por 4 segundos) y "Opciones del dueño" plegable (solo dueño). En el celular, **Corte realizado · +N pts** queda fijo sobre la barra de navegación. Después de sumar, ese lugar muestra el saldo nuevo y **Atender a otro**; si hay que esperar, muestra el motivo y, al dueño, **Sumar igual**.
 - **Turnos:** pedidos por aceptar (solo dueño, con la cantidad en la pestaña) y la agenda del día, por persona o de todos. El barbero solo mira. Detalle en `10`.
 - **Actividad:** últimos 40 movimientos con persona, motivo, hora y signo. El dueño puede **Anular**.
-- **Mi local:** lista con el valor actual de cada parte: servicios y precios, premios, puntos (con la espera entre cortes), datos del local (nombre, frase, color), equipo, tarjeta QR y pausar el club. Cada una abre una pantalla corta.
+- **Mi local:** mosaico con el valor actual de cada parte: servicios y precios, premios, puntos (con la espera entre cortes), datos del local (nombre, frase, color), equipo, tarjeta QR y pausar el club. Cada una abre una pantalla corta.
 - **Pantallas de Mi local:** cada una guarda solo lo suyo. En el celular, **Guardar** queda fijo sobre la barra de navegación, con el error o el aviso "Tenés cambios sin guardar". Al guardar vuelve a Mi local, donde se ve el valor nuevo. Premios aclara que la lista puede quedar vacía.
 
 Reglas de interfaz del panel:

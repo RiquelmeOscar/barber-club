@@ -44,16 +44,19 @@ const PAIRS: [string, string, number][] = [
   ['ink', 'bg', TEXT], ['ink', 'surface', TEXT], ['ink', 'field', TEXT],
   ['muted', 'bg', TEXT], ['muted', 'surface', TEXT], ['muted', 'field', TEXT],
   ['placeholder', 'field', TEXT],
-  ['accent', 'surface', TEXT], ['accent-ink', 'accent', TEXT],
-  ['blue', 'surface', TEXT], ['blue', 'bg', TEXT],
-  ['ok', 'surface', TEXT], ['ok-ink', 'ok', TEXT],
-  ['warn', 'warn-bg', TEXT],
-  ['on-navy', 'navy', TEXT], ['on-navy-muted', 'navy', TEXT], ['on-navy-soft', 'navy', TEXT],
-  ['toast-ink', 'toast-ok', TEXT], ['toast-ink', 'toast-error', TEXT],
+  ['accent', 'bg', TEXT], ['accent', 'surface', TEXT], ['accent', 'accent-wash', TEXT],
+  // Both ends of the button gradient.
+  ['accent-ink', 'accent-fill', TEXT], ['accent-ink', 'accent-fill-end', TEXT],
+  // Red is only for errors, losses and what cannot be undone: never the accent.
+  ['danger', 'bg', TEXT], ['danger', 'surface', TEXT], ['danger-ink', 'danger-fill', TEXT],
+  ['ok', 'surface', TEXT], ['ok', 'ok-wash', TEXT], ['ok-ink', 'ok', TEXT],
+  ['warn', 'warn-bg', TEXT], ['ink', 'warn-bg', TEXT],
+  ['on-night', 'night', TEXT], ['on-night-muted', 'night', TEXT], ['on-night-accent', 'night', TEXT],
+  ['toast-ink', 'toast', TEXT], ['toast-ink', 'toast-error', TEXT], ['toast-ok', 'toast', CONTROL],
   ['ink', 'hover', TEXT], ['ink', 'ok-wash', TEXT], ['muted', 'ok-wash', TEXT],
   ['field-line', 'field', CONTROL], ['field-line', 'surface', CONTROL],
   ['focus', 'bg', CONTROL], ['focus', 'surface', CONTROL], ['focus', 'field', CONTROL],
-  ['on-navy-focus', 'navy', CONTROL],
+  ['on-night-focus', 'night', CONTROL],
 ];
 
 describe('design tokens', () => {

@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import { IconBox, type IconName } from '../components/Icon.tsx';
 import { arrivalFocus } from '../lib/focus.ts';
 import { money, plural } from '../lib/format.ts';
 import type { Panel } from '../lib/types.ts';
@@ -13,26 +14,27 @@ const wait = (minutes: number) =>
 
 /** What is set up once in a while, with its current value. The most changed first. */
 export function Local({ shop }: { shop: Panel }) {
-  const row = (section: Section, hint: string) => ({ section, to: sectionUrl(shop.slug, section), title: SECTIONS[section].label, hint });
+  const row = (section: Section, icon: IconName, hint: string) => ({ section, icon, to: sectionUrl(shop.slug, section), title: SECTIONS[section].label, hint });
   const rows = [
-    row('prices', summary(shop.services.map((s) => `${s.name} ${money(s.price)}`), 'Sin precios cargados')),
-    row('hours', 'Cuándo toma turnos cada uno'),
-    row('rewards', summary(shop.rewards.map((r) => `${r.name} (${r.cost} pts)`), 'Sin premios')),
-    row('points', `${plural(shop.pts_per_visit, 'punto', 'puntos')} por corte · ${wait(shop.visit_cooldown_minutes)}`),
-    row('identity', [shop.name, shop.tagline].filter(Boolean).join(' · ')),
-    row('team', 'Dueños, barberos e invitaciones'),
-    { section: 'local' as const, to: `/tarjeta/${shop.slug}`, title: 'Tarjeta QR', hint: 'Para imprimir y dejar en el local' },
-    row('pause', shop.status === 'paused' ? 'En pausa' : 'El club está activo'),
+    row('prices', 'price', summary(shop.services.map((s) => `${s.name} ${money(s.price)}`), 'Sin precios cargados')),
+    row('hours', 'clock', 'Cuándo toma turnos cada uno'),
+    row('rewards', 'gift', summary(shop.rewards.map((r) => `${r.name} (${r.cost} pts)`), 'Sin premios')),
+    row('points', 'star', `${plural(shop.pts_per_visit, 'punto', 'puntos')} por corte · ${wait(shop.visit_cooldown_minutes)}`),
+    row('identity', 'edit', [shop.name, shop.tagline].filter(Boolean).join(' · ')),
+    row('team', 'team', 'Dueños, barberos e invitaciones'),
+    { section: 'local' as const, icon: 'qr' as const, to: `/tarjeta/${shop.slug}`, title: 'Tarjeta QR', hint: 'Para imprimir y dejar en el local' },
+    row('pause', 'pause', shop.status === 'paused' ? 'En pausa' : 'El club está activo'),
   ].filter((r) => SECTIONS[r.section].roles.includes(shop.role));
   return (
     <>
       <h2 ref={arrivalFocus}>Mi local</h2>
-      <ul className="menu">
+      <ul className="tiles">
         {rows.map((r) => (
           <li key={r.to}>
             <Link to={r.to}>
-              <span><b>{r.title}</b><span className="muted small block">{r.hint}</span></span>
-              <span aria-hidden="true">›</span>
+              <IconBox name={r.icon} />
+              <b>{r.title}</b>
+              <span className="muted small">{r.hint}</span>
             </Link>
           </li>
         ))}

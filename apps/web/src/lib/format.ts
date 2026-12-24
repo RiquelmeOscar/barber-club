@@ -32,6 +32,12 @@ export const chipDay = (day: string) =>
 export const dayOf = (iso: string, timeZone: string) =>
   new Date(iso).toLocaleDateString('es-AR', { weekday: 'short', day: 'numeric', month: 'short', timeZone }).replace(/[.,]/g, '');
 
+/** The page of a calendar for an instant in the shop: "22" and "dic" */
+export const datePage = (iso: string, timeZone: string) => {
+  const part = (options: Intl.DateTimeFormatOptions) => new Date(iso).toLocaleDateString('es-AR', { ...options, timeZone }).replace('.', '');
+  return { day: part({ day: 'numeric' }), month: part({ month: 'short' }) };
+};
+
 export const EVENT_LABEL: Record<EventType, string> = {
   visit: 'Corte',
   referral: 'Trajo a un amigo',

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { api } from '../lib/backend.ts';
 import { DemoBar } from './DemoBar.tsx';
+import { Chevron, Icon } from './Icon.tsx';
 
 /** One line header for the team screens. Touching the title opens a menu with what is not daily work. */
 export function TopBar({ title, tag, page, children }: { title: string; tag?: string; page?: string; children: ReactNode }) {
@@ -12,17 +13,17 @@ export function TopBar({ title, tag, page, children }: { title: string; tag?: st
   }, [page, title]);
   return (
     <header className="topbar">
+      {tag && <DemoBar role={tag} place={title} onExit={() => void api.signOut()} />}
       <div className="topbar-in">
         <h1>
           <button type="button" aria-haspopup="dialog" onClick={() => { setOpen(true); dialog.current?.showModal(); }}>
+            <span className="round"><Icon name="user" /></span>
             <span className="name">{title}</span>
-            <svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5" /></svg>
+            <Chevron />
           </button>
         </h1>
-        {tag && <span className="role">{tag}</span>}
+        {tag && <span className="tag shrink">{tag}</span>}
       </div>
-      <div className="pole" />
-      {tag && <DemoBar role={tag} place={title} onExit={() => void api.signOut()} />}
       {/* The browser's own dialog traps the focus, closes with Escape and returns the focus. */}
       <dialog ref={dialog} className="sheet" aria-label={`Menú de ${title}`} onClose={() => setOpen(false)} onClick={(e) => e.target === e.currentTarget && close()}>
         <div className="sheet-in">

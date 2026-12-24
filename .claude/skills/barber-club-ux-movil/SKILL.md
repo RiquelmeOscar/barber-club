@@ -32,7 +32,7 @@ Si una pantalla no responde las tres, corregí eso antes que los colores o los a
 ## Reglas
 
 ### Estructura
-- Una acción principal por pantalla, con `.btn` o `.btn.big`. Las demás van con `.btn.ghost` o en un segundo nivel. Dos botones rojos compiten.
+- Una acción principal por pantalla, con `.btn` o `.btn.big`. Las demás van con `.btn.ghost` o en un segundo nivel. Dos botones naranjas compiten.
 - La navegación principal tiene 4 destinos como máximo. Lo que se usa una vez por mes no ocupa el mismo lugar que lo de cada corte.
 - Mostrá el rol y la barbería solo cuando ayudan. Quien tiene una sola barbería no debería enterarse de que existen otras.
 - No muestres secciones deshabilitadas por el rol: no las muestres. Explicá solo lo que la persona esperaba encontrar.
@@ -60,7 +60,7 @@ Si una pantalla no responde las tres, corregí eso antes que los colores o los a
 ### Aspecto
 - Usá las variables de `apps/web/src/styles/tokens.css`. No escribas colores sueltos: se rompe el tema oscuro.
 - `--shop` (color de la barbería) es solo decorativo. Como lo elige el dueño, no garantiza contraste en botones ni textos.
-- Conservá la identidad: azul, blanco y rojo, la franja de barbero, Barlow Condensed en títulos y Barlow en textos.
+- Conservá la identidad Espejo (`design-system/IDENTIDAD_ESPEJO.md`): fondo casi negro o crema según el tema, tarjetas con luz en el borde, acento naranja y Figtree. El rojo (`--danger`) es solo para errores, restas y lo que no se deshace.
 - Contraste AA en claro y oscuro. Nunca comuniques algo solo con color.
 
 ### PC

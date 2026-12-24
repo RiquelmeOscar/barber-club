@@ -40,7 +40,7 @@ Marcas: **[H]** comprobado en el código o medido (`AUDIT.md`, `DESIGN_TOKENS.md
 ## 4. Foco y teclado
 
 - **Todo se usa con teclado.** Orden lógico, sin trampas, y Escape cierra las hojas.
-- **Foco siempre visible**, con `:focus-visible` y el token `--focus`. Dentro del encabezado azul se usa `--on-navy-focus`.
+- **Foco siempre visible**, con `:focus-visible` y el token `--focus`. Dentro del encabezado nocturno se usa `--on-night-focus`. Los títulos que reciben el foco al llegar a una pantalla no muestran el anillo: nadie puede accionarlos.
 - **Las barras fijas no tapan el elemento enfocado** (WCAG 2.2, criterio 2.4.11).
   - **Hoy:** solo las pantallas con `.actionbar` tienen `scroll-padding-bottom`.
   - **Pendiente:** las pantallas que solo tienen la navegación inferior de 60 px no reservan ese espacio. Medido en la Etapa 7: nada queda tapado del todo, pero en Actividad 2 de 12 elementos quedan tapados en parte (`FINAL_AUDIT.md`, H3).

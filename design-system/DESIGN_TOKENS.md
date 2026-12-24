@@ -1,5 +1,7 @@
 # Tokens de diseño
 
+> **Identidad anterior.** Desde el 24/12/2026 rige [IDENTIDAD_ESPEJO.md](IDENTIDAD_ESPEJO.md). Los colores, letras y medidas de este documento son históricos; las reglas de uso siguen vigentes.
+
 **Etapas 3 y 4. Fechas: 20 y 21/12/2026.** Dirección elegida: **A, Señalética** ([DESIGN_DIRECTION.md](DESIGN_DIRECTION.md)).
 
 **Estado:** todos los tokens quedan definidos. Los colores se cerraron en la Etapa 3 y el resto en la Etapa 4, junto con [COMPONENT_LIBRARY.md](COMPONENT_LIBRARY.md).
