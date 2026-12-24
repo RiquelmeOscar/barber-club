@@ -67,6 +67,6 @@ test('panel and customer page pass the mobile checks with long names', async ({ 
 
   await page.getByRole('link', { name: 'Pedir turno' }).click();
   await page.getByRole('button', { name: /^Corte\s*30 min/ }).click();
-  await expect(page.getByRole('group', { name: 'Horario' })).toBeVisible();
+  await expect(page.getByRole('group', { name: 'Tarde' })).toBeVisible();
   await check(page, 'Pedir turno');
 });

@@ -110,6 +110,8 @@ Si vuelve antes de terminar, empieza en el paso 1 con lo que ya había guardado.
 5. **El dueño anota** a un cliente: Turnos → **Anotar turno**. Queda confirmado. Fuera del horario pide confirmación; encima de otro turno o de un bloqueo, nunca.
 6. **Bloquear horario:** por persona o todo el local, hasta 60 días. Los turnos que ya estaban se mantienen.
 
+**Ver la agenda:** Turnos muestra todos los días desde hoy en una lista. Tocar un día de la semana de arriba lleva a él; el nombre del mes abre el mes completo, también para ver días pasados. **De quién** filtra por persona, y el barbero empieza viendo lo suyo.
+
 Un turno no suma puntos: cuando el cliente viene, tocá el turno → **Ir a la ficha** → **Corte realizado**. Las reglas son RN-16 a RN-28 de `docs/01`.
 
 ## Si falla la conexión

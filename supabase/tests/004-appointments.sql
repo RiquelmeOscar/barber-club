@@ -176,6 +176,18 @@ select save_hours(tests.a(), tests.user_id('owner-a'), '[{"weekday":1,"opens":"2
 select lives_ok($$select create_appointment(tests.a(), tests.customer('103'), tests.svc('Otro'), tests.user_id('owner-a'), tests.monday() + time '22:30', tests.key(501))$$, 'late appointment');
 select ok(get_agenda(tests.a(), tests.monday())::text like '%Joaquín%' and get_agenda(tests.a(), tests.monday() + 1)::text not like '%Joaquín%', 'TUR-12: it belongs to the day of the shop');
 
+-- TUR-18: several days at once
+select is(get_agenda(tests.a(), tests.monday() - 1, 2) -> 'appointments', get_agenda(tests.a(), tests.monday()) -> 'appointments', 'TUR-18: the range includes its last day, until midnight');
+select ok(get_agenda(tests.a(), tests.monday() - 2, 2)::jsonb -> 'appointments' = '[]', 'TUR-18: and nothing after it');
+select is(get_agenda(tests.a(), null, 367) -> 'appointments', get_agenda(tests.a(), tests.monday()) -> 'appointments', 'TUR-18: from today, a whole year');
+select is(get_agenda(tests.a(), tests.monday(), 1), get_agenda(tests.a(), tests.monday()), 'TUR-18: one day unless told otherwise');
+select throws_ok(format('select get_agenda(tests.a(), null, %s)', n), 'P0001', 'INVALID_INPUT', 'TUR-18: no range of ' || n) from unnest(array['0', '801', 'null']) n;
+select tests.authenticate_as('owner-b');
+select throws_ok($$select get_agenda(tests.a(), null, 30)$$, 'P0001', 'NOT_MEMBER', 'TUR-18: only for the team');
+select tests.clear_authentication();
+select throws_ok($$select get_agenda(tests.a(), null, 30)$$, '42501', null, 'TUR-18: closed for anon');
+select tests.authenticate_as('owner-a');
+
 -- Leaving
 select lives_ok($$select anonymize_customer(tests.a(), tests.customer('103'))$$, 'customer leaves');
 reset role;
