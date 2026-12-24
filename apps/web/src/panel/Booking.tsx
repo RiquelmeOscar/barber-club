@@ -1,13 +1,14 @@
 import { ERROR_MESSAGES, formatPhone } from '@barber/shared';
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
-import { Chips } from '../components/Chips.tsx';
+import { Calendar } from '../components/Calendar.tsx';
+import { Times } from '../components/Times.tsx';
 import { Avatar, Chevron } from '../components/Icon.tsx';
 import { useToast } from '../components/toast.ts';
 import { Empty, Failure, Field, Loading } from '../components/ui.tsx';
 import { api } from '../lib/backend.ts';
 import { arrivalFocus } from '../lib/focus.ts';
-import { addDays, longDay, plural } from '../lib/format.ts';
+import { addDays, freeMarks, longDay, plural } from '../lib/format.ts';
 import { useAction, useData } from '../lib/hooks.ts';
 import type { Agenda, Customer, Panel } from '../lib/types.ts';
 import { readSearch } from './search.ts';
@@ -53,7 +54,7 @@ function BookingForm({ shop, agenda, startDate }: { shop: Panel; agenda: Agenda;
   const [time, setTime] = useState('');
   const [problem, setProblem] = useState('');
   const [outside, setOutside] = useState(false);
-  const free = useData(`free:${service}:${staff}:${date}`, () => api.availability(shop.slug, service, staff, date, 1));
+  const free = useData(`free:${service}:${staff}`, () => api.availability(shop.slug, service, staff));
   const times = free.data?.days.find((d) => d.date === date)?.times ?? [];
   // Whatever changes, "Anotar igual" was for something else.
   const edit = (change: () => void) => {
@@ -93,16 +94,17 @@ function BookingForm({ shop, agenda, startDate }: { shop: Panel; agenda: Agenda;
         <Field label="Con quién">
           {(p) => <select {...p} value={staff} onChange={(e) => edit(() => setStaff(e.target.value))}>{agenda.staff.map((s) => <option key={s.id} value={s.id}>{s.name}{!s.has_hours && ' (sin horarios)'}</option>)}</select>}
         </Field>
-        <Field label="Día" hint={date && <span className="capital block">{longDay(date)}</span>}>
-          {(p) => <input {...p} type="date" min={agenda.today} value={date} onChange={(e) => edit(() => setDate(e.target.value))} />}
-        </Field>
-        <Field label="Hora" hint="Tocá una libre o escribí otra, de a 5 minutos.">
-          {(p) => <input {...p} type="time" step={300} value={time} onChange={(e) => edit(() => setTime(e.target.value))} />}
-        </Field>
       </div>
+      <div>
+        <Calendar first={agenda.today} last={addDays(agenda.today, 365)} today={agenda.today} value={date} marks={freeMarks(free.data?.days ?? [])} onPick={(d) => edit(() => setDate(d))} />
+      </div>
+      <h3 className="capital flush">{longDay(date)}</h3>
       {!free.data && (free.error ? <Failure error={free.error} retry={free.reload} /> : <Loading />)}
-      {times.length > 0 && <Chips label="Horarios libres" value={time} onChange={(t) => edit(() => setTime(t))} options={times.map((t) => ({ value: t, text: t }))} />}
+      <Times times={times} value={time} onChange={(t) => edit(() => setTime(t))} />
       {free.data && times.length === 0 && <p className="muted">No quedan horarios libres para ofrecer ese día.</p>}
+      <Field label="Hora" hint="Tocá una libre o escribí otra, de a 5 minutos.">
+        {(p) => <input {...p} type="time" step={300} value={time} onChange={(e) => edit(() => setTime(e.target.value))} />}
+      </Field>
       <div className="actionbar">
         {problem && <p className="error" role="alert">{problem}</p>}
         <button className="btn big" disabled={busy}>{outside ? 'Anotar igual' : 'Anotar turno'}</button>

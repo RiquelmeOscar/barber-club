@@ -2,9 +2,10 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { api } from '../lib/backend.ts';
 import { DemoBar } from './DemoBar.tsx';
 import { Chevron, Icon } from './Icon.tsx';
+import { Scene, type Photo } from './Scene.tsx';
 
 /** One line header for the team screens. Touching the title opens a menu with what is not daily work. */
-export function TopBar({ title, tag, page, children }: { title: string; tag?: string; page?: string; children: ReactNode }) {
+export function TopBar({ photo, title, tag, page, children }: { photo: Photo; title: string; tag?: string; page?: string; children: ReactNode }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
   const close = () => dialog.current?.close();
@@ -13,7 +14,7 @@ export function TopBar({ title, tag, page, children }: { title: string; tag?: st
   }, [page, title]);
   return (
     <header className="topbar">
-      <div className="backdrop" aria-hidden="true" />
+      <Scene photo={photo} />
       {tag && <DemoBar role={tag} place={title} onExit={() => void api.signOut()} />}
       <div className="topbar-in">
         <h1>

@@ -1,18 +1,22 @@
 import { ERROR_MESSAGES, normalizePhone, type AppointmentResponse, type PublicAppointment } from '@barber/shared';
 import { useState, type CSSProperties } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
+import { Calendar } from '../components/Calendar.tsx';
 import { Chips } from '../components/Chips.tsx';
 import { Icon } from '../components/Icon.tsx';
 import { DemoBar } from '../components/DemoBar.tsx';
 import { Empty, Failure, Field, Hero, Loading, Message, PageFailure } from '../components/ui.tsx';
+import { Times } from '../components/Times.tsx';
 import { api } from '../lib/backend.ts';
 import { forgetPerson, forgetRequest, rememberedPhone, rememberPhone, rememberRequest } from '../lib/device.ts';
 import { arrivalFocus } from '../lib/focus.ts';
-import { chipDay, clock, dayOf, longDay, money } from '../lib/format.ts';
+import { addDays, chipDay, clock, dayIn, dayOf, freeMarks, longDay, money } from '../lib/format.ts';
 import { useAction, useData } from '../lib/hooks.ts';
 import type { PublicShop } from '../lib/types.ts';
 
 const ANYONE = '';
+/** How far ahead a customer can ask (RN-23). */
+const DAYS_AHEAD = 30;
 
 const REJECTED: Record<Exclude<AppointmentResponse['status'], 'ok' | 'verify'>, string> = {
   invalid_phone: ERROR_MESSAGES.INVALID_PHONE,
@@ -53,6 +57,7 @@ function BookingForm({ shop, onSent }: { shop: PublicShop; onSent: (a: PublicApp
   // The chosen day, or the first one with room.
   const day = days.find((d) => d.date === wanted) ?? days[0];
   const chosen = day?.times.find((t) => t === time);
+  const today = dayIn(new Date().toISOString(), shop.timezone);
 
   const submit = async (token?: string) => {
     if (!service) return setProblem('Elegí el servicio.');
@@ -103,12 +108,13 @@ function BookingForm({ shop, onSent }: { shop: PublicShop; onSent: (a: PublicApp
       {service && day && (
         <>
           <div>
-            <span className="label">Día</span>
-            <Chips label="Día" strip value={day.date} onChange={setWanted} options={days.map((d) => ({ value: d.date, text: chipDay(d.date) }))} />
+            <Calendar first={today} last={addDays(today, DAYS_AHEAD)} today={today} value={day.date} marks={freeMarks(days)} onlyMarked onPick={setWanted}>
+              <span className="muted small">Con punto: hay lugar</span>
+            </Calendar>
           </div>
-          <div>
-            <span className="label capital">{longDay(day.date)}</span>
-            <Chips label="Horario" value={chosen} onChange={(t) => { setTime(t); setProblem(''); }} options={day.times.map((t) => ({ value: t, text: t }))} />
+          <div className="stack">
+            <h3 className="capital flush">{longDay(day.date)}</h3>
+            <Times times={day.times} value={chosen} onChange={(t) => { setTime(t); setProblem(''); }} />
           </div>
           <Field label="Tu teléfono" hint="El que tenés anotado en el club.">
             {(p) => <input {...p} type="tel" autoComplete="tel" placeholder="Ej. 11 5555 1234" maxLength={40} value={phone} onChange={(e) => setPhone(e.target.value)} />}
@@ -122,7 +128,7 @@ function BookingForm({ shop, onSent }: { shop: PublicShop; onSent: (a: PublicApp
           <div><button className="btn ghost" type="button" disabled={busy} onClick={() => void submit('local-human')}>Soy una persona</button></div>
         </div>
       )}
-      <button className="btn big" disabled={busy || (!!service && !day)}>Pedir turno</button>
+      <button className="btn big" disabled={busy || (!!service && !day)}>{day && chosen ? `Pedir ${chipDay(day.date)} · ${chosen}` : 'Pedir turno'}</button>
     </form>
   );
 }

@@ -166,7 +166,8 @@ export const api = {
   anonymize: (shop: string, customer: string) => rpc('anonymize_customer', { _shop: shop, _customer: customer }),
 
   // appointments. Times without zone: they are the ones of the shop.
-  agenda: (shop: string, date?: string) => rpc<Agenda>('get_agenda', { _shop: shop, _date: date }),
+  /** From a day (today if none is given), as many days as asked. */
+  agenda: (shop: string, date?: string, days = 1) => rpc<Agenda>('get_agenda', { _shop: shop, _date: date, _days: days }),
   book: (
     shop: string,
     a: { customer: string; service: string; staff: string; date: string; time: string; outsideHours: boolean },

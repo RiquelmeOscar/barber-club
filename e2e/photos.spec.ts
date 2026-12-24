@@ -34,10 +34,25 @@ test('on a wide screen the photo is the background of the page, in both themes',
   }
 });
 
-test('the panel has a photo only on wide screens', async ({ page }, info) => {
+test('each section of the panel has its own photo behind the page, on the phone too', async ({ page }, info) => {
   await signIn(page, 'Dueño');
   await expect(page.getByRole('searchbox')).toBeVisible();
-  const backdrop = page.locator('.backdrop');
-  if (info.project.name === 'desktop') expect(await backdrop.evaluate((el) => getComputedStyle(el).backgroundImage)).toContain('wall-wide');
-  else await expect(backdrop).toBeHidden();
+  const file = (photo: string) => new RegExp(info.project.name === 'desktop' ? `/${photo}-soft-` : `/${photo}-(?!wide|soft)`);
+  await expect.poll(() => shot(page)).toMatch(file('mirror'));
+  for (const [section, photo] of [['Turnos', 'chair'], ['Actividad', 'tools'], ['Mi local', 'wall']] as const) {
+    await page.getByRole('navigation', { name: 'Secciones del panel' }).getByRole('link', { name: section }).click();
+    await expect.poll(() => shot(page)).toMatch(file(photo));
+  }
+  expect(await page.locator('.scene').boundingBox()).toEqual({ x: 0, y: 0, ...page.viewportSize()! });
+});
+
+test('in the panel, loose text is written for the photo and cards keep the theme', async ({ page }) => {
+  await signIn(page, 'Dueño');
+  await expect(page.locator('.menu a').first()).toBeVisible();
+  const color = (selector: string) => page.locator(selector).first().evaluate((el) => getComputedStyle(el).color);
+  for (const [colorScheme, card] of [['light', 'rgb(27, 24, 22)'], ['dark', 'rgb(245, 242, 239)']] as const) {
+    await page.emulateMedia({ colorScheme });
+    await expect.poll(() => color('.menu a')).toBe(card);
+    expect(await color('form label')).toBe('rgb(248, 244, 240)');
+  }
 });

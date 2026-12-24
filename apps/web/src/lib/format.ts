@@ -22,15 +22,46 @@ export const addDays = (day: string, n: number) => {
   date.setUTCDate(date.getUTCDate() + n);
   return date.toISOString().slice(0, 10);
 };
+/** The day of an instant in the shop: "2026-12-22". The Swedish way of writing dates is that one. */
+const dayFormats = new Map<string, Intl.DateTimeFormat>();
+export const dayIn = (iso: string, timeZone: string) => {
+  let format = dayFormats.get(timeZone);
+  if (!format) dayFormats.set(timeZone, (format = new Intl.DateTimeFormat('sv-SE', { timeZone })));
+  return format.format(new Date(iso));
+};
+export const daysBetween = (from: string, to: string) => Math.round((utcDay(to).getTime() - utcDay(from).getTime()) / 86_400_000);
+/** The Monday of its week. */
+export const weekStart = (day: string) => addDays(day, -((utcDay(day).getUTCDay() + 6) % 7));
+/** The Mondays of the weeks of a month written "2026-12". */
+export const monthWeeks = (month: string) => {
+  const weeks: string[] = [];
+  for (let monday = weekStart(`${month}-01`); monday.slice(0, 7) <= month; monday = addDays(monday, 7)) weeks.push(monday);
+  return weeks;
+};
+export const addMonths = (month: string, n: number) => {
+  const date = utcDay(`${month}-01`);
+  date.setUTCMonth(date.getUTCMonth() + n);
+  return date.toISOString().slice(0, 7);
+};
+/** "diciembre", and the year if asked: "diciembre de 2026" */
+export const monthName = (month: string, year?: boolean) =>
+  utcDay(`${month}-01`).toLocaleDateString('es-AR', { month: 'long', ...(year && { year: 'numeric' }), timeZone: 'UTC' });
+/** "sáb" */
+export const weekday = (day: string) => utcDay(day).toLocaleDateString('es-AR', { weekday: 'short', timeZone: 'UTC' }).replace('.', '');
 /** "martes 22 de diciembre" */
 export const longDay = (day: string) =>
   utcDay(day).toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).replace(',', '');
 /** "mar 22" */
-export const chipDay = (day: string) =>
-  `${utcDay(day).toLocaleDateString('es-AR', { weekday: 'short', timeZone: 'UTC' }).replace('.', '')} ${Number(day.slice(8))}`;
+export const chipDay = (day: string) => `${weekday(day)} ${Number(day.slice(8))}`;
+/** "mar 22 dic" */
+export const shortDay = (day: string) => dayOf(`${day}T00:00:00Z`, 'UTC');
 /** The day of an instant in the shop: "mar 22 dic" */
 export const dayOf = (iso: string, timeZone: string) =>
   new Date(iso).toLocaleDateString('es-AR', { weekday: 'short', day: 'numeric', month: 'short', timeZone }).replace(/[.,]/g, '');
+
+/** What the calendar says about the days with free times. */
+export const freeMarks = (days: { date: string; times: string[] }[]) =>
+  new Map(days.map((d) => [d.date, plural(d.times.length, 'horario libre', 'horarios libres')]));
 
 /** The page of a calendar for an instant in the shop: "22" and "dic" */
 export const datePage = (iso: string, timeZone: string) => {

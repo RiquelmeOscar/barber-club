@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 import { Chevron, Icon, IconBox, type IconName } from '../components/Icon.tsx';
+import type { Photo } from '../components/Scene.tsx';
 import { TopBar } from '../components/TopBar.tsx';
 import { Failure, Loading } from '../components/ui.tsx';
 import { api } from '../lib/backend.ts';
@@ -43,9 +44,12 @@ export function AccountMenu({ shop }: { shop?: Panel }) {
   );
 }
 
+/** One photo per destination of the bar. The screens inside it keep it, so the place feels the same. */
+const PHOTOS: Partial<Record<Section, Photo>> = { cashier: 'mirror', appointments: 'chair', activity: 'tools', local: 'wall' };
+
 export function ShopBar({ shop, section }: { shop: Panel; section?: Section }) {
   return (
-    <TopBar title={shop.name} tag={ROLE_LABEL[shop.role]} page={section && SECTIONS[section].label}>
+    <TopBar photo={(section && PHOTOS[SECTIONS[section].nav]) ?? 'mirror'} title={shop.name} tag={ROLE_LABEL[shop.role]} page={section && SECTIONS[section].label}>
       <AccountMenu shop={shop} />
     </TopBar>
   );

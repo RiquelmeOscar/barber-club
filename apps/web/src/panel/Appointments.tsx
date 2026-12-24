@@ -1,14 +1,15 @@
 import { formatPhone } from '@barber/shared';
-import { Fragment, useRef, useState, type ReactNode } from 'react';
-import { Link, useLocation } from 'react-router';
-import { Chips } from '../components/Chips.tsx';
+import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router';
+import { Calendar } from '../components/Calendar.tsx';
 import { DateBox } from '../components/DateBox.tsx';
 import { Avatar, Icon } from '../components/Icon.tsx';
 import { useToast } from '../components/toast.ts';
 import { ConfirmButton, Empty, Failure, Loading } from '../components/ui.tsx';
+import { agendaDays, blockDays, dayMarks, type AgendaDay } from '../lib/agenda.ts';
 import { api } from '../lib/backend.ts';
 import { arrivalFocus } from '../lib/focus.ts';
-import { addDays, clock, dayOf, longDay } from '../lib/format.ts';
+import { addDays, clock, dayIn, dayOf, daysBetween, longDay, plural, shortDay } from '../lib/format.ts';
 import { useAction, useData } from '../lib/hooks.ts';
 import type { Agenda, AgendaBlock, AgendaItem, Panel } from '../lib/types.ts';
 import { sectionUrl } from './sections.ts';
@@ -16,6 +17,11 @@ import { sectionUrl } from './sections.ts';
 /** After answering one request the next takes its place: the end of a double tap must not answer it too. */
 const DOUBLE_TAP_MS = 600;
 const EVERYONE = 'all';
+/** Appointments can be booked up to a year ahead, and looked at up to a year back. */
+const YEAR = 366;
+const PAST_DAYS = 364;
+/** Looking at days already gone brings a few more, not to ask again at every week. */
+const LOOK_BACK_DAYS = 28;
 
 type Act = (attempt: string, done: string, action: (key: string) => Promise<unknown>) => Promise<void>;
 
@@ -76,19 +82,24 @@ function Request({ a, shop, busy, act }: { a: AgendaItem; shop: Panel; busy: boo
   );
 }
 
-function Day({ agenda, shop, staff, act, busy }: {
-  agenda: Agenda; shop: Panel; staff: string; busy: boolean; act: Act;
+/** What happens in one day: appointments and blocks, by time. */
+function DayRows({ day, agenda, shop, busy, act, onLeave }: {
+  day: AgendaDay; agenda: Agenda; shop: Panel; busy: boolean; act: Act; onLeave: () => void;
 }) {
   const owner = shop.role === 'owner';
   const time = (iso: string) => clock(iso, shop.timezone);
-  const mine = (id: string | null) => staff === EVERYONE || id === null || id === staff;
-  const until = (b: AgendaBlock) => `Hasta ${dayOf(b.ends_at, shop.timezone)}, ${time(b.ends_at)}`;
+  const blockTime = (b: AgendaBlock) => {
+    const { last, wholeFrom, wholeTo } = blockDays(b, shop.timezone);
+    const whole = wholeFrom <= day.from && wholeTo === last;
+    if (whole) return { at: '', until: last === day.from ? 'Todo el día' : `Hasta el ${shortDay(last)} inclusive` };
+    return { at: dayIn(b.starts_at, shop.timezone) === day.from ? time(b.starts_at) : '', until: `Hasta ${dayOf(b.ends_at, shop.timezone)}, ${time(b.ends_at)}` };
+  };
   const entries = [
-    ...agenda.appointments.filter((a) => mine(a.staff_id)).map((a) => ({
+    ...day.appointments.map((a) => ({
       at: a.starts_at, id: a.id,
       row: (
         <Row time={time(a.starts_at)} title={a.customer.first_name ?? 'Cliente dado de baja'} detail={`${a.service} · ${a.staff ?? 'Ex integrante'} · hasta ${time(a.ends_at)}`} tag={a.state === 'pending' ? 'Por aceptar' : undefined}>
-          {a.customer.phone && <Link className="btn ghost" to={sectionUrl(shop.slug, 'customer')} state={{ phone: a.customer.phone }}>Ir a la ficha</Link>}
+          {a.customer.phone && <Link className="btn ghost" to={sectionUrl(shop.slug, 'customer')} state={{ phone: a.customer.phone }} onClick={onLeave}>Ir a la ficha</Link>}
           {a.customer.phone && <span className="muted small">{formatPhone(a.customer.phone)}</span>}
           {owner && a.state === 'confirmed' && !a.over && (
             <ConfirmButton danger disabled={busy} confirmText="Sí, cancelar" onConfirm={() => void act(`cancel:${a.id}`, 'Turno cancelado', (key) => api.cancelAppointment(shop.id, a.id, key))}>Cancelar turno</ConfirmButton>
@@ -96,26 +107,142 @@ function Day({ agenda, shop, staff, act, busy }: {
         </Row>
       ),
     })),
-    ...agenda.blocks.filter((b) => mine(b.staff_id)).map((b) => ({
-      at: b.starts_at, id: b.id,
-      row: (
-        <Row time={time(b.starts_at)} title="Bloqueado" off detail={`${b.staff_id ? (agenda.staff.find((s) => s.id === b.staff_id)?.name ?? '') : 'Todo el local'} · ${until(b)}`}>
-          {owner && <ConfirmButton disabled={busy} confirmText="Sí, quitar" onConfirm={() => void act(`unblock:${b.id}`, 'Horario liberado', () => api.unblock(shop.id, b.id))}>Quitar bloqueo</ConfirmButton>}
-        </Row>
-      ),
-    })),
-  ].sort((a, b) => a.at.localeCompare(b.at));
-
-  if (entries.length === 0) return <Empty title="No hay turnos este día" level={3} />;
+    ...day.blocks.map((b) => {
+      const { at, until } = blockTime(b);
+      return {
+        at: b.starts_at, id: b.id,
+        row: (
+          <Row time={at} title="Bloqueado" off detail={`${b.staff_id ? (agenda.staff.find((s) => s.id === b.staff_id)?.name ?? '') : 'Todo el local'} · ${until}`}>
+            {owner && <ConfirmButton disabled={busy} confirmText="Sí, quitar" onConfirm={() => void act(`unblock:${b.id}`, 'Horario liberado', () => api.unblock(shop.id, b.id))}>Quitar bloqueo</ConfirmButton>}
+          </Row>
+        ),
+      };
+    }),
+  ].sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
   return <ul className="menu">{entries.map((e) => <Fragment key={e.id}>{e.row}</Fragment>)}</ul>;
 }
 
-/** The agenda: what waits for an answer, then the day. Owners answer and book; barbers look. */
+/** What the screen was showing, kept in the history entry: going back finds it as it was. */
+interface Place {
+  date?: string;
+  staff?: string;
+}
+
+const title = (d: AgendaDay, today: string) => {
+  if (d.from === today) return `Hoy, ${longDay(today)}`;
+  if (d.to === null) return `Desde el ${shortDay(d.from)}`;
+  return d.from === d.to ? longDay(d.from) : `${shortDay(d.from)} al ${shortDay(d.to)}`;
+};
+const holds = (d: AgendaDay, day: string) => d.from <= day && (d.to === null || day <= d.to);
+
+/** Every day in one list, with the calendar on top: it goes to a day, and follows the list. */
+function DayList({ agenda, shop, place, busy, act, onView }: {
+  agenda: Agenda; shop: Panel; place: Place; busy: boolean; act: Act; onView: (day: string) => void;
+}) {
+  const { today } = agenda;
+  const owner = shop.role === 'owner';
+  const navigate = useNavigate();
+  const working = agenda.staff.filter((s) => s.has_hours);
+  const [chosen, setChosen] = useState(place.staff);
+  // A barber starts with their own appointments.
+  const staff = chosen ?? (!owner && working.some((s) => s.id === agenda.me) ? agenda.me : EVERYONE);
+  const [day, setDay] = useState(place.date ?? today);
+  // The list starts today, or in the past day that was chosen.
+  const [from, setFrom] = useState(day < today ? day : today);
+  const [goal, setGoal] = useState<{ day: string } | undefined>(place.date ? { day: place.date } : undefined);
+  const list = useRef<HTMLDivElement>(null);
+
+  const appointments = useMemo(() => agenda.appointments.filter((a) => staff === EVERYONE || a.staff_id === staff), [agenda, staff]);
+  const marks = useMemo(() => dayMarks(appointments, shop.timezone), [appointments, shop.timezone]);
+  const days = useMemo(() => agendaDays(
+    { appointments, blocks: agenda.blocks.filter((b) => staff === EVERYONE || b.staff_id === null || b.staff_id === staff) },
+    { from: from < today ? from : today, today, timeZone: shop.timezone, person: staff !== EVERYONE },
+  ), [appointments, agenda, staff, from, today, shop.timezone]);
+
+  // Goes to the chosen day once it is in the list.
+  useEffect(() => {
+    if (!goal) return;
+    const sections = [...(list.current?.children ?? [])] as HTMLElement[];
+    const target = sections.find((el) => el.dataset.from! <= goal.day && (!el.dataset.to || goal.day <= el.dataset.to));
+    target?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  }, [goal]);
+
+  // While somebody moves the page, the calendar shows the day at the top. Not while it moves by itself.
+  useEffect(() => {
+    let byHand = false;
+    const hand = () => { byHand = true; };
+    const follow = () => {
+      if (!byHand || !list.current) return;
+      const sections = [...list.current.children] as HTMLElement[];
+      const line = parseFloat(getComputedStyle(sections[0]!).scrollMarginTop) + 24;
+      const top = sections.filter((el) => el.getBoundingClientRect().top < line).at(-1) ?? sections[0]!;
+      const { from: first, to } = top.dataset;
+      setDay((now) => (first! <= now && (!to || now <= to) ? now : first!));
+    };
+    const hands = ['wheel', 'touchmove', 'keydown'] as const;
+    for (const e of hands) addEventListener(e, hand, { passive: true });
+    const pointed = () => { byHand = false; };
+    addEventListener('click', pointed, true);
+    addEventListener('scroll', follow, { passive: true });
+    return () => {
+      for (const e of hands) removeEventListener(e, hand);
+      removeEventListener('click', pointed, true);
+      removeEventListener('scroll', follow);
+    };
+  }, []);
+
+  const pick = (to: string) => {
+    setDay(to);
+    setFrom(to < today ? to : today);
+    setGoal({ day: to });
+  };
+  const remember = () => void navigate('.', { replace: true, state: { date: day, staff: chosen } satisfies Place });
+  const forms = { date: day };
+  return (
+    <>
+      <Calendar sticky first={addDays(today, -PAST_DAYS)} last={addDays(today, YEAR)} today={today} value={day} marks={marks} onPick={pick} onView={onView}>
+        {working.length > 1 && (
+          <select aria-label="De quién" value={staff} onChange={(e) => setChosen(e.target.value)}>
+            <option value={EVERYONE}>Todo el equipo</option>
+            {working.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
+          </select>
+        )}
+      </Calendar>
+      <div className="days" ref={list}>
+        {days.map((d) => {
+          const n = d.appointments.length;
+          const rows = n + d.blocks.length > 0;
+          return (
+            <section key={d.from} className={`dgroup ${rows || holds(d, today) ? '' : 'none'}`} data-from={d.from} data-to={d.to ?? undefined}>
+              <div className="dhead">
+                <h3 className="capital">{title(d, today)}</h3>
+                <span className="muted small">{n ? plural(n, 'turno', 'turnos') : d.blocked ? 'Bloqueado' : d.blocks.length ? '' : 'Sin turnos'}</span>
+              </div>
+              {rows && <DayRows day={d} agenda={agenda} shop={shop} busy={busy} act={act} onLeave={remember} />}
+            </section>
+          );
+        })}
+      </div>
+      {owner && (
+        <div className="actionbar stay">
+          <div className="two">
+            <Link className="btn big ghost" to={sectionUrl(shop.slug, 'block')} state={forms} onClick={remember}>Bloquear</Link>
+            {shop.status === 'active' && <Link className="btn big" to={sectionUrl(shop.slug, 'booking')} state={forms} onClick={remember}><Icon name="book" />Anotar turno</Link>}
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
+
+/** The agenda: what waits for an answer, then every day from today. Owners answer and book; barbers look. */
 export function AppointmentsTab({ shop, reload: reloadPanel }: { shop: Panel; reload: () => void }) {
-  const { state } = useLocation();
-  const [date, setDate] = useState<string | undefined>((state as { date?: string } | null)?.date);
-  const { data, error, previous, reload } = useData(`agenda:${shop.id}:${date ?? ''}`, () => api.agenda(shop.id, date), 15_000);
-  const [chosen, setChosen] = useState<string>();
+  const place = (useLocation().state ?? {}) as Place;
+  // Loaded from today, or from further back once somebody looks there.
+  const now = dayIn(new Date().toISOString(), shop.timezone);
+  const [since, setSince] = useState(place.date && place.date < now ? place.date : undefined);
+  const { data, error, previous, reload } = useData(`agenda:${shop.id}:${since ?? ''}`,
+    () => api.agenda(shop.id, since, YEAR + 1 + (since ? Math.max(0, daysBetween(since, now)) : 0)), 15_000);
   const { busy, act } = useAnswers(() => {
     reload();
     reloadPanel();
@@ -124,11 +251,10 @@ export function AppointmentsTab({ shop, reload: reloadPanel }: { shop: Panel; re
   if (!agenda) return error ? <Failure error={error} retry={reload} /> : <Loading />;
 
   const owner = shop.role === 'owner';
-  const active = shop.status === 'active';
-  const day = date ?? agenda.today;
-  const working = agenda.staff.filter((s) => s.has_hours);
-  // A barber starts with their own appointments.
-  const staff = chosen ?? (!owner && working.some((s) => s.id === agenda.me) ? agenda.me : EVERYONE);
+  const working = agenda.staff.some((s) => s.has_hours);
+  const look = (day: string) => {
+    if (day < (since ?? agenda.today)) setSince(addDays(day, -LOOK_BACK_DAYS));
+  };
   return (
     <>
       <h2 className="sr-only" ref={arrivalFocus}>Turnos</h2>
@@ -152,18 +278,8 @@ export function AppointmentsTab({ shop, reload: reloadPanel }: { shop: Panel; re
         </section>
       )}
 
-      <section className="sec" aria-label="Agenda del día">
-        <h3 className="capital">{longDay(day)}{day === agenda.today && ' · Hoy'}</h3>
-        <div className="daynav">
-          <button className="round" type="button" aria-label="Día anterior" onClick={() => setDate(addDays(day, -1))}><Icon name="back" /></button>
-          <input type="date" aria-label="Ir a otra fecha" value={day} onChange={(e) => e.target.value && setDate(e.target.value)} />
-          <button className="round" type="button" aria-label="Día siguiente" onClick={() => setDate(addDays(day, 1))}><Icon name="next" /></button>
-        </div>
-        {working.length > 1 && (
-          <Chips label="De quién" strip value={staff} onChange={setChosen}
-            options={[{ value: EVERYONE, text: 'Todos' }, ...working.map((s) => ({ value: s.id, text: s.name }))]} />
-        )}
-        {working.length === 0 && (
+      <section className="sec" aria-label="Agenda">
+        {!working && (
           <Empty title="Faltan los horarios" level={3}>
             {owner
               ? <><p>Cargá cuándo atiende cada uno para que los clientes puedan pedir turno.</p><Link className="btn ghost" to={sectionUrl(shop.slug, 'hours')}>Cargar horarios</Link></>
@@ -171,18 +287,8 @@ export function AppointmentsTab({ shop, reload: reloadPanel }: { shop: Panel; re
           </Empty>
         )}
         {error && !data && <Failure error={error} retry={reload} />}
-        {(working.length > 0 || agenda.appointments.length > 0) && (
-          <div className={data ? '' : 'stale'} aria-busy={!data}>
-            <Day agenda={agenda} shop={shop} staff={staff} busy={busy} act={act} />
-          </div>
-        )}
+        <DayList agenda={agenda} shop={shop} place={place} busy={busy} act={act} onView={look} />
       </section>
-      {owner && <Link className="btn ghost" to={sectionUrl(shop.slug, 'block')} state={{ date: day }}>Bloquear horario</Link>}
-      {owner && active && (
-        <div className="actionbar">
-          <Link className="btn big" to={sectionUrl(shop.slug, 'booking')} state={{ date: day }}><Icon name="book" />Anotar turno</Link>
-        </div>
-      )}
     </>
   );
 }

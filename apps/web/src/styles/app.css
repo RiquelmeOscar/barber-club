@@ -43,7 +43,6 @@ b, strong { font-weight: 600; }
 .scene::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--night-soft) 42%, transparent 66%), linear-gradient(0deg, var(--night-soft), transparent 34%); }
 .shot { position: absolute; top: 0; right: 0; width: min(300px, 76vw); aspect-ratio: 1; background: center / 100% 100% no-repeat; mask-image: linear-gradient(90deg, transparent, var(--night-soft) 42%, var(--night) 66%), linear-gradient(0deg, transparent, var(--night) 24%); mask-composite: intersect; }
 .glow { position: absolute; inset: 0; background: var(--shop); mix-blend-mode: color; mask: center / 100% 100% no-repeat; }
-.backdrop { display: none; }
 @media (max-width: 899.98px) {
   .mirror .shot { right: -8px; aspect-ratio: 900 / 1272; background-image: url('../assets/mirror.webp'); }
   .mirror .glow { mask-image: url('../assets/mirror-light.webp'); }
@@ -228,6 +227,14 @@ body:has(.actionbar) { padding-bottom: calc(var(--nav-height) + var(--actionbar-
   @starting-style { .sheet[open] { transform: none; opacity: 0; } }
   .actionbar { position: static; padding: 0; background: none; }
   .actionbar > * { max-width: none; }
+  .actionbar.stay { position: sticky; bottom: 0; padding: var(--space-5) 0 var(--space-3); background: linear-gradient(0deg, var(--night) 60%, transparent); }
+  .cal:not(.open) { display: grid; grid-template-columns: 46px minmax(0, 1fr) 46px; align-items: center; gap: var(--space-2); }
+  .cal:not(.open) > .round { display: grid; grid-row: 1; }
+  .cal:not(.open) > .round:first-child { grid-column: 1; }
+  .cal:not(.open) > .round:not(:first-child) { grid-column: 3; }
+  .cal:not(.open) > .weeks { grid-column: 2; grid-row: 1; }
+  .cal.open { max-width: 460px; }
+  .cal.sticky.open { margin: 0; padding: var(--space-3); border: 1px solid var(--night-line); border-radius: var(--radius-lg); }
   body:has(.actionbar) { padding-bottom: calc(var(--space-6) * 2); }
   body:has(.duo) { padding-bottom: var(--space-4); } /* the list column fills the window exactly: no page scroll (P1) */
 }
@@ -295,17 +302,57 @@ summary { cursor: pointer; font-weight: 500; padding: var(--space-3) 0; min-heig
 .chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .chip { font: 500 var(--text-md) var(--body); font-variant-numeric: tabular-nums; min-height: 48px; min-width: 64px; max-width: 100%; padding: var(--space-2) var(--space-4); border: 1px solid var(--field-line); border-radius: var(--radius-md); background: var(--surface); color: var(--ink); cursor: pointer; overflow-wrap: anywhere; }
 .chip[aria-pressed='true'] { background: linear-gradient(100deg, var(--accent-fill), var(--accent-fill-end)); background-origin: border-box; color: var(--accent-ink); border-color: transparent; }
-.chips.strip { flex-wrap: nowrap; overflow-x: auto; margin: 0 calc(-1 * var(--space-4)); padding: var(--space-1) var(--space-4); scrollbar-width: none; }
-.chips.strip .chip { flex: none; }
 .chip .small { display: block; font-weight: 400; }
-.daynav { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--space-2); }
+/* Calendar: a week that slides, or a whole month. Seven days of 44 px fit from 360 px on. */
+.calhead { display: flex; align-items: center; gap: var(--space-2); min-height: 52px; }
+.calhead > :nth-child(2) { margin-left: auto; }
+.calhead .month { display: flex; align-items: center; gap: var(--space-2); min-height: 48px; padding: 0; background: none; border: 0; color: var(--ink); font: 500 var(--title-sm) var(--body); cursor: pointer; }
+.calhead .month .i { width: 18px; height: 18px; color: var(--muted); transform: rotate(90deg); }
+.calhead .month[aria-expanded='true'] .i { transform: rotate(-90deg); }
+.calhead select { flex: 0 1 auto; width: auto; min-width: 0; min-height: 48px; padding-inline: var(--space-3); text-overflow: ellipsis; }
+.cal { position: relative; }
+.cal.sticky { position: sticky; top: 0; z-index: var(--z-sticky); margin: 0 calc(-1 * var(--gutter)); padding: var(--space-1) var(--gutter) var(--space-2); background: var(--night); border-bottom: 1px solid var(--night-line); text-shadow: none; }
+/* Open it is tall: it moves with the page. */
+.cal.sticky.open { position: relative; }
+.panel .cal { margin: 0 calc(-1 * var(--space-3)); }
+.cal > .round { display: none; }
+.cal.open { display: grid; grid-template-columns: 46px 1fr 46px; align-items: center; gap: var(--space-2) 0; }
+.cal.open > .round { display: grid; }
+.cal.open > b { text-align: center; font-weight: 500; }
+.cal.open > .weeks { grid-column: 1 / -1; }
+.cal .round:disabled { opacity: 0.4; cursor: default; }
+.weeks.strip { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.week { flex: 0 0 100%; min-width: 0; min-height: 64px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); scroll-snap-align: start; }
+.open .week { min-height: 48px; }
+.open .week.names { min-height: 0; text-align: center; color: var(--muted); }
+.cday { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 48px; padding: var(--space-1) 0 var(--space-3); background: none; border: 1px solid transparent; border-radius: var(--radius-md); color: var(--ink); font: 500 var(--text-lg) var(--body); font-variant-numeric: tabular-nums; cursor: pointer; }
+.cday small, .names small { font-size: var(--text-xs); font-weight: 400; color: var(--muted); }
+.cday.has::after { content: ''; position: absolute; bottom: 6px; width: 6px; height: 6px; border-radius: var(--radius-pill); background: var(--accent); }
+.cday[aria-current] { border-color: var(--field-line); }
+.cday:disabled { color: var(--muted); font-weight: 400; opacity: 0.6; cursor: default; }
+.cday:focus-visible { outline-offset: -3px; }
+.cday[aria-pressed='true'] { background: linear-gradient(100deg, var(--accent-fill), var(--accent-fill-end)); background-origin: border-box; border-color: transparent; color: var(--accent-ink); }
+.cday[aria-pressed='true'] small { color: inherit; }
+.cday[aria-pressed='true']::after { background: currentColor; }
+/* In the agenda the calendar sits on the photo, at night in both themes. */
+/* The agenda in one list: a heading for each day, one line for the empty ones. */
+.days { min-width: 0; }
+.dgroup { scroll-margin-top: 84px; padding-top: var(--space-4); }
+.dhead { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); margin-bottom: var(--space-2); }
+.dhead h3 { margin: 0; }
+.dhead span { flex: none; }
+.dgroup.none { margin-top: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--line); }
+.dgroup.none .dhead { margin: 0; }
+.dgroup.none h3 { font-size: var(--text-md); font-weight: 400; color: var(--muted); }
+.two { display: grid; grid-auto-flow: column; grid-template-columns: auto; grid-auto-columns: 1fr; gap: var(--space-2); }
+.two .btn.ghost { font-size: var(--text-md); }
 .flush { margin-top: 0; }
 .capital::first-letter { text-transform: uppercase; }
 /* The hour on the left, what happens then in a card. */
 .slot { display: grid; grid-template-columns: 48px minmax(0, 1fr); align-items: center; gap: var(--space-2); width: 100%; padding: 0; background: none; border: 0; border-radius: var(--radius-lg); color: var(--ink); font: inherit; text-align: left; }
 button.slot { cursor: pointer; }
 .slot > .num { font-weight: 500; }
-.slot-card { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); min-height: 68px; padding: var(--space-3); background: linear-gradient(160deg, var(--surface), var(--surface-end)); border: 1px solid var(--line); border-top-color: var(--edge); border-radius: var(--radius-lg); }
+.slot-card { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); min-height: 68px; padding: var(--space-3); background: linear-gradient(160deg, var(--surface), var(--surface-end)); border: 1px solid var(--line); border-top-color: var(--edge); border-radius: var(--radius-lg); color: var(--ink); }
 .slot-card > .grow { flex: 1 1 120px; min-width: 0; overflow-wrap: anywhere; }
 .slot.off .slot-card { background: repeating-linear-gradient(135deg, var(--field) 0 8px, transparent 8px 16px); }
 .slot[aria-expanded='true'] .slot-card { border-color: var(--accent); }
@@ -356,6 +403,32 @@ details .guide-card { margin-top: var(--space-3); }
   .hero ~ .wrap > :is(h2, p, div, .back):not(.note, .panel), .hero ~ .wrap > :is(.sec, .screen) > :is(h2, h3, p, div, .btn.ghost):not(.note, .panel) { --ink: var(--on-night); --muted: var(--on-night-muted); --accent: var(--on-night-accent); --focus: var(--on-night-focus); --field-line: var(--on-night-muted); color: var(--ink); }
   .hero ~ .wrap .muted { color: var(--muted); }
   .hero ~ .wrap > .back { color: var(--muted); }
-  /* Behind the panel, almost gone: work comes first. */
-  .backdrop { display: block; position: fixed; inset: 0; z-index: var(--z-scene); background: linear-gradient(var(--veil), var(--veil)), url('../assets/wall-wide.webp') 50% 30% / cover; }
+}
+
+/* The team's screens: the photo of the section stays still behind the page, at night in both themes. */
+.topbar .scene { position: fixed; inset: 0 0 auto; height: 100lvh; z-index: var(--z-scene); background: var(--night); }
+.topbar .scene::after { background: linear-gradient(0deg, var(--night-soft), transparent 45%), linear-gradient(var(--night-panel), var(--night-panel)); }
+.topbar .shot { inset: 0; width: auto; aspect-ratio: auto; background-size: cover; background-position: center; mask-image: none; }
+.topbar .glow { mask-size: cover; mask-position: center; }
+/* Loose text is written on the photo; inside a card it goes back to the colors of the theme. */
+.topbar-in, .topbar ~ .shell > .wrap, .topbar ~ .wrap { --ink: var(--on-night); --muted: var(--on-night-muted); --accent: var(--on-night-accent); --focus: var(--on-night-focus); --field-line: var(--on-night-muted); color: var(--ink); text-shadow: var(--shadow-night); }
+.topbar-in :is(.round, .tag), .topbar ~ * :is(.panel, .shop, .note, .menu a:not(.btn), .menu button:not(.btn, .slot), .slot-card, .tiles a, .search, .chip, .round, input, select, .actionbar) { --ink: var(--card-ink); --muted: var(--card-muted); --accent: var(--card-accent); --focus: var(--card-focus); --field-line: var(--card-field-line); text-shadow: none; }
+.topbar ~ * :is(.panel, .shop, .note, .actionbar) { color: var(--ink); }
+.topbar ~ * .btn.ghost:not(.panel *, .shop *, .note *, .actionbar *) { background: var(--night-control); }
+.topbar ~ * .btn { text-shadow: none; }
+/* Browsers clear the shadow of a button. */
+.topbar h1 .name, .topbar ~ * .slot > .num { text-shadow: var(--shadow-night); }
+.topbar ~ * .empty:not(.panel *) { background: var(--night-soft); border-radius: var(--radius-lg); }
+.topbar ~ * .slot.off .slot-card { background-color: var(--surface); }
+@media (max-width: 899.98px) {
+  .topbar ~ .shell > .appnav, .topbar ~ * .actionbar { background: linear-gradient(0deg, var(--night) 60%, transparent); }
+}
+/* A wide screen stretches the photo and leaves more of it in sight: out of focus, it stays behind. */
+@media (min-width: 900px) {
+  .topbar .mirror .shot { background-image: url('../assets/mirror-soft.webp'); }
+  .topbar .chair .shot { background-image: url('../assets/chair-soft.webp'); }
+  .topbar .lamps .shot { background-image: url('../assets/lamps-soft.webp'); }
+  .topbar .wall .shot { background-image: url('../assets/wall-soft.webp'); }
+  .topbar .tools .shot { background-image: url('../assets/tools-soft.webp'); }
+  .topbar .glow { mask-image: url('../assets/mirror-light-soft.webp'); }
 }

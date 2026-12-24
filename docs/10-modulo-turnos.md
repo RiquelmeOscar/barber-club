@@ -4,6 +4,8 @@
 
 Cambios al construirlo: la consulta de horarios trae hasta 31 días de una vez y la pantalla muestra solo los días con lugar; se sumó el error `PAST_TIME` ("Esa hora ya pasó. Elegí otra."); los ejemplos están en `supabase/seed-appointments.sql`.
 
+**Calendario y lista (24/12/2026).** El usuario pidió ver todos los turnos en una lista y aprobó la propuesta: la agenda muestra todos los días desde hoy, con la semana fija arriba, y el mismo calendario sirve para pedir y anotar turnos. Lo aprobado está en **Calendario y lista**, más abajo, y reemplaza a los bocetos donde se contradigan.
+
 ## Prompt para pegar
 
 ```text
@@ -141,6 +143,18 @@ La barra queda **Caja · Turnos · Actividad · Mi local**. Para el barbero, Caj
 - Tocar un bloqueo permite quitarlo.
 - Sin horarios cargados: explica que faltan y, al dueño, le ofrece **Cargar horarios**.
 
+### Calendario y lista
+
+Una pieza, `Calendar`, en la agenda, en **Anotar turno** y en `/b/<slug>/turno`.
+
+- **Semana:** siete días que se deslizan de costado (en PC, con flechas). Un punto marca los días con turnos o, al pedir, con lugar. El nombre del mes abre el mes completo para ir más lejos.
+- **Lista:** todos los días desde hoy, hasta un año adelante. Hoy aparece siempre; los días vacíos seguidos van en un solo renglón. Al mover la página, el calendario marca el día que se está viendo.
+- **Ir a un día:** tocarlo mueve la lista. Un día pasado (hasta un año atrás) hace que la lista empiece ahí; **Hoy** vuelve.
+- **Bloqueos de varios días:** se ven una vez, donde empiezan, y los demás días dicen "Bloqueado".
+- **De quién** es una lista desplegable. El día y la persona elegidos viajan en el estado del historial, así Atrás vuelve a lo mismo.
+- **Cliente:** los días sin lugar no se pueden tocar, y el botón dice lo que se pide: "Pedir sáb 26 · 11:30".
+- **Descartado:** la grilla por horas con bloques de colores. En el celular corta los nombres.
+
 ### Mi local
 
 - **Horarios** (`/local/horarios`): un barbero por vez, los 7 días, hasta 3 franjas por día. Incluye **Copiar a los demás días**. Aclara: "El nombre se va a ver en la página de turnos" **[propuesta]**. Si alguien no tiene nombre cargado, el cliente ve "Barbero" o "Barbero 2", nunca su email.
@@ -171,7 +185,7 @@ Una migración nueva, `supabase/migrations/<fecha>_appointments.sql`. Las anteri
 | `get_availability(_slug, _service, _staff, _from, _days)` | `anon`, `authenticated` | Horarios libres, hasta 31 días por llamada. Nunca dice por qué falta uno. En pausa, vacío |
 | `public_request_appointment(...)` | Solo el servidor | Valida límites, cliente, servicio y horario, y crea el pendiente |
 | `get_appointment_status(_slug, _key)` | `anon`, `authenticated` | Estado, fecha, servicio y barbero de un pedido. Sin nombre ni teléfono del cliente |
-| `get_agenda(_shop, _date)` | Equipo | Turnos y bloqueos del día, equipo con horarios y pendientes |
+| `get_agenda(_shop, _date, _days)` | Equipo | Turnos y bloqueos desde un día (hoy si falta), de 1 a 800 días, equipo con horarios y pendientes |
 | `create_appointment(...)` | Dueño | Crea uno confirmado. Fuera de horario exige `_outside_hours` |
 | `decide_appointment(_shop, _appointment, _accept, _key)` | Dueño | Acepta o rechaza un pendiente vigente |
 | `cancel_appointment(_shop, _appointment, _key)` | Dueño | Cancela uno confirmado que todavía no terminó |
@@ -249,6 +263,7 @@ El seed actual ya figura como aplicado en las bases existentes y no se repite. P
 | TUR-15 | e2e: Lucas pide, el dueño acepta y Lucas ve "Confirmado" |
 | TUR-16 | e2e: doble toque en Pedir y en Aceptar deja un solo turno |
 | TUR-17 | Los ejemplos se aplican sin error en una base usada, sin Lucas, sin barbero o con horarios ya cargados |
+| TUR-18 | La agenda de varios días incluye el último hasta la medianoche y nada más, rechaza rangos inválidos y sigue cerrada para quien no es del equipo |
 
 ### Revisión final
 

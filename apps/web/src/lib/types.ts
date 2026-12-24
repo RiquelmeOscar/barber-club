@@ -128,6 +128,7 @@ export interface AgendaBlock {
   ends_at: string;
 }
 export interface Agenda {
+  /** First day of the ones asked for. */
   date: string;
   today: string;
   me: string;

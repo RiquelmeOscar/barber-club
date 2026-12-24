@@ -10,7 +10,7 @@ La barbería de noche, en fotos reales ([FOTOS.md](FOTOS.md)): un espejo ilumina
 
 ## Color
 
-- **El tema sigue al celular** (`prefers-color-scheme`). El encabezado con la escena es nocturno en los dos.
+- **El tema sigue al celular** (`prefers-color-scheme`). La foto es nocturna en los dos: con el tema cambian las tarjetas.
 - **Naranja** (`--accent` en textos e íconos, `--accent-fill` en botones con texto blanco): acción, selección y sección actual.
 - **Rojo** (`--danger`): solo errores, puntos que se restan y acciones que no se deshacen. Nunca comparte token con el acento.
 - **Verde** (`--ok`): disponible, confirmado, puntos que se suman. **Amarillo** (`--warn`): esperando, en pausa.
@@ -26,7 +26,7 @@ La barbería de noche, en fotos reales ([FOTOS.md](FOTOS.md)): un espejo ilumina
 | Pieza | Clase o archivo | Regla |
 |---|---|---|
 | Encabezado con foto | `Hero`, `Scene` | En páginas públicas y de ingreso, una foto por pantalla. En PC es el fondo de toda la página y lo que va fuera de las tarjetas usa los colores `--on-night`. Con `brand`, el nombre pasa a una línea y el saldo ocupa el lugar |
-| Fondo del panel | `.backdrop` | Solo en PC, casi tapado por `--veil` para no distraer |
+| Fondo del panel | `Scene` dentro de `TopBar` | Una foto por sección, fija detrás de toda la página en celular y PC, de noche en los dos temas. En PC va desenfocada |
 | Tarjeta | `.panel` | Radio de 20 px, degradado y borde superior claro. Una tarjeta no va dentro de otra, salvo filas de `.menu` |
 | Título y tarjetas sueltas | `.sec`, `.screen`, `.cards` | El título va afuera de la tarjeta |
 | Ícono | `Icon`, `IconBox` | Trazo de 1,6, siempre junto a su texto |
@@ -35,6 +35,7 @@ La barbería de noche, en fotos reales ([FOTOS.md](FOTOS.md)): un espejo ilumina
 | Premio | `.reward`, `.seal` | El sello muestra el costo y se enciende cuando alcanza |
 | Mosaico | `.tiles` | Solo en Mi local, con el valor actual de cada parte |
 | Agenda | `.slot`, `.slot-card` | Hora a la izquierda, tarjeta a la derecha. Lo bloqueado va rayado |
+| Calendario | `Calendar`, `.cal` | Semana que se desliza o mes completo. El día elegido va relleno, hoy con borde y un punto donde hay algo |
 | Barra de navegación | `.appnav` | Flotante en el celular, columna en PC. Cuatro destinos como máximo |
 | Barra de acción | `.actionbar` | Sobre la navegación, una sola acción principal |
 | Aviso | `.toast` | Siempre arriba, lejos de las barras |

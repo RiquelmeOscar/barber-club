@@ -9,7 +9,7 @@
 
 ## Identidad visual: Espejo
 
-La barbería de noche, con una foto real por pantalla (`design-system/FOTOS.md`): un espejo iluminado, fondo casi negro y un solo acento naranja. Aprobada el 24/12/2026; el detalle está en `design-system/IDENTIDAD_ESPEJO.md` y los valores en `apps/web/src/styles/tokens.css`.
+La barbería de noche, con una foto real por pantalla (`design-system/FOTOS.md`), también detrás del panel del equipo: un espejo iluminado, fondo casi negro y un solo acento naranja. Aprobada el 24/12/2026; el detalle está en `design-system/IDENTIDAD_ESPEJO.md` y los valores en `apps/web/src/styles/tokens.css`.
 
 | Token | Claro | Oscuro |
 |---|---|---|
@@ -55,7 +55,7 @@ A 360 × 640, los puntos y la acción **Pedir turno** entran en la primera panta
 
 ### Pedir turno: `/b/<slug>/turno`
 
-Servicio, con quién, día, hora y teléfono en una sola pantalla. Los puntos siguen primero en `/b/<slug>`, con **Pedir turno** debajo del saldo; después aparecen los turnos pedidos desde ese celular. Detalle en `10`.
+Servicio, con quién, día, hora y teléfono en una sola pantalla. El día se elige en el mismo calendario que usa la agenda, con los días sin lugar apagados, y las horas van separadas en Mañana y Tarde. Los puntos siguen primero en `/b/<slug>`, con **Pedir turno** debajo del saldo; después aparecen los turnos pedidos desde ese celular. Detalle en `10`.
 
 ### Inicio e ingreso: `/` y `/login`
 Al entrar, cada persona llega a su lugar: con una sola barbería, a su panel; con varias, a la última que abrió en ese celular; el administrador, a `/admin`. Solo elige en `/` quien tiene varias y todavía no abrió ninguna. En modo local y en la demo, `/` trae el campo del email, y `/` y `/login` muestran debajo la guía **Cómo probar la demo** (datos de cada perfil para escribir, qué probar y un QR del cliente), y cada perfil tiene una franja «Demo» con el único **Cerrar sesión**. Nada de eso existe en producción.
@@ -86,7 +86,7 @@ Una dirección que no corresponde al rol lleva a su primera sección; si es una 
 - **Caja:** un solo buscador, por nombre o teléfono, que filtra mientras se escribe la lista de clientes, ordenada por puntos. Toda la fila abre la ficha. Si se escribe un teléfono completo que no está, ofrece **Anotar a** ese número.
 - **Alta:** nombre, invitador opcional, casilla de consentimiento obligatoria y botón grande **Anotar en el club**. Al terminar queda abierta la ficha.
 - **Ficha:** nombre, teléfono, visitas, puntos grandes, lista de premios con **Canjear** (primer toque cambia a **Confirmar** por 4 segundos) y "Opciones del dueño" plegable (solo dueño). En el celular, **Corte realizado · +N pts** queda fijo sobre la barra de navegación. Después de sumar, ese lugar muestra el saldo nuevo y **Atender a otro**; si hay que esperar, muestra el motivo y, al dueño, **Sumar igual**.
-- **Turnos:** pedidos por aceptar (solo dueño, con la cantidad en la pestaña) y la agenda del día, por persona o de todos. El barbero solo mira. Detalle en `10`.
+- **Turnos:** pedidos por aceptar (solo dueño, con la cantidad en la pestaña) y la agenda en una sola lista, desde hoy en adelante, por persona o de todos. Arriba queda fija la semana: tocar un día lleva a él, y el nombre del mes abre el mes completo. El barbero solo mira. Detalle en `10`.
 - **Actividad:** últimos 40 movimientos con persona, motivo, hora y signo. El dueño puede **Anular**.
 - **Mi local:** mosaico con el valor actual de cada parte: servicios y precios, premios, puntos (con la espera entre cortes), datos del local (nombre, frase, color), equipo, tarjeta QR y pausar el club. Cada una abre una pantalla corta.
 - **Pantallas de Mi local:** cada una guarda solo lo suyo. En el celular, **Guardar** queda fijo sobre la barra de navegación, con el error o el aviso "Tenés cambios sin guardar". Al guardar vuelve a Mi local, donde se ve el valor nuevo. Premios aclara que la lista puede quedar vacía.

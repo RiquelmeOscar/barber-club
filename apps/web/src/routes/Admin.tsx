@@ -118,7 +118,7 @@ export default function Admin() {
   const archived = data?.shops.filter((s) => s.status === 'archived') ?? [];
   return (
     <>
-      <TopBar title="Plataforma" tag="Administrador" page={creating ? 'Nueva barbería' : undefined}><AccountMenu /></TopBar>
+      <TopBar photo="lamps" title="Plataforma" tag="Administrador" page={creating ? 'Nueva barbería' : undefined}><AccountMenu /></TopBar>
       <main className="wrap wide">
         {!data && <Loading />}
         {data && creating && (
