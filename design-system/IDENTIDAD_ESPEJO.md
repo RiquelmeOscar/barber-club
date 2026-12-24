@@ -6,7 +6,7 @@ Este documento manda sobre la identidad visual. En los demás documentos de esta
 
 ## Idea
 
-La barbería de noche: un espejo iluminado, fondo casi negro y un solo acento naranja quemado. El contenido va en tarjetas con luz en el borde superior.
+La barbería de noche, en fotos reales ([FOTOS.md](FOTOS.md)): un espejo iluminado, fondo casi negro y un solo acento naranja quemado. El contenido va en tarjetas con luz en el borde superior.
 
 ## Color
 
@@ -25,7 +25,8 @@ La barbería de noche: un espejo iluminado, fondo casi negro y un solo acento na
 
 | Pieza | Clase o archivo | Regla |
 |---|---|---|
-| Encabezado con escena | `Hero`, `Scene` | En páginas públicas y de ingreso. Con `brand`, el nombre pasa a una línea y el saldo ocupa el lugar |
+| Encabezado con foto | `Hero`, `Scene` | En páginas públicas y de ingreso, una foto por pantalla. En PC es el fondo de toda la página y lo que va fuera de las tarjetas usa los colores `--on-night`. Con `brand`, el nombre pasa a una línea y el saldo ocupa el lugar |
+| Fondo del panel | `.backdrop` | Solo en PC, casi tapado por `--veil` para no distraer |
 | Tarjeta | `.panel` | Radio de 20 px, degradado y borde superior claro. Una tarjeta no va dentro de otra, salvo filas de `.menu` |
 | Título y tarjetas sueltas | `.sec`, `.screen`, `.cards` | El título va afuera de la tarjeta |
 | Ícono | `Icon`, `IconBox` | Trazo de 1,6, siempre junto a su texto |

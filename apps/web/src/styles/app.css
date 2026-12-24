@@ -38,10 +38,26 @@ b, strong { font-weight: 600; }
 /* Header: the shop at night. The mirror light takes the color of each shop. */
 .hero { position: relative; overflow: hidden; background: var(--night); color: var(--on-night); border-radius: 0 0 var(--radius-sheet) var(--radius-sheet); }
 .hero-in { position: relative; }
-.scene::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--night) 8%, var(--night-soft) 42%, transparent 72%), linear-gradient(0deg, var(--night), transparent 50%); }
+/* One photo per screen (FOTOS.md). On a phone it melts into the header from the right. */
 .scene { position: absolute; inset: 0; }
-.scene svg { position: absolute; right: 0; top: 0; height: 100%; width: min(100%, 560px); mask-image: linear-gradient(90deg, transparent, var(--night) 45%); }
-.hero-in { max-width: 960px; min-height: 220px; margin: 0 auto; padding: calc(var(--space-5) + env(safe-area-inset-top, 0px)) var(--gutter) var(--space-6); display: flex; flex-direction: column; justify-content: flex-end; }
+.scene::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--night-soft) 42%, transparent 66%), linear-gradient(0deg, var(--night-soft), transparent 34%); }
+.shot { position: absolute; top: 0; right: 0; width: min(300px, 76vw); aspect-ratio: 1; background: center / 100% 100% no-repeat; mask-image: linear-gradient(90deg, transparent, var(--night-soft) 42%, var(--night) 66%), linear-gradient(0deg, transparent, var(--night) 24%); mask-composite: intersect; }
+.glow { position: absolute; inset: 0; background: var(--shop); mix-blend-mode: color; mask: center / 100% 100% no-repeat; }
+.backdrop { display: none; }
+@media (max-width: 899.98px) {
+  .mirror .shot { right: -8px; aspect-ratio: 900 / 1272; background-image: url('../assets/mirror.webp'); }
+  .mirror .glow { mask-image: url('../assets/mirror-light.webp'); }
+  .chair .shot { top: -14px; right: -34px; background-image: url('../assets/chair.webp'); }
+  .lamps .shot { top: -96px; right: -20px; aspect-ratio: 900 / 1189; background-image: url('../assets/lamps.webp'); }
+  .wall .shot { top: -30px; aspect-ratio: 900 / 1212; background-image: url('../assets/wall.webp'); }
+  .kit .shot { top: -20px; background-image: url('../assets/kit.webp'); }
+  .tools .shot { top: -24px; background-image: url('../assets/tools.webp'); }
+}
+@media (prefers-color-scheme: dark) and (max-width: 899.98px) {
+  .hero { border-radius: 0; }
+  .scene::after { background: linear-gradient(90deg, var(--night-soft) 42%, transparent 66%), linear-gradient(0deg, var(--night), transparent 40%); }
+}
+.hero-in { max-width: 960px; min-height: 250px; margin: 0 auto; padding: calc(var(--space-5) + env(safe-area-inset-top, 0px)) var(--gutter) var(--space-6); display: flex; flex-direction: column; justify-content: flex-end; }
 .hero-in.narrow { max-width: 720px; }
 .hero .muted, .hero .eyebrow { color: var(--on-night-muted); }
 .hero .eyebrow { margin-bottom: var(--space-1); overflow-wrap: anywhere; }
@@ -53,7 +69,8 @@ b, strong { font-weight: 600; }
 .hero.brand h1 { display: flex; align-items: center; gap: var(--space-2); font-size: var(--title-sm); max-width: 58%; }
 .hero.brand h1 .i { color: var(--on-night-accent); }
 .balance { margin-top: var(--space-5); }
-.hello { font-size: var(--text-lg); overflow-wrap: anywhere; max-width: 60%; }
+.hello { font-size: var(--text-lg); overflow-wrap: anywhere; max-width: 52%; }
+.hero .hello { color: var(--on-night); }
 .bigpts { display: flex; align-items: baseline; gap: var(--space-2); }
 .bigpts span { font-size: var(--number-xl); line-height: 1; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
 .bigpts small { font-size: var(--title-md); }
@@ -320,3 +337,25 @@ details .guide-card { margin-top: var(--space-3); }
 .guide-qr { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-top: var(--space-3); }
 .guide-qr img { flex: none; border-radius: var(--radius-sm); image-rendering: pixelated; }
 .guide-qr p { flex: 1 1 160px; margin: 0; }
+
+/* On a wide screen the photo is the background of the whole page, at night in both themes. */
+@media (min-width: 900px) {
+  .hero { background: none; overflow: visible; border-radius: 0; }
+  .scene { position: fixed; z-index: var(--z-scene); background: var(--night); }
+  .scene::after { background: linear-gradient(90deg, var(--night-deep) 22%, var(--night-thin) 90%), linear-gradient(0deg, var(--night-soft), transparent 55%); }
+  .shot { inset: 0; width: auto; aspect-ratio: auto; background-size: cover; mask-image: none; }
+  .glow { mask-size: cover; }
+  .mirror .shot { background-position: 50% 22%; background-image: url('../assets/mirror-wide.webp'); }
+  .mirror .glow { mask-position: 50% 22%; mask-image: url('../assets/mirror-light-wide.webp'); }
+  .chair .shot { background-image: url('../assets/chair-wide.webp'); }
+  .lamps .shot { background-position: 50% 45%; background-image: url('../assets/lamps-wide.webp'); }
+  .wall .shot { background-position: 50% 30%; background-image: url('../assets/wall-wide.webp'); }
+  .kit .shot { background-image: url('../assets/kit-wide.webp'); }
+  .tools .shot { background-image: url('../assets/tools-wide.webp'); }
+  /* What is outside the cards is written on the photo. */
+  .hero ~ .wrap > :is(h2, p, div, .back):not(.note, .panel), .hero ~ .wrap > :is(.sec, .screen) > :is(h2, h3, p, div, .btn.ghost):not(.note, .panel) { --ink: var(--on-night); --muted: var(--on-night-muted); --accent: var(--on-night-accent); --focus: var(--on-night-focus); --field-line: var(--on-night-muted); color: var(--ink); }
+  .hero ~ .wrap .muted { color: var(--muted); }
+  .hero ~ .wrap > .back { color: var(--muted); }
+  /* Behind the panel, almost gone: work comes first. */
+  .backdrop { display: block; position: fixed; inset: 0; z-index: var(--z-scene); background: linear-gradient(var(--veil), var(--veil)), url('../assets/wall-wide.webp') 50% 30% / cover; }
+}

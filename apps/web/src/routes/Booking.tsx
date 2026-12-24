@@ -138,7 +138,7 @@ export default function Booking() {
   return (
     <div style={{ '--shop': shop.brand_color } as CSSProperties}>
       <DemoBar role="Cliente" place={shop.name} onExit={() => { forgetPerson(slug); void navigate('/'); }} />
-      <Hero eyebrow={shop.tagline || 'Club de clientes'} title={shop.name} color={shop.brand_color} narrow />
+      <Hero photo="chair" eyebrow={shop.tagline || 'Club de clientes'} title={shop.name} color={shop.brand_color} narrow />
       <main className="wrap">
         <Link className="back" to={`/b/${slug}`}><Icon name="back" />Mis puntos</Link>
         {sent ? <Sent appointment={sent} shop={shop} />

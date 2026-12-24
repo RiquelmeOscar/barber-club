@@ -29,7 +29,7 @@ export default function Invitation() {
 
   return (
     <>
-      <Hero eyebrow="Invitación" title="Sumate al equipo" narrow />
+      <Hero photo="tools" eyebrow="Invitación" title="Sumate al equipo" narrow />
       <main className="wrap">
         <section className="panel">
           {me.data && <p className="muted small break">Entraste como {me.data.email}</p>}

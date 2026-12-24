@@ -3,7 +3,7 @@ import { useCallback, useEffect, useId, useRef, useState, type CSSProperties, ty
 import { Link } from 'react-router';
 import { appUrl, DEMO } from '../lib/env.ts';
 import { Icon } from './Icon.tsx';
-import { Scene } from './Scene.tsx';
+import { Scene, type Photo } from './Scene.tsx';
 import { ToastContext, type ShowToast } from './toast.ts';
 
 export function ToastProvider({ children }: { children: ReactNode }) {
@@ -26,6 +26,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
 }
 
 interface HeroProps {
+  photo: Photo;
   eyebrow: string;
   title: string;
   color?: string;
@@ -34,13 +35,13 @@ interface HeroProps {
   brand?: boolean;
   children?: ReactNode;
 }
-export function Hero({ eyebrow, title, color, narrow, brand, children }: HeroProps) {
+export function Hero({ photo, eyebrow, title, color, narrow, brand, children }: HeroProps) {
   useEffect(() => {
     document.title = title === 'Barber Club' ? title : `${title} · Barber Club`;
   }, [title]);
   return (
     <header className={`hero ${brand ? 'brand' : ''}`} style={color ? ({ '--shop': color } as CSSProperties) : undefined}>
-      <Scene />
+      <Scene photo={photo} />
       <div className={`hero-in ${narrow ? 'narrow' : ''}`}>
         {!brand && <div className="eyebrow">{eyebrow}</div>}
         <h1>{brand && <Icon name="cut" />}<span>{title}</span></h1>

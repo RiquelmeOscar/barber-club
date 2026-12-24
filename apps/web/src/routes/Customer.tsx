@@ -213,7 +213,7 @@ function ShopPage({ shop }: { shop: PublicShop }) {
     <div style={{ '--shop': shop.brand_color } as CSSProperties}>
       {/* The customer has no account: leaving forgets the phone, so the next tester starts clean. */}
       <DemoBar role="Cliente" place={shop.name} onExit={() => { forgetPerson(slug); void navigate('/'); }} />
-      <Hero eyebrow={shop.tagline || 'Club de clientes'} title={shop.name} color={shop.brand_color} narrow brand={found}>
+      <Hero photo="mirror" eyebrow={shop.tagline || 'Club de clientes'} title={shop.name} color={shop.brand_color} narrow brand={found}>
         {found && <Balance data={state.data} shop={shop} />}
       </Hero>
       <main className="wrap">

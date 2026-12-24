@@ -1,5 +1,7 @@
 :root {
   --bg: #f3f1ee;
+  /* Over the photo behind the panel: only a hint of it stays. */
+  --veil: rgb(243 241 238 / 0.94);
   --surface: #ffffff;
   --surface-end: #fcfbfa;
   --field: #f7f5f2;
@@ -30,6 +32,8 @@
   /* The header is the shop at night, in both themes. */
   --night: #0b0b0d;
   --night-soft: rgb(11 11 13 / 0.72);
+  --night-deep: rgb(11 11 13 / 0.86);
+  --night-thin: rgb(11 11 13 / 0.3);
   --night-control: rgb(28 28 31 / 0.8);
   --night-line: rgb(255 255 255 / 0.16);
   --on-night: #f8f4f0;
@@ -69,6 +73,7 @@
   --radius-lg: 20px;
   --radius-sheet: 28px;
   --radius-pill: 999px;
+  --z-scene: -1;
   --z-nav: 10;
   --z-actionbar: 11;
   --z-toast: 20;
@@ -86,6 +91,7 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #0b0b0d;
+    --veil: rgb(11 11 13 / 0.9);
     --surface: #17171a;
     --surface-end: #111113;
     --field: #1d1d21;

@@ -46,7 +46,7 @@ export default function Home() {
   const token = useSession();
   return (
     <>
-      <Hero eyebrow="Puntos de fidelidad" title="Barber Club" narrow>
+      <Hero photo="lamps" eyebrow="Puntos de fidelidad" title="Barber Club" narrow>
         {!token && <p>Cada corte suma puntos. Cada amigo que traés también. La barbería elige el premio.</p>}
       </Hero>
       <main className="wrap">

@@ -13,6 +13,7 @@ export function TopBar({ title, tag, page, children }: { title: string; tag?: st
   }, [page, title]);
   return (
     <header className="topbar">
+      <div className="backdrop" aria-hidden="true" />
       {tag && <DemoBar role={tag} place={title} onExit={() => void api.signOut()} />}
       <div className="topbar-in">
         <h1>

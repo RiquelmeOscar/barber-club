@@ -4,7 +4,7 @@ import { Hero } from '../components/ui.tsx';
 export default function Privacy() {
   return (
     <>
-      <Hero eyebrow="Barber Club" title="Política de privacidad" narrow />
+      <Hero photo="wall" eyebrow="Barber Club" title="Política de privacidad" narrow />
       <main className="wrap">
         <p className="note"><b>Borrador sujeto a revisión profesional.</b> Este texto todavía no fue validado por un abogado.</p>
         <article className="panel">

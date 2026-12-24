@@ -9,7 +9,7 @@
 
 ## Identidad visual: Espejo
 
-La barbería de noche: un espejo iluminado, fondo casi negro y un solo acento naranja. Aprobada el 24/12/2026; el detalle está en `design-system/IDENTIDAD_ESPEJO.md` y los valores en `apps/web/src/styles/tokens.css`.
+La barbería de noche, con una foto real por pantalla (`design-system/FOTOS.md`): un espejo iluminado, fondo casi negro y un solo acento naranja. Aprobada el 24/12/2026; el detalle está en `design-system/IDENTIDAD_ESPEJO.md` y los valores en `apps/web/src/styles/tokens.css`.
 
 | Token | Claro | Oscuro |
 |---|---|---|
@@ -33,7 +33,7 @@ La barbería de noche: un espejo iluminado, fondo casi negro y un solo acento na
 ### Cliente: `/b/<slug>`
 Los puntos van primero: quien vuelve ve su saldo sin tocar nada y sin pasar por el formulario.
 
-1. Encabezado con la escena del espejo, la frase y el nombre. Con el saldo a la vista, el nombre pasa a una línea.
+1. Encabezado con la foto del espejo (en PC, fondo de toda la página), la frase y el nombre. Con el saldo a la vista, el nombre pasa a una línea.
 2. **Primera visita, o después de cambiar el teléfono:** formulario "Mis puntos" con el teléfono (`type=tel`, `autocomplete=tel`) y el botón **Ver mis puntos**.
 3. **Con el teléfono encontrado o recordado en el celular**, el formulario no aparece. En su lugar, primero:
    - en el encabezado, "Hola, {nombre}", los puntos grandes, la barra hacia el próximo premio, "Te faltan N puntos para {premio}" y **Pedir turno** si la barbería toma turnos;

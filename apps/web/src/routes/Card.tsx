@@ -59,7 +59,7 @@ function CardPage({ shop }: { shop: Panel }) {
 
   return (
     <>
-      <Hero eyebrow={shop.name} title="Tarjeta del local" color={shop.brand_color}>
+      <Hero photo="kit" eyebrow={shop.name} title="Tarjeta del local" color={shop.brand_color}>
         <nav aria-label="Volver"><Link to={sectionUrl(shop.slug, 'local')}>Volver a Mi local</Link></nav>
       </Hero>
       <main className="wrap">
